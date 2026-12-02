@@ -178,3 +178,76 @@ addEventListener("keydown", (event) => {
 showStudy(0);
 setView(root.dataset.view || "breakdown");
 
+/* ------------------------------------------------------------------ *
+ * Colour: the five palettes still in play, painted on these screens.
+ * The review chrome stays black and white, so only the frames change.
+ * Deep link: ?palette=night-sea
+ * ------------------------------------------------------------------ */
+const PALETTES = {
+  structure: { surface: "#ffffff", ink: "#1b1d1f", brand: "#4b4f52", sun: "#1b1d1f", muted: "#72777a" },
+  evergreen: { surface: "#143a2c", ink: "#f2f7f7", brand: "#3f6b4e", sun: "#d6c34f", muted: "#9faf9e" },
+  "sea-island": { surface: "#eff2ee", ink: "#1b4a44", brand: "#2f7a6e", sun: "#d8a25c", muted: "#6d7a72" },
+  "night-sea": { surface: "#10343a", ink: "#f2f7f7", brand: "#2e6b6b", sun: "#d8a25c", muted: "#a9b0a9" },
+  "pelican-ink": { surface: "#0b2f2e", ink: "#f7f8f3", brand: "#3a7370", sun: "#d9664a", muted: "#a4b0ad" },
+  "civic-cobalt": { surface: "#16295c", ink: "#f3f4f1", brand: "#3a5aa8", sun: "#d9a441", muted: "#9fa8bc" },
+};
+
+const PALETTE_VARS = [
+  "--paper", "--ink", "--ink-2", "--muted", "--line", "--line-soft", "--wash", "--wash-2",
+  "--solid", "--solid-ink", "--solid-hover", "--accent", "--accent-ink", "--hatch-line",
+];
+
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const hex = (parts) =>
+  "#" + parts.map((n) => Math.round(n).toString(16).padStart(2, "0")).join("");
+/* t = 0 is the first colour, t = 1 the second */
+const mix = (a, b, t) => {
+  const [x, y] = [rgb(a), rgb(b)];
+  return hex(x.map((n, i) => n + (y[i] - n) * t));
+};
+const lum = (h) => {
+  const f = (c) => ((c /= 255) <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  const [r, g, b] = rgb(h);
+  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+};
+
+function paintPalette(id) {
+  const key = PALETTES[id] ? id : "structure";
+  const p = PALETTES[key];
+  root.dataset.palette = key;
+
+  const paints = {
+    "--paper": p.surface,
+    "--ink": p.ink,
+    "--ink-2": mix(p.ink, p.surface, 0.22),
+    "--muted": p.muted,
+    "--line": mix(p.ink, p.surface, 0.78),
+    "--line-soft": mix(p.ink, p.surface, 0.88),
+    "--wash": mix(p.ink, p.surface, 0.94),
+    "--wash-2": mix(p.ink, p.surface, 0.88),
+    "--solid": p.ink,
+    "--solid-ink": p.surface,
+    "--solid-hover": mix(p.ink, p.surface, 0.14),
+    "--accent": p.sun,
+    "--accent-ink": lum(p.sun) > 0.42 ? "#141414" : "#ffffff",
+    "--hatch-line": `rgba(${rgb(p.ink).join(",")}, 0.09)`,
+  };
+
+  for (const screen of document.querySelectorAll(".screen")) {
+    for (const name of PALETTE_VARS) {
+      if (key === "structure") screen.style.removeProperty(name);
+      else screen.style.setProperty(name, paints[name]);
+    }
+  }
+
+  for (const button of document.querySelectorAll("button[data-palette]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.palette === key));
+  }
+}
+
+for (const button of document.querySelectorAll("button[data-palette]")) {
+  button.addEventListener("click", () => paintPalette(button.dataset.palette));
+}
+
+paintPalette(params.get("palette") || root.dataset.palette || "structure");
+

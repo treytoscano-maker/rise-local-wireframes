@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-device="phone" data-view="breakdown" data-skin="photo">
+<html lang="en" data-device="phone" data-view="breakdown" data-skin="photo" data-palette="structure">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300..700;1,400;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="wireframe.css?v=15">
+    <link rel="stylesheet" href="wireframe.css?v=17">
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -33,20 +33,28 @@
       <button data-device="phone" aria-pressed="true">Phone</button>
       <button data-device="desktop" aria-pressed="false">Desktop</button>
     </div>
+    <div class="switch palette-switch" role="group" aria-label="Colour">
+      <button data-palette="structure" aria-pressed="true"><i class="dot" style="--dot:#ffffff; box-shadow: inset 0 0 0 1px #1b1d1f"></i>Structure</button>
+      <button data-palette="evergreen" aria-pressed="false"><i class="dot" style="--dot:#143a2c"></i>Evergreen</button>
+      <button data-palette="sea-island" aria-pressed="false"><i class="dot" style="--dot:#eff2ee"></i>Sea Island</button>
+      <button data-palette="night-sea" aria-pressed="false"><i class="dot" style="--dot:#10343a"></i>Night Sea</button>
+      <button data-palette="pelican-ink" aria-pressed="false"><i class="dot" style="--dot:#0b2f2e"></i>Pelican Ink</button>
+      <button data-palette="civic-cobalt" aria-pressed="false"><i class="dot" style="--dot:#16295c"></i>Civic Cobalt</button>
+    </div>
   </div>
 </header>
 
 <main class="board">
   <div class="intro">
     <h1>One shopper, start to counter.</h1>
-    <p class="premise">Nine screens follow someone from “what's on this weekend” to “show this at the counter.” The base is <b>Structure</b>: black-and-white layout with Ashlee's own market photography as the skin, so layout and flow can be reviewed apart from the identity work. Colour is the last pass, not this one: palettes get tested on these same screens once the structure is agreed.</p>
+    <p class="premise">Nine screens follow someone from “what's on this weekend” to “show this at the counter.” The base is <b>Structure</b>: black-and-white layout with Ashlee's own market photography as the skin, so layout and flow can be reviewed apart from the identity work. Colour is a switch, not a rebuild: the five palettes still in play repaint these same screens, so they can be compared on the real flow rather than on swatches.</p>
     <ul class="legend">
       <li><span class="key key-solid"></span>Black is the one primary action on a screen</li>
       <li><span class="key key-photo"><img src="assets/market-street.jpg" alt=""></span>Real market photos stand in for every listing image</li>
       <li><span class="key key-hatch"></span>Hatch is the one placeholder left: the map on a business profile</li>
       <li><span class="key key-line"></span>Outlined shape is tappable</li>
     </ul>
-    <p class="hint">Every frame is live. Tap a tab, a row or Back inside any phone.</p>
+    <p class="hint">Every frame is live. Tap a tab, a row or Back inside any phone. The Colour switch repaints all nine screens; the rest of the palettes are on the colourway sheets.</p>
   </div>
 
   <div class="journey">
@@ -541,6 +549,6 @@
   </div>
 </template>
 
-<script src="wireframe.js?v=12"></script>
+    <script src="wireframe.js?v=13"></script>
 </body>
 </html>

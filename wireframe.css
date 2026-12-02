@@ -36,20 +36,23 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-o
 
 .review-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 12px;
   min-height: 60px;
   padding: 8px max(4vw, 18px);
   border-bottom: 1px solid var(--line);
   background: #f6f7f5;
 }
-.project { font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em }
+.project { font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap }
 .project span { color: #a4a8a6; margin: 0 6px }
 .switches { display: flex; flex-wrap: wrap; gap: 10px }
 .switch { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: var(--r); background: var(--wash) }
 .switch button { min-height: 34px; padding: 0 14px; border-radius: 4px; font-size: 13px; font-weight: 600 }
 .switch button[aria-pressed="true"] { background: var(--solid); color: var(--solid-ink) }
+.palette-switch button { display: inline-flex; align-items: center; gap: 7px; padding: 0 11px }
+.dot { width: 11px; height: 11px; border-radius: 999px; background: var(--dot); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3); flex: none }
 
 .board { max-width: 1220px; margin: 0 auto; padding: 34px 40px 24px }
 
@@ -83,7 +86,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-o
 
 /* ---------- screen shell ---------- */
 
-.screen { container-type: inline-size; display: flex; flex-direction: column; height: 100%; background: var(--paper) }
+.screen { container-type: inline-size; display: flex; flex-direction: column; height: 100%; background: var(--paper); color: var(--ink) }
 .screen .body { flex: 1; overflow: auto; overscroll-behavior: contain }
 
 .top {
@@ -149,7 +152,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-o
 .btn-quiet { color: var(--ink-2); font-weight: 500 }
 .btn-block { display: flex; width: 100%; margin-top: 8px }
 .btn:hover { border-color: var(--ink-2) }
-.btn-solid:hover { background: #33383b; border-color: #33383b }
+.btn-solid:hover { background: var(--solid-hover, #33383b); border-color: var(--solid-hover, #33383b) }
 .link { font-size: 12.5px; font-weight: 600; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; min-height: 32px }
 
 .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px }
@@ -192,7 +195,7 @@ img.thumb, .thumb img { object-fit: cover; object-position: center 45%; border: 
   font-size: 10px; font-weight: 700;
   padding: 3px 7px;
   border-radius: 3px;
-  background: var(--solid); color: var(--solid-ink);
+  background: var(--accent, var(--solid)); color: var(--accent-ink, var(--solid-ink));
   align-self: center;
 }
 
