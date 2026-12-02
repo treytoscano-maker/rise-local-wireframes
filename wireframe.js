@@ -186,10 +186,10 @@ setView(root.dataset.view || "breakdown");
 const PALETTES = {
   structure: { surface: "#ffffff", ink: "#1b1d1f", brand: "#4b4f52", sun: "#1b1d1f", muted: "#72777a" },
   evergreen: { surface: "#143a2c", ink: "#f2f7f7", brand: "#3f6b4e", sun: "#d6c34f", muted: "#9faf9e" },
-  "sea-island": { surface: "#eff2ee", ink: "#1b4a44", brand: "#2f7a6e", sun: "#d8a25c", muted: "#6d7a72" },
+  "sea-island": { surface: "#f7faf9", ink: "#1b4a44", brand: "#2f7a6e", sun: "#d8a25c", muted: "#6d7a72" },
   "night-sea": { surface: "#10343a", ink: "#f2f7f7", brand: "#2e6b6b", sun: "#d8a25c", muted: "#a9b0a9" },
   "pelican-ink": { surface: "#0b2f2e", ink: "#f7f8f3", brand: "#3a7370", sun: "#d9664a", muted: "#a4b0ad" },
-  "civic-cobalt": { surface: "#16295c", ink: "#f3f4f1", brand: "#3a5aa8", sun: "#d9a441", muted: "#9fa8bc" },
+  "basil-brick": { surface: "#fbfcfa", ink: "#1e3b24", brand: "#4c7a54", sun: "#b4553b", muted: "#6b7466" },
 };
 
 const PALETTE_VARS = [
