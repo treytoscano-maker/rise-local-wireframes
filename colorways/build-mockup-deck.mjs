@@ -20,7 +20,7 @@ const read = (p) => fs.readFileSync(path.join(here, p), "utf8");
 const ctx = { window: {} };
 new Function("window", read("palettes.js"))(ctx.window);
 
-/* the five in use, in the handoff's order: Evergreen & Citrus, Island Pine,
+/* the five in use, in the handoff's order: Evergreen, Island Pine,
    Deep Pine, Deep Pine on Chalk, then the 60·30·10 test */
 const TOP = ["03", "17", "06", "18", "19"];
 
@@ -145,7 +145,7 @@ ul{padding:0;list-style:none}
 <section class="sheet">
   <header class="deck-head">
     <h1>Rise Local · the five colourways</h1>
-    <p><b>Four locked directions</b> — Evergreen &amp; Citrus, Island Pine, Deep Pine and Deep Pine on Chalk — and <b>one test</b>: Evergreen 60·30·10. The same Discover screen in each, so they are judged as a product rather than as swatches. Deep Pine and Deep Pine on Chalk carry no yellow; Evergreen keeps the citrus it was locked with. Everything else explored in this review is archived and is not shown here.</p>
+    <p><b>Four locked directions</b> — Evergreen, Island Pine, Deep Pine and Deep Pine on Chalk — and <b>one test</b>: Evergreen 60·30·10. The same Discover screen in each, so they are judged as a product rather than as swatches. None of the four carries yellow. Everything else explored in this review is archived and is not shown here.</p>
   </header>
   <div class="picks">${picks.map(pickCard).join("\n")}</div>
 </section>

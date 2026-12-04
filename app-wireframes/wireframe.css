@@ -790,8 +790,10 @@ surface; type, spacing and tokens are the board's own. */
 .tk .gate .btn { margin-top: 9px }
 .tk .tk-dock { position: sticky; bottom: 0; z-index: 2; margin: 22px -16px 0; padding: 10px 16px 12px; background: linear-gradient(to bottom, transparent, var(--paper) 34%) }
 
-/* deal page: a short photo band with the ticket lifted over it (screen 05) */
-.tk .dk-cover { position: relative; margin: 0 -16px; height: 76px; background: var(--wash-2); overflow: hidden }
+/* deal page: the business hero, the ticket lifted over its lower edge (screen 05).
+   A 16:9 frame keeps the landscape photo whole instead of slicing a 76px band
+   out of its middle, and every deal renders the same frame. */
+.tk .dk-cover { position: relative; margin: 0 -16px; aspect-ratio: 16 / 9; height: auto; background: var(--wash-2); overflow: hidden }
 .tk .dk-cover img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block }
 .tk .dk-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.24), rgba(0, 0, 0, 0) 70%) }
 .tk.dk .ticket { margin-top: -22px; z-index: 2 }
@@ -818,7 +820,7 @@ html[data-skin="wire"] .sf .cover-meta { color: var(--ink) }
   .page.fg { padding-top: 24px }
 
   .sf .cover { margin: 0; height: 360px; border-radius: 10px }
-  .tk .dk-cover { margin: 0; height: 210px; border-radius: 10px }
+  .tk .dk-cover { margin: 0; aspect-ratio: 16 / 9; height: auto; border-radius: 10px }
   .sf .cover-t { left: 30px; right: 30px; bottom: 38px }
   .sf .cover-t .lede { font-size: 40px; max-width: 12em }
   .sf .cover-meta { font-size: 13.5px }
@@ -990,9 +992,18 @@ html[data-type="cinzel"] .screen .statement {
 .disc-tiles .dk-tile {
   display: grid; justify-items: center; gap: 3px; padding: 7px 4px 8px;
   font-size: 10.5px; font-weight: 600; color: var(--card-ink); border-right: 1px solid var(--card-line);
+  text-decoration: none; -webkit-tap-highlight-color: transparent;
 }
 .disc-tiles .dk-tile:last-child { border-right: 0 }
 .disc-tiles .dk-tile .i { width: 15px; height: 15px; color: var(--card-ink-2) }
+.disc-tiles .dk-tile:hover,
+.tk .dk-tile:hover { background: var(--card-wash) }
+.disc-tiles .dk-tile:focus-visible,
+.tk .dk-tile:focus-visible { outline: 2px solid var(--card-ink); outline-offset: -2px }
+/* a saved deal keeps its state, and the heart fills to say so */
+.dk-save[aria-pressed="true"] { background: var(--card-wash) }
+.dk-save[aria-pressed="true"] .i { fill: currentColor }
+.tk .dk-tile { text-decoration: none }
 
 /* ---------- the map: drawn in the board's own ink ---------- */
 /* No tiles and no third-party skin. Streets, blocks, park and water are drawn

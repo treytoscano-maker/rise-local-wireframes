@@ -141,6 +141,42 @@ for (const button of document.querySelectorAll("button[data-member-state]")) {
   button.addEventListener("click", () => setMember(button.dataset.memberState === "1"));
 }
 
+/* Saved deals: one list in localStorage, so Save survives a reload and the
+   same deal reads saved on every screen it appears on. */
+const SAVED_KEY = "rl-saved-deals-v1";
+function readSaved() {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"));
+  } catch {
+    return new Set();
+  }
+}
+const savedDeals = readSaved();
+
+function applySaved(scope) {
+  for (const toggle of scope.querySelectorAll("[data-save]")) {
+    const on = savedDeals.has(toggle.dataset.save);
+    toggle.setAttribute("aria-pressed", String(on));
+    toggle.classList.toggle("is-saved", on);
+    const label = toggle.querySelector(".dk-tile-t");
+    if (label) label.textContent = on ? "Saved" : "Save";
+  }
+}
+
+/* delegated, because every screen rebuilds its cards on navigation */
+document.addEventListener("click", (event) => {
+  const toggle = event.target.closest("[data-save]");
+  if (!toggle) return;
+  event.preventDefault();
+  const id = toggle.dataset.save;
+  if (savedDeals.has(id)) savedDeals.delete(id);
+  else savedDeals.add(id);
+  try {
+    localStorage.setItem(SAVED_KEY, JSON.stringify([...savedDeals]));
+  } catch {}
+  for (const screen of document.querySelectorAll(".screen")) applySaved(screen);
+});
+
 for (const screen of document.querySelectorAll(".screen")) {
   const trail = [screen.dataset.start || "discover"];
 
@@ -173,6 +209,7 @@ for (const screen of document.querySelectorAll(".screen")) {
     screen.dataset.page = key;
     paintMaps(screen);
     applyMember(screen);
+    applySaved(screen);
     body.scrollTop = 0;
 
     if (moveFocus) {
@@ -307,7 +344,7 @@ setView(root.dataset.view || "breakdown");
  * ------------------------------------------------------------------ */
 const PALETTES = {
   structure: { surface: "#ffffff", ink: "#1b1d1f", brand: "#4b4f52", sun: "#1b1d1f", muted: "#72777a", card: "#ffffff", cardInk: "#1b1d1f", edge: "#dfe1e0" },
-  evergreen: { surface: "#143a2c", ink: "#f2f7f7", brand: "#3f6b4e", sun: "#d6c34f", muted: "#9faf9e", card: "#fbfbf7", cardInk: "#0f2b21" },
+  evergreen: { surface: "#143a2c", ink: "#f2f7f7", brand: "#3f6b4e", sun: "#d8a25c", muted: "#9faf9e", card: "#fbfbf7", cardInk: "#0f2b21" },
   "sea-island": { surface: "#f7faf9", ink: "#1b4a44", brand: "#2f7a6e", sun: "#d8a25c", muted: "#6d7a72", card: "#ffffff", cardInk: "#16332f", edge: "#dfe7e2" },
   /* Sea Island with Evergreen's forest green in the place of its teal: same
      pale field, white cards and sand accent, only the ink moves. */

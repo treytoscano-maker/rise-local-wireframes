@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,400&family=Public+Sans:ital,wght@0,300..700;1,400&family=Source+Sans+3:ital,wght@0,300..700;1,400;1,600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="wireframe.css?v=29">
+    <link rel="stylesheet" href="wireframe.css?v=30">
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -47,7 +47,7 @@
     </div>
     <div class="switch palette-switch" role="group" aria-label="Colour — four locked directions and one test">
       <button data-palette="structure" aria-pressed="true" title="Layout base: ink, hatch and photography, no colour"><i class="dot" style="--dot:#ffffff; box-shadow: inset 0 0 0 1px #1b1d1f"></i>Structure</button>
-      <button data-palette="evergreen" aria-pressed="false" title="Locked direction — forest field, chalk type, citrus sun"><i class="dot" style="--dot:linear-gradient(135deg, #143a2c 55%, #d6c34f 55%)"></i>Evergreen &amp; Citrus</button>
+      <button data-palette="evergreen" aria-pressed="false" title="Locked direction — forest field, chalk type, sand sun, no yellow"><i class="dot" style="--dot:#143a2c"></i>Evergreen</button>
       <button data-palette="island-pine" aria-pressed="false" title="Locked direction"><i class="dot" style="--dot:linear-gradient(135deg, #f7faf9 45%, #143a2c 45%)"></i>Island Pine</button>
       <button data-palette="deep-pine" aria-pressed="false" title="Locked direction — Evergreen on the Night Sea field, no yellow"><i class="dot" style="--dot:#0c2a22"></i>Deep Pine</button>
       <button data-palette="deep-pine-chalk" aria-pressed="false" title="Locked direction — Deep Pine as ink on chalk"><i class="dot" style="--dot:linear-gradient(135deg, #f7faf9 45%, #0c2a22 45%)"></i>Deep Pine · Chalk</button>
@@ -69,7 +69,7 @@
 <main class="board">
   <div class="intro">
     <h1>One shopper, start to counter.</h1>
-    <p class="premise">Nine screens follow someone from “what's on this weekend” to “show this at the counter.” The base is <b>Structure</b>: black-and-white layout with Ashlee's own market photography as the skin, so layout and flow can be reviewed apart from the identity work. Colour is a switch, not a rebuild: <b>four directions are locked</b> — Evergreen &amp; Citrus, Island Pine, Deep Pine, and Deep Pine on chalk — and repaint these same screens, with <b>one test</b> beside them: Evergreen at 60 chalk, 30 green, 10 pale orange. Deep Pine and Deep Pine on chalk carry no yellow; Evergreen keeps its citrus.</p>
+    <p class="premise">Nine screens follow someone from “what's on this weekend” to “show this at the counter.” The base is <b>Structure</b>: black-and-white layout with Ashlee's own market photography as the skin, so layout and flow can be reviewed apart from the identity work. Colour is a switch, not a rebuild: <b>four directions are locked</b> — Evergreen, Island Pine, Deep Pine, and Deep Pine on chalk — and repaint these same screens, with <b>one test</b> beside them: Evergreen at 60 chalk, 30 green, 10 pale orange. None of the four carries yellow.</p>
     <p class="premise">The Pass is now pushed on every screen a shopper can reach without one: a rail of locked Pass deals under the market on Discover, and one locked row at the top of the other listing pages. Each row is the non-member state — a member sees the deal itself in the same place.</p>
     <ul class="legend">
       <li><span class="key key-solid"></span>Black is the one primary action on a screen</li>
@@ -230,11 +230,11 @@
           <span class="ledger-t"><b>10% off any brewed coffee</b><small>Corner Cup · 0.4 mi</small><span class="ledger-tags"><span class="pill">Free</span></span></span>
           <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
         </button>
-        <div class="disc-tiles">
-          <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Directions</button>
-          <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Website</button>
-          <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>Save</button>
-        </div>
+    <div class="disc-tiles">
+      <a class="dk-tile" href="https://www.google.com/maps/dir/?api=1&amp;destination=2210+McGregor+Blvd%2C+Fort+Myers%2C+FL" target="_blank" rel="noopener" aria-label="Directions to Corner Cup (opens in a new tab)"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span class="dk-tile-t">Directions</span></a>
+      <a class="dk-tile" href="https://www.google.com/search?q=Corner+Cup+Fort+Myers+coffee" target="_blank" rel="noopener" aria-label="Website for Corner Cup (opens in a new tab)"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="dk-tile-t">Website</span></a>
+      <button class="dk-tile dk-save" type="button" data-save="corner-cup-coffee" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg><span class="dk-tile-t">Save</span></button>
+    </div>
       </div>
       <div class="disc-card card photo">
         <button class="disc-hit" data-go="deal">
@@ -242,11 +242,11 @@
           <span class="ledger-t"><b>Half-price glazing night</b><small>Calusa Clay Studio · 1.1 mi</small><span class="ledger-tags"><span class="pill" data-pass>Pass</span></span></span>
           <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
         </button>
-        <div class="disc-tiles">
-          <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Directions</button>
-          <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Website</button>
-          <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>Save</button>
-        </div>
+    <div class="disc-tiles">
+      <a class="dk-tile" href="https://www.google.com/maps/dir/?api=1&amp;destination=1812+Fowler+Street%2C+Fort+Myers%2C+FL" target="_blank" rel="noopener" aria-label="Directions to Calusa Clay Studio (opens in a new tab)"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span class="dk-tile-t">Directions</span></a>
+      <a class="dk-tile" href="https://www.google.com/search?q=Calusa+Clay+Studio+Fort+Myers" target="_blank" rel="noopener" aria-label="Website for Calusa Clay Studio (opens in a new tab)"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="dk-tile-t">Website</span></a>
+      <button class="dk-tile dk-save" type="button" data-save="calusa-glazing" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg><span class="dk-tile-t">Save</span></button>
+    </div>
       </div>
     </div>
     <div class="disc-b">
@@ -257,11 +257,11 @@
           <span class="ledger-t"><b>Cape Coral Sunset Market</b><small>Four Freedoms Park</small><span class="ledger-when">Fri, Dec 11 · 5–9 pm</span></span>
           <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
         </button>
-        <div class="disc-tiles">
-          <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Directions</button>
-          <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Website</button>
-          <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>Save</button>
-        </div>
+    <div class="disc-tiles">
+      <a class="dk-tile" href="https://www.google.com/maps/dir/?api=1&amp;destination=Four+Freedoms+Park%2C+Cape+Coral%2C+FL" target="_blank" rel="noopener" aria-label="Directions to Cape Coral Sunset Market (opens in a new tab)"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span class="dk-tile-t">Directions</span></a>
+      <a class="dk-tile" href="https://www.google.com/search?q=Cape+Coral+Sunset+Market+Fort+Myers" target="_blank" rel="noopener" aria-label="Website for Cape Coral Sunset Market (opens in a new tab)"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="dk-tile-t">Website</span></a>
+      <button class="dk-tile dk-save" type="button" data-save="cape-coral-sunset" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg><span class="dk-tile-t">Save</span></button>
+    </div>
       </div>
       <div class="disc-card card photo">
         <button class="disc-hit" data-go="market">
@@ -269,11 +269,11 @@
           <span class="ledger-t"><b>River District Sunday Market</b><small>Centennial Park</small><span class="ledger-when">Sun, Dec 13 · 10 am–2 pm</span></span>
           <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
         </button>
-        <div class="disc-tiles">
-          <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Directions</button>
-          <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Website</button>
-          <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>Save</button>
-        </div>
+    <div class="disc-tiles">
+      <a class="dk-tile" href="https://www.google.com/maps/dir/?api=1&amp;destination=Centennial+Park%2C+Fort+Myers%2C+FL" target="_blank" rel="noopener" aria-label="Directions to River District Sunday Market (opens in a new tab)"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span class="dk-tile-t">Directions</span></a>
+      <a class="dk-tile" href="https://www.google.com/search?q=River+District+Sunday+Market+Fort+Myers" target="_blank" rel="noopener" aria-label="Website for River District Sunday Market (opens in a new tab)"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="dk-tile-t">Website</span></a>
+      <button class="dk-tile dk-save" type="button" data-save="river-district-sunday" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg><span class="dk-tile-t">Save</span></button>
+    </div>
       </div>
     </div>
     <div class="disc-c">
@@ -285,11 +285,11 @@
             <span class="ledger-t"><b>Corner Cup</b><small>Coffee and bakery · 0.4 mi</small></span>
             <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
           </button>
-          <div class="disc-tiles">
-            <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Directions</button>
-            <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Website</button>
-            <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>Save</button>
-          </div>
+      <div class="disc-tiles">
+      <a class="dk-tile" href="https://www.google.com/maps/dir/?api=1&amp;destination=2210+McGregor+Blvd%2C+Fort+Myers%2C+FL" target="_blank" rel="noopener" aria-label="Directions to Corner Cup (opens in a new tab)"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span class="dk-tile-t">Directions</span></a>
+      <a class="dk-tile" href="https://www.google.com/search?q=Corner+Cup+Fort+Myers+coffee" target="_blank" rel="noopener" aria-label="Website for Corner Cup (opens in a new tab)"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="dk-tile-t">Website</span></a>
+      <button class="dk-tile dk-save" type="button" data-save="corner-cup-coffee" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg><span class="dk-tile-t">Save</span></button>
+    </div>
         </div>
         <div class="disc-card card photo">
           <button class="disc-hit" data-go="business">
@@ -297,11 +297,11 @@
             <span class="ledger-t"><b>Gulf Coast Growers</b><small>Produce boxes · 1.4 mi</small></span>
             <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
           </button>
-          <div class="disc-tiles">
-            <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Directions</button>
-            <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Website</button>
-            <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>Save</button>
-          </div>
+      <div class="disc-tiles">
+      <a class="dk-tile" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gulf+Coast+Growers%2C+Fort+Myers%2C+FL" target="_blank" rel="noopener" aria-label="Directions to Gulf Coast Growers (opens in a new tab)"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span class="dk-tile-t">Directions</span></a>
+      <a class="dk-tile" href="https://www.google.com/search?q=Gulf+Coast+Growers+Fort+Myers+produce" target="_blank" rel="noopener" aria-label="Website for Gulf Coast Growers (opens in a new tab)"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="dk-tile-t">Website</span></a>
+      <button class="dk-tile dk-save" type="button" data-save="gulf-coast-growers" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg><span class="dk-tile-t">Save</span></button>
+    </div>
         </div>
         <div class="disc-card card photo">
           <button class="disc-hit" data-go="business">
@@ -309,11 +309,11 @@
             <span class="ledger-t"><b>Calusa Clay Studio</b><small>Pottery · 1.1 mi</small></span>
             <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
           </button>
-          <div class="disc-tiles">
-            <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Directions</button>
-            <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Website</button>
-            <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>Save</button>
-          </div>
+      <div class="disc-tiles">
+      <a class="dk-tile" href="https://www.google.com/maps/dir/?api=1&amp;destination=1812+Fowler+Street%2C+Fort+Myers%2C+FL" target="_blank" rel="noopener" aria-label="Directions to Calusa Clay Studio (opens in a new tab)"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span class="dk-tile-t">Directions</span></a>
+      <a class="dk-tile" href="https://www.google.com/search?q=Calusa+Clay+Studio+Fort+Myers" target="_blank" rel="noopener" aria-label="Website for Calusa Clay Studio (opens in a new tab)"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="dk-tile-t">Website</span></a>
+      <button class="dk-tile dk-save" type="button" data-save="calusa-studio" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg><span class="dk-tile-t">Save</span></button>
+    </div>
         </div>
       </div>
     </div>
@@ -502,10 +502,10 @@
               <span class="row-t"><b>Calusa Clay Studio</b><small>1812 Fowler Street · 1.1 mi</small></span>
               <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
             </button>
-            <div class="dk-tiles">
-              <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Directions</button>
-              <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Website</button>
-              <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>Save</button>
+<div class="dk-tiles">
+              <a class="dk-tile" href="https://www.google.com/maps/dir/?api=1&amp;destination=1812+Fowler+Street%2C+Fort+Myers%2C+FL" target="_blank" rel="noopener" aria-label="Directions to Calusa Clay Studio (opens in a new tab)"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span class="dk-tile-t">Directions</span></a>
+              <a class="dk-tile" href="https://www.google.com/search?q=Calusa+Clay+Studio+Fort+Myers" target="_blank" rel="noopener" aria-label="Website for Calusa Clay Studio (opens in a new tab)"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="dk-tile-t">Website</span></a>
+              <button class="dk-tile dk-save" type="button" data-save="calusa-glazing" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg><span class="dk-tile-t">Save</span></button>
             </div>
           </div>
         </div>
@@ -685,6 +685,6 @@
   </div>
 </template>
 
-    <script src="wireframe.js?v=21"></script>
+    <script src="wireframe.js?v=22"></script>
 </body>
 </html>

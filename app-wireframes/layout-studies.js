@@ -7,7 +7,7 @@ const root = document.documentElement;
 
 const PALETTES = {
   structure: { surface: "#ffffff", ink: "#1b1d1f", muted: "#72777a", sun: "#1b1d1f", card: "#ffffff", cardInk: "#1b1d1f", edge: "#d8dada" },
-  evergreen: { surface: "#143a2c", ink: "#f2f7f7", muted: "#9faf9e", sun: "#d6c34f", card: "#fbfbf7", cardInk: "#0f2b21" },
+  evergreen: { surface: "#143a2c", ink: "#f2f7f7", muted: "#9faf9e", sun: "#d8a25c", card: "#fbfbf7", cardInk: "#0f2b21" },
   "island-pine": { surface: "#f7faf9", ink: "#143a2c", muted: "#6d7a72", sun: "#d8a25c", card: "#ffffff", cardInk: "#0f2b21", edge: "#dfe7e2" },
   "deep-pine": { surface: "#0c2a22", ink: "#f2f7f7", muted: "#9faf9e", sun: "#d8a25c", card: "#fbfbf7", cardInk: "#0f2b21" },
   "deep-pine-chalk": { surface: "#f7faf9", ink: "#0c2a22", muted: "#6d7a72", sun: "#d8a25c", card: "#ffffff", cardInk: "#0c2a22", edge: "#dfe7e2" },

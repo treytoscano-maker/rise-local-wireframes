@@ -81,7 +81,7 @@ svg.defs { position: absolute; width: 0; height: 0; overflow: hidden }
 .key { width: 16px; height: 16px; border: 1px solid #b3b7b4; flex: none; border-radius: 3px }
 .key-chalk { background: #fbfbf7; border-color: #ddd9cd }
 .key-line { border-style: solid; border-color: #1b1d1f; background: transparent }
-.key-accent { background: #d6c34f; border-color: #d6c34f }
+.key-accent { background: #d8a25c; border-color: #d8a25c }
 .key-field { background: #10343a; border-color: #10343a }
 
 .set { padding: 30px 0 6px; border-top: 1px solid #c6c9ca; margin-top: 30px }
