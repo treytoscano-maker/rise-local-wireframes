@@ -13,6 +13,92 @@ const SECTION = {
   pass: "profile",
 };
 
+/* ------------------------------------------------------------------ *
+ * Stylised maps. Streets, blocks, park and water are drawn from the
+ * palette, so a map repaints with the colour switch. A market is a basket
+ * pin, a business a teardrop carrying its monogram, the shopper a ringed
+ * dot. No tiles, no third-party skin, and no accent: the accent is the Pass.
+ * ------------------------------------------------------------------ */
+const MAP_SPECS = {
+  market: {
+    caption: ["Courtyard Square · 0.8 mi", "6 min walk"],
+    pins: [
+      { kind: "market", x: 132, y: 74 },
+      { kind: "biz", x: 74, y: 116, tag: "CC" },
+      { kind: "biz", x: 216, y: 92, tag: "GG" },
+      { kind: "biz", x: 188, y: 138, tag: "CL" },
+      { kind: "you", x: 106, y: 146 },
+    ],
+  },
+  deal: {
+    caption: ["1812 Fowler Street · 1.1 mi", "4 min drive"],
+    pins: [
+      { kind: "biz", x: 148, y: 78, tag: "CL" },
+      { kind: "market", x: 82, y: 128 },
+      { kind: "biz", x: 228, y: 116, tag: "CC" },
+      { kind: "you", x: 114, y: 148 },
+    ],
+  },
+  business: {
+    caption: ["2210 McGregor Blvd · 0.4 mi", "3 min walk"],
+    pins: [
+      { kind: "biz", x: 148, y: 78, tag: "CC" },
+      { kind: "market", x: 232, y: 124 },
+      { kind: "you", x: 110, y: 144 },
+    ],
+  },
+};
+
+const MAP_BASE = `
+  <rect class="rlmap-land" width="300" height="200"/>
+  <rect class="rlmap-park" x="214" y="16" width="70" height="52" rx="4"/>
+  <path class="rlmap-water" d="M0 176c34-13 58 7 92 1s62-15 96-3 74 3 112 5v21H0Z"/>
+  <g>
+    <rect class="rlmap-block" x="18" y="20" width="56" height="46" rx="3"/>
+    <rect class="rlmap-block" x="96" y="20" width="44" height="30" rx="3"/>
+    <rect class="rlmap-block" x="158" y="20" width="34" height="46" rx="3"/>
+    <rect class="rlmap-block" x="18" y="98" width="42" height="30" rx="3"/>
+    <rect class="rlmap-block" x="96" y="98" width="54" height="30" rx="3"/>
+    <rect class="rlmap-block" x="158" y="98" width="46" height="30" rx="3"/>
+    <rect class="rlmap-block" x="224" y="98" width="58" height="30" rx="3"/>
+    <rect class="rlmap-block" x="18" y="148" width="58" height="22" rx="3"/>
+    <rect class="rlmap-block" x="224" y="148" width="58" height="22" rx="3"/>
+  </g>
+  <path class="rlmap-road rlmap-minor" stroke-width="2" d="M0 140h300"/>
+  <path class="rlmap-road" stroke-width="9" d="M0 86h300"/>
+  <path class="rlmap-road" stroke-width="8" d="M86 0v200"/>
+  <path class="rlmap-road" stroke-width="8" d="M210 0v200"/>
+`;
+
+function pinSVG(pin) {
+  if (pin.kind === "market") {
+    return `<g class="rlmap-pin-market" transform="translate(${pin.x} ${pin.y})">
+      <circle class="pin-body" r="11"/>
+      <path class="pin-glyph" d="M-5.6-2.6h11.2l-1.4 5.6a1.3 1.3 0 0 1-1.3.9h-5.8a1.3 1.3 0 0 1-1.3-.9z"/>
+      <path class="pin-glyph" d="M-2.6-2.6-1.6-5.4M2.6-2.6 1.6-5.4"/>
+    </g>`;
+  }
+  if (pin.kind === "biz") {
+    return `<g class="rlmap-pin-biz" transform="translate(${pin.x} ${pin.y})">
+      <path class="pin-body" d="M0 12C0 12 10 3.6 10-2.4a10 10 0 1 0-20 0C-10 3.6 0 12 0 12Z"/>
+      <text y="0">${pin.tag}</text>
+    </g>`;
+  }
+  return `<g class="rlmap-you" transform="translate(${pin.x} ${pin.y})"><circle class="pin-ring" r="9"/><circle class="pin-dot" r="3.4"/></g>`;
+}
+
+function paintMaps(scope) {
+  for (const host of scope.querySelectorAll("[data-map]")) {
+    const spec = MAP_SPECS[host.dataset.map];
+    if (!spec) continue;
+    host.innerHTML =
+      `<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Stylised map, ${spec.caption[0]}">` +
+      MAP_BASE +
+      spec.pins.map(pinSVG).join("") +
+      `</svg><figcaption><b>${spec.caption[0]}</b><span>${spec.caption[1]}</span></figcaption>`;
+  }
+}
+
 for (const button of document.querySelectorAll("button[data-device]")) {
   button.addEventListener("click", () => {
     root.dataset.device = button.dataset.device;
@@ -52,6 +138,7 @@ for (const screen of document.querySelectorAll(".screen")) {
 
     screen.replaceChildren(top, body, tabs);
     screen.dataset.page = key;
+    paintMaps(screen);
     body.scrollTop = 0;
 
     if (moveFocus) {
@@ -190,6 +277,13 @@ const PALETTES = {
   /* Sea Island with Evergreen's forest green in the place of its teal: same
      pale field, white cards and sand accent, only the ink moves. */
   "island-pine": { surface: "#f7faf9", ink: "#143a2c", brand: "#3f6b4e", sun: "#d8a25c", muted: "#6d7a72", card: "#ffffff", cardInk: "#0f2b21", edge: "#dfe7e2" },
+  /* the four locked directions. Deep Pine is Evergreen's composition on the
+     Night Sea field with the yellow taken out of the sun; the chalk version
+     puts the same green in the type. */
+  "deep-pine": { surface: "#0c2a22", ink: "#f2f7f7", brand: "#3f6b4e", sun: "#d8a25c", muted: "#9faf9e", card: "#fbfbf7", cardInk: "#0f2b21" },
+  "deep-pine-chalk": { surface: "#f7faf9", ink: "#0c2a22", brand: "#3f6b4e", sun: "#d8a25c", muted: "#6d7a72", card: "#ffffff", cardInk: "#0c2a22", edge: "#dfe7e2" },
+  /* the one test: 60 chalk, 30 green, 10 pale old-Florida orange */
+  "evergreen-6010": { surface: "#f8f8f3", ink: "#1f4a39", brand: "#2f6b4e", sun: "#ce9070", muted: "#6e7a6e", card: "#ffffff", cardInk: "#1f4a39", edge: "#e2e4da" },
   "night-sea": { surface: "#10343a", ink: "#f2f7f7", brand: "#2e6b6b", sun: "#d8a25c", muted: "#a9b0a9", card: "#fbfbf7", cardInk: "#0c272c" },
   "pelican-ink": { surface: "#0b2f2e", ink: "#f7f8f3", brand: "#3a7370", sun: "#d9664a", muted: "#a4b0ad", card: "#fbfbf7", cardInk: "#08211f" },
   "basil-brick": { surface: "#fbfcfa", ink: "#1e3b24", brand: "#4c7a54", sun: "#b4553b", muted: "#6b7466", card: "#ffffff", cardInk: "#1e3b24", edge: "#dfe2d7" },

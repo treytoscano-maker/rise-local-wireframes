@@ -55,6 +55,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .p-head p{font-size:11.5px;line-height:1.4;color:var(--chrome-muted);margin-top:3px;max-width:36ch}
 .p-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
 .pick{font-size:8.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#dfe2dc;color:#3e4a40;border-radius:3px;padding:2px 5px;white-space:nowrap}
+.pick.dir{background:#143a2c;color:#f7faf9}
 .ratio{font:600 10.5px/1.45 var(--mono);color:var(--chrome-ink-2);white-space:nowrap}
 .p-mark{background:var(--paper);color:var(--ink);border:1px solid #00000014;border-radius:4px;display:grid;place-items:center;padding:18px 14px;min-height:104px}
 .lockup{display:block;width:100%;height:auto;max-width:300px}
@@ -156,7 +157,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 <main class="board">
   <div class="intro">
-    <p class="eyebrow">30 palettes · December 2, 2026 · colour only</p>
+    <p class="eyebrow">32 palettes · December 2, 2026 · colour only</p>
     <h1>Where the green goes — and what could replace it.</h1>
     <p class="premise">Draft 1 asked whether green was the problem. This pass tests the answer three ways, on the same lockup, market card and action row: <b>green as the whole field</b> (the direction you picked), <b>green as ink on a light that is not cream</b>, and <b>no green at all</b>, built as a field rather than a pale wash. Cream and beige are pulled back to a short list of cool lights, so the page stops being the brand and starts holding it. Nothing here is finished brand work — it is a colour test on the mark, type and layout already on the other boards.</p>
     <ul class="legend">
@@ -247,7 +248,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <div class="p-head">
     <span class="p-num">03</span>
     <div><h3>Evergreen & Citrus</h3><p>Your pick. Forest field; citrus sun instead of gold.</p></div>
-    <div class="p-meta"><span class="ratio" data-ratio>—</span><span class="pick">Trey's pick</span></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span><span class="pick">Trey's pick</span><span class="pick dir">Locked</span></div>
   </div>
   <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Evergreen & Citrus"><use href="#mark-daybreak" data-use/></svg></div>
   <div class="p-invert">
@@ -318,11 +319,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A7B3AC</small></li>
   </ul>
 </article>
-<article class="palette field" style="--ink:#F6F7F4;--paper:#0C2A22;--second:#356B52;--sun:#D9B26A;--sun-hi:#E7CFA3;--sun-mid:#AE8E55;--sun-lo:#876E42;--muted:#9DAFA4;--tag:#1B1D1F;--bar:#F6F7F4;--bar-text:#0C2A22" data-name="Deep Pine">
+<article class="palette field" style="--ink:#F2F7F7;--paper:#0C2A22;--second:#3F6B4E;--sun:#D8A25C;--sun-hi:#E7C59A;--sun-mid:#AD824A;--sun-lo:#866439;--muted:#9FAF9E;--tag:#1B1D1F;--bar:#F2F7F7;--bar-text:#0C2A22" data-name="Deep Pine">
   <div class="p-head">
     <span class="p-num">06</span>
-    <div><h3>Deep Pine</h3><p>Almost black-green. The quietest field here, and the most expensive-looking.</p></div>
-    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+    <div><h3>Deep Pine</h3><p>Locked direction. Evergreen one green deeper: the Night Sea field, chalk type, sand sun, and no yellow.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span><span class="pick dir">Locked</span></div>
   </div>
   <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Deep Pine"><use href="#mark-daybreak" data-use/></svg></div>
   <div class="p-invert">
@@ -336,11 +337,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <span class="p-link">All deals</span>
   </div>
   <ul class="p-swatches">
-    <li><i style="background:var(--ink)"></i><b>Salt</b><small>#F6F7F4</small></li>
-    <li><i style="background:var(--second)"></i><b>Pine</b><small>#356B52</small></li>
-    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D9B26A</small></li>
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F2F7F7</small></li>
+    <li><i style="background:var(--second)"></i><b>Evergreen</b><small>#3F6B4E</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D8A25C</small></li>
     <li><i style="background:var(--paper)"></i><b>Field</b><small>#0C2A22</small></li>
-    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#9DAFA4</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#9FAF9E</small></li>
   </ul>
 </article>
 <article class="palette field" style="--ink:#F5F6F2;--paper:#173A33;--second:#4A7A66;--sun:#DFAF4E;--sun-hi:#EBCD91;--sun-mid:#B28C3E;--sun-lo:#8A6D30;--muted:#A3B0A9;--tag:#1B1D1F;--bar:#F5F6F2;--bar-text:#173A33" data-name="Spruce & Chalk">
@@ -600,7 +601,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <div class="p-head">
     <span class="p-num">17</span>
     <div><h3>Island Pine</h3><p>Sea Island with the blue taken out: forest ink on the same mint paper, sand accent.</p></div>
-    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span><span class="pick dir">Locked</span></div>
   </div>
   <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Island Pine"><use href="#mark-daybreak" data-use/></svg></div>
   <div class="p-invert">
@@ -621,9 +622,59 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <li><i style="background:var(--muted)"></i><b>Muted</b><small>#6D7A72</small></li>
   </ul>
 </article>
-<article class="palette" style="--ink:#1E3B24;--paper:#F4F5F1;--second:#4C7A54;--sun:#B4553B;--sun-hi:#D19685;--sun-mid:#90442F;--sun-lo:#703525;--muted:#6B7466;--tag:#FFFFFF;--bar:#1E3B24;--bar-text:#F4F5F1" data-name="Basil & Brick">
+<article class="palette" style="--ink:#0C2A22;--paper:#F7FAF9;--second:#3F6B4E;--sun:#D8A25C;--sun-hi:#E7C59A;--sun-mid:#AD824A;--sun-lo:#866439;--muted:#6D7A72;--tag:#1B1D1F;--bar:#0C2A22;--bar-text:#F7FAF9" data-name="Deep Pine on Chalk">
   <div class="p-head">
     <span class="p-num">18</span>
+    <div><h3>Deep Pine on Chalk</h3><p>The locked Deep Pine turned around: the same green as ink on chalk, sand accent, white cards.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span><span class="pick dir">Locked</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Deep Pine on Chalk"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Deep Pine</b><small>#0C2A22</small></li>
+    <li><i style="background:var(--second)"></i><b>Pine</b><small>#3F6B4E</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D8A25C</small></li>
+    <li><i style="background:var(--paper)"></i><b>Chalk</b><small>#F7FAF9</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#6D7A72</small></li>
+  </ul>
+</article>
+<article class="palette" style="--ink:#1F4A39;--paper:#F8F8F3;--second:#2F6B4E;--sun:#CE9070;--sun-hi:#E1BAA6;--sun-mid:#A5735A;--sun-lo:#805945;--muted:#6E7A6E;--tag:#1B1D1F;--bar:#1F4A39;--bar-text:#F8F8F3" data-name="Evergreen 60·30·10">
+  <div class="p-head">
+    <span class="p-num">19</span>
+    <div><h3>Evergreen 60·30·10</h3><p>The one test: 60 chalk, 30 green (type, mark and action), 10 pale old-Florida orange on the sun and the chip.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Evergreen 60·30·10"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Evergreen</b><small>#1F4A39</small></li>
+    <li><i style="background:var(--second)"></i><b>Pine</b><small>#2F6B4E</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#CE9070</small></li>
+    <li><i style="background:var(--paper)"></i><b>Chalk</b><small>#F8F8F3</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#6E7A6E</small></li>
+  </ul>
+</article>
+<article class="palette" style="--ink:#1E3B24;--paper:#F4F5F1;--second:#4C7A54;--sun:#B4553B;--sun-hi:#D19685;--sun-mid:#90442F;--sun-lo:#703525;--muted:#6B7466;--tag:#FFFFFF;--bar:#1E3B24;--bar-text:#F4F5F1" data-name="Basil & Brick">
+  <div class="p-head">
+    <span class="p-num">20</span>
     <div><h3>Basil & Brick</h3><p>Basil ink with a brick sun; the accent stops being gold.</p></div>
     <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
   </div>
@@ -648,7 +699,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </article>
 <article class="palette" style="--ink:#1A2B24;--paper:#F3F2EC;--second:#3C6B52;--sun:#C8A24A;--sun-hi:#DDC58F;--sun-mid:#A0823B;--sun-lo:#7C642E;--muted:#6E7568;--tag:#1B1D1F;--bar:#1A2B24;--bar-text:#F3F2EC" data-name="Ink & Gold">
   <div class="p-head">
-    <span class="p-num">19</span>
+    <span class="p-num">21</span>
     <div><h3>Ink & Gold</h3><p>The greenest black type, chalk page, one gold sun.</p></div>
     <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
   </div>
@@ -676,7 +727,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <p class="section-note">The honest test of Ashlee's instinct. Pale green failed because it is neither neutral nor a colour; these commit to a strong field and let chalk carry the type. Cobalt, mulberry, oxblood, black, aubergine, navy, slate, terracotta — each with a single accent and no second hue. <b>If she wants out of green, this is what out of green can look like without going generic.</b></p>
 <article class="palette field" style="--ink:#F3F4F1;--paper:#16295C;--second:#3A5AA8;--sun:#D9A441;--sun-hi:#E7C789;--sun-mid:#AE8334;--sun-lo:#876628;--muted:#9FA8BC;--tag:#1B1D1F;--bar:#F3F4F1;--bar-text:#16295C" data-name="Civic Cobalt">
   <div class="p-head">
-    <span class="p-num">20</span>
+    <span class="p-num">22</span>
     <div><h3>Civic Cobalt</h3><p>The strongest non-green option: a navy field a city could actually own.</p></div>
     <div class="p-meta"><span class="ratio" data-ratio>—</span><span class="pick">Trey's pick</span></div>
   </div>
@@ -701,7 +752,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </article>
 <article class="palette field" style="--ink:#F6F1F4;--paper:#4A1B33;--second:#7A3A57;--sun:#D27390;--sun-hi:#E3A8BA;--sun-mid:#A85C73;--sun-lo:#824759;--muted:#B0A1AA;--tag:#1B1D1F;--bar:#F6F1F4;--bar-text:#4A1B33" data-name="Market Press">
   <div class="p-head">
-    <span class="p-num">21</span>
+    <span class="p-num">23</span>
     <div><h3>Market Press</h3><p>Mulberry field with a rose sun. Reads local-editorial, not corporate.</p></div>
     <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
   </div>
@@ -726,7 +777,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </article>
 <article class="palette field" style="--ink:#F6F4F1;--paper:#4A1220;--second:#7E2E3C;--sun:#D9A24B;--sun-hi:#E7C58F;--sun-mid:#AE823C;--sun-lo:#87642F;--muted:#B3A6A4;--tag:#1B1D1F;--bar:#F6F4F1;--bar-text:#4A1220" data-name="Oxblood & Chalk">
   <div class="p-head">
-    <span class="p-num">22</span>
+    <span class="p-num">24</span>
     <div><h3>Oxblood & Chalk</h3><p>Deep wine field, chalk type, antique gold. The most traditional here.</p></div>
     <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
   </div>
@@ -751,7 +802,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </article>
 <article class="palette field" style="--ink:#F5F5F2;--paper:#141414;--second:#3A3A38;--sun:#E9A13B;--sun-hi:#F1C585;--sun-mid:#BA812F;--sun-lo:#906425;--muted:#A6A6A1;--tag:#141414;--bar:#F5F5F2;--bar-text:#141414" data-name="Ink & Marigold">
   <div class="p-head">
-    <span class="p-num">23</span>
+    <span class="p-num">25</span>
     <div><h3>Ink & Marigold</h3><p>No brand hue at all — black field, chalk type, one marigold. The high-contrast option.</p></div>
     <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
   </div>
@@ -776,7 +827,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </article>
 <article class="palette field" style="--ink:#F3F0EC;--paper:#2E1638;--second:#5B3268;--sun:#E08A4B;--sun-hi:#ECB68F;--sun-mid:#B36E3C;--sun-lo:#8B562F;--muted:#AEA3B2;--tag:#1B1D1F;--bar:#F3F0EC;--bar-text:#2E1638" data-name="Aubergine & Apricot">
   <div class="p-head">
-    <span class="p-num">24</span>
+    <span class="p-num">26</span>
     <div><h3>Aubergine & Apricot</h3><p>Purple-black field with apricot. Warmer than it sounds, and nothing like green.</p></div>
     <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
   </div>
@@ -801,7 +852,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </article>
 <article class="palette field" style="--ink:#F2F3EE;--paper:#101F3A;--second:#2C4570;--sun:#CBD24E;--sun-hi:#DFE391;--sun-mid:#A2A83E;--sun-lo:#7E8230;--muted:#A3ACB8;--tag:#1B1D1F;--bar:#F2F3EE;--bar-text:#101F3A" data-name="Navy & Citron">
   <div class="p-head">
-    <span class="p-num">25</span>
+    <span class="p-num">27</span>
     <div><h3>Navy & Citron</h3><p>Keeps the citrus you liked, but the field is navy rather than green.</p></div>
     <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
   </div>
@@ -826,7 +877,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </article>
 <article class="palette field" style="--ink:#F4F4F0;--paper:#22303A;--second:#405663;--sun:#EFC85E;--sun-hi:#F5DD9B;--sun-mid:#BFA04B;--sun-lo:#947C3A;--muted:#A8B0B3;--tag:#1B1D1F;--bar:#F4F4F0;--bar-text:#22303A" data-name="Slate & Butter">
   <div class="p-head">
-    <span class="p-num">26</span>
+    <span class="p-num">28</span>
     <div><h3>Slate & Butter</h3><p>Cool slate with a butter sun — quiet enough for a business directory.</p></div>
     <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
   </div>
@@ -851,7 +902,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </article>
 <article class="palette field" style="--ink:#F5F6F4;--paper:#1E2A32;--second:#3C5560;--sun:#E2704F;--sun-hi:#EDA692;--sun-mid:#B55A3F;--sun-lo:#8C4531;--muted:#A6AEAF;--tag:#1B1D1F;--bar:#F5F6F4;--bar-text:#1E2A32" data-name="Steel & Coral">
   <div class="p-head">
-    <span class="p-num">27</span>
+    <span class="p-num">29</span>
     <div><h3>Steel & Coral</h3><p>Steel blue with coral; the friendliest of the cool fields.</p></div>
     <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
   </div>
@@ -876,7 +927,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </article>
 <article class="palette field" style="--ink:#F7F5F1;--paper:#6E2B22;--second:#93513F;--sun:#E5C27C;--sun-hi:#EFD9AE;--sun-mid:#B79B63;--sun-lo:#8E784D;--muted:#C0AAA4;--tag:#1B1D1F;--bar:#F7F5F1;--bar-text:#6E2B22" data-name="Brick & Salt">
   <div class="p-head">
-    <span class="p-num">28</span>
+    <span class="p-num">30</span>
     <div><h3>Brick & Salt</h3><p>Terracotta field — a market colour, not a tech one. Salt type.</p></div>
     <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
   </div>
@@ -901,7 +952,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </article>
 <article class="palette field" style="--ink:#5C1F3D;--paper:#F4F1F3;--second:#8C3A5C;--sun:#D26C8A;--sun-hi:#E3A4B6;--sun-mid:#A8566E;--sun-lo:#824356;--muted:#7A6A72;--tag:#1B1D1F;--bar:#5C1F3D;--bar-text:#F4F1F3" data-name="Mulberry on Chalk">
   <div class="p-head">
-    <span class="p-num">29</span>
+    <span class="p-num">31</span>
     <div><h3>Mulberry on Chalk</h3><p>The mulberry idea on a light page, if the field feels too heavy for the app.</p></div>
     <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
   </div>
@@ -926,7 +977,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </article>
 <article class="palette field" style="--ink:#1B2C63;--paper:#F5F6F3;--second:#2F4E9C;--sun:#D9A441;--sun-hi:#E7C789;--sun-mid:#AE8334;--sun-lo:#876628;--muted:#6C7488;--tag:#1B1D1F;--bar:#1B2C63;--bar-text:#F5F6F3" data-name="Cobalt on Chalk">
   <div class="p-head">
-    <span class="p-num">30</span>
+    <span class="p-num">32</span>
     <div><h3>Cobalt on Chalk</h3><p>Cobalt as ink rather than field: the latest, cleanest way to leave green.</p></div>
     <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
   </div>
@@ -1209,7 +1260,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     </ul>
   </section>
 
-  <footer class="review-foot">Fort Myers edition <span>Fictional listings · Dec 2, 2026 · Colour only; mark, type and layout unchanged from Draft 1 · 30 palettes</span></footer>
+  <footer class="review-foot">Fort Myers edition <span>Fictional listings · Dec 2, 2026 · Colour only; mark, type and layout unchanged from Draft 1 · 32 palettes</span></footer>
 </main>
 
 <script>

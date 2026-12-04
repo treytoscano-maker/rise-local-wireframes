@@ -84,6 +84,7 @@ const FIELD = [
     muted: "#9FAF9E",
     tag: "#143A2C",
     pick: true,
+    dir: true,
   },
   {
     name: "Night Sea · Brass",
@@ -113,16 +114,17 @@ const FIELD = [
   },
   {
     name: "Deep Pine",
-    note: "Almost black-green. The quietest field here, and the most expensive-looking.",
-    ink: "#F6F7F4",
-    inkLabel: "Salt",
-    second: "#356B52",
-    secondLabel: "Pine",
+    note: "Locked direction. Evergreen one green deeper: the Night Sea field, chalk type, sand sun, and no yellow.",
+    ink: "#F2F7F7",
+    inkLabel: "Chalk",
+    second: "#3F6B4E",
+    secondLabel: "Evergreen",
     paper: "#0C2A22",
     paperLabel: "Field",
-    sun: "#D9B26A",
-    muted: "#9DAFA4",
+    sun: "#D8A25C",
+    muted: "#9FAF9E",
     tag: "#0C2A22",
+    dir: true,
   },
   {
     name: "Spruce & Chalk",
@@ -270,6 +272,34 @@ const INK_ON_LIGHT = [
     sun: "#D8A25C",
     muted: "#6D7A72",
     tag: "#143A2C",
+    dir: true,
+  },
+  {
+    name: "Deep Pine on Chalk",
+    note: "The locked Deep Pine turned around: the same green as ink on chalk, sand accent, white cards.",
+    ink: "#0C2A22",
+    inkLabel: "Deep Pine",
+    second: "#3F6B4E",
+    secondLabel: "Pine",
+    paper: "#F7FAF9",
+    paperLabel: "Chalk",
+    sun: "#D8A25C",
+    muted: "#6D7A72",
+    tag: "#0C2A22",
+    dir: true,
+  },
+  {
+    name: "Evergreen 60·30·10",
+    note: "The one test: 60 chalk, 30 green (type, mark and action), 10 pale old-Florida orange on the sun and the chip.",
+    ink: "#1F4A39",
+    inkLabel: "Evergreen",
+    second: "#2F6B4E",
+    secondLabel: "Pine",
+    paper: "#F8F8F3",
+    paperLabel: "Chalk",
+    sun: "#CE9070",
+    muted: "#6E7A6E",
+    tag: "#1F4A39",
   },
   {
     name: "Basil & Brick",
@@ -511,7 +541,7 @@ function card(p, extraClass = "") {
     `--bar:${p.ink}`,
     `--bar-text:${p.paper}`,
   ].join(";");
-  const pick = p.pick ? `<span class="pick">Trey's pick</span>` : "";
+  const pick = (p.pick ? `<span class="pick">Trey's pick</span>` : "") + (p.dir ? `<span class="pick dir">Locked</span>` : "");
   return `<article class="palette${extraClass}" style="${style}" data-name="${p.name}">
   <div class="p-head">
     <span class="p-num">${pad(num)}</span>
@@ -649,6 +679,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .p-head p{font-size:11.5px;line-height:1.4;color:var(--chrome-muted);margin-top:3px;max-width:36ch}
 .p-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
 .pick{font-size:8.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#dfe2dc;color:#3e4a40;border-radius:3px;padding:2px 5px;white-space:nowrap}
+.pick.dir{background:#143a2c;color:#f7faf9}
 .ratio{font:600 10.5px/1.45 var(--mono);color:var(--chrome-ink-2);white-space:nowrap}
 .p-mark{background:var(--paper);color:var(--ink);border:1px solid #00000014;border-radius:4px;display:grid;place-items:center;padding:18px 14px;min-height:104px}
 .lockup{display:block;width:100%;height:auto;max-width:300px}
