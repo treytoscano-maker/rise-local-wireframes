@@ -1033,3 +1033,5 @@ html[data-member="1"] .lock-head .link { visibility: hidden }
 .passline-ok .i { width: 15px; height: 15px }
 .lock-terms { margin-top: 9px; font-size: 10.5px; line-height: 1.35; color: var(--card-ink) }
 .member-switch button { min-width: 78px; justify-content: center }
+
+html[data-member="1"] .member-card .st-nm { display: none }
