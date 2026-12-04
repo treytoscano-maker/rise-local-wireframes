@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rise Local · Palettes on the wireframe</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --chrome-ink:#1b1d1f;--chrome-ink-2:#4b4f52;--chrome-muted:#72777a;--line:#c6c9ca;--board:#eaebe9;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{background:var(--board)}
+body{margin:0;min-width:320px;color:var(--chrome-ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,figure{margin:0}
+ul{padding:0;list-style:none}
+.review-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:8px max(3vw,16px);background:#f6f7f5;border-bottom:1px solid var(--line)}
+.project{font-size:13px;font-weight:600;letter-spacing:-.01em}
+.project span{color:#a4a8a6;margin:0 6px}
+.nav{display:flex;gap:14px;font-size:12.5px}
+.nav a{color:var(--chrome-ink-2);text-decoration:none;border-bottom:1px solid #00000026;padding-bottom:1px}
+.nav a[aria-current]{color:var(--chrome-ink);border-color:var(--chrome-ink)}
+.board{max-width:1240px;margin:0 auto;padding:30px 26px 40px}
+.intro{border-bottom:1px solid #a9adaa;padding-bottom:20px}
+.intro h1{font:italic 400 clamp(30px,4.2vw,50px)/1.05 "Georgia","Times New Roman",serif;letter-spacing:-.025em;max-width:18em}
+.intro p{margin-top:12px;max-width:74ch;font-size:14.5px;line-height:1.55;color:var(--chrome-ink-2)}
+.intro b{color:var(--chrome-ink)}
+.group{margin-top:30px}
+.group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;padding-bottom:12px;border-bottom:1px solid #b6bab7;margin-bottom:22px}
+.group-head h2{font-size:16px;letter-spacing:-.01em}
+.group-head p{font-size:12.5px;color:var(--chrome-muted);max-width:70ch;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,365px);justify-content:center;gap:30px 20px}
+
+/* ---- the phone: app frame size 365 x 690 ---- */
+.wf{display:grid;gap:8px;justify-items:stretch}
+.wf figcaption{display:flex;align-items:baseline;gap:8px;font-size:12.5px;font-weight:600;color:var(--chrome-ink)}
+.wf figcaption b{font:600 10px/18px var(--mono);border:1px solid #b3b7b4;border-radius:3px;min-width:22px;height:18px;display:grid;place-items:center;color:var(--chrome-ink-2);font-weight:700}
+.wf figcaption span{margin-left:auto;font:600 10px/1 var(--mono);color:var(--chrome-muted);letter-spacing:.02em}
+
+.phone{
+  width:365px;height:690px;display:flex;flex-direction:column;overflow:hidden;
+  background:var(--paper);color:var(--ink);border-radius:18px;
+  border:1px solid rgba(0,0,0,.16);
+  box-shadow:0 6px 18px rgba(0,0,0,.10);
+  font-size:13px;line-height:1.45;
+}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 16px;border-bottom:1px solid color-mix(in srgb, var(--ink) 16%, transparent)}
+.brand{display:flex;align-items:center;gap:7px;font:italic 400 17px/1 Georgia,"Times New Roman",serif;letter-spacing:-.02em}
+.mark{width:26px;height:26px;flex:none}
+.mark-lg{width:62px;height:62px;flex:none;align-self:center;--sun:#D8A25C;--sun-hi:#EFCB9C;--sun-lo:#7F5A28}
+.city{font-size:10px;letter-spacing:.05em;opacity:.72;white-space:nowrap}
+
+.screen{flex:1;min-height:0;padding:16px 16px 10px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.kick{font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.title{font:italic 400 23px/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.02em}
+.sub{font-size:12px;line-height:1.5;color:var(--muted);margin-top:-4px}
+.hero{border-radius:8px;overflow:hidden;flex:none;height:132px;background:var(--wash,rgba(0,0,0,.12))}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:2px}
+.sec h4{font-size:13.5px;letter-spacing:-.01em}
+.sec span{font-size:10.5px;font-weight:600;text-decoration:underline;text-underline-offset:2px;color:var(--ink)}
+
+/* cards stay chalk on every field, so photos and chips have a neutral to sit on */
+.card{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:10px;
+  background:#FAFBF7;color:#1B1D1F;border:1px solid rgba(27,29,31,.10);border-radius:8px;padding:8px}
+.card img{width:52px;height:52px;border-radius:5px;object-fit:cover;display:block;background:#DDE8DF}
+.card-t{min-width:0}
+.card-t b{display:block;font-size:12.5px;line-height:1.3;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-t small{display:block;font-size:10.5px;color:#5E6A62;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:9px;font-weight:700;letter-spacing:.02em;padding:4px 6px;border-radius:4px;background:var(--sun);color:var(--tag,#1B1D1F);white-space:nowrap}
+.tag.pass{background:color-mix(in srgb, var(--ink) 12%, #FFFFFF);color:#1B1D1F;border:1px solid rgba(27,29,31,.16)}
+
+.mini{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid color-mix(in srgb, var(--ink) 13%, transparent)}
+.mini .date{width:34px;flex:none;text-align:center;font-size:9px;line-height:1.15;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.mini .date b{display:block;font:600 15px/1.1 Georgia,"Times New Roman",serif;color:var(--ink);letter-spacing:0;text-transform:none}
+.mini b{display:block;font-size:12px;line-height:1.3}
+.mini small{display:block;font-size:10.5px;color:var(--muted);margin-top:1px}
+
+.tabs{display:flex;border-top:1px solid color-mix(in srgb, var(--ink) 16%, transparent);padding:9px 4px 12px}
+.tabs span{flex:1;text-align:center;font-size:9.5px;letter-spacing:.02em;color:var(--muted)}
+.tabs span.on{color:var(--ink);font-weight:700}
+
+.review-foot{display:flex;justify-content:space-between;gap:10px;margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--chrome-muted)}
+
+/* ---- the website: 1120 x 760 desktop page ---- */
+body[data-view="app"] .web-grid{display:none}
+body[data-view="web"] .app-grid{display:none}
+.web-grid{grid-template-columns:minmax(0,1fr);max-width:1120px;margin:0 auto;gap:30px}
+
+.viewbar{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:6px;background:#f2f3f2}
+.viewbar button{min-height:30px;padding:0 11px;border-radius:4px;font-size:12px;font-weight:600;color:var(--chrome-ink-2)}
+.viewbar button[aria-pressed="true"]{background:var(--chrome-ink);color:#fff}
+
+.site{width:1120px;height:760px;display:flex;flex-direction:column;overflow:hidden;background:var(--paper);color:var(--ink);
+  border-radius:10px;border:1px solid rgba(0,0,0,.16);box-shadow:0 8px 22px rgba(0,0,0,.10);font-size:15px;line-height:1.5}
+.wbar{display:flex;align-items:center;gap:26px;padding:0 36px;height:62px;border-bottom:1px solid color-mix(in srgb, var(--ink) 15%, transparent);flex:none}
+.wbar .brand{font-size:20px}
+.wbar nav{display:flex;gap:20px;font-size:13px}
+.wbar nav span{color:var(--muted)}
+.wbar nav span.on{color:var(--ink);font-weight:600}
+.wsearch{margin-left:auto;width:220px;border:1px solid color-mix(in srgb, var(--ink) 22%, transparent);border-radius:999px;padding:7px 13px;font-size:12px;color:var(--muted)}
+.wbody{flex:1;min-height:0;padding:30px 36px 22px;display:flex;flex-direction:column;gap:18px;overflow:hidden}
+.whero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+.wtitle{font:italic 400 42px/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.025em;max-width:11em}
+.wsub{font-size:15px;line-height:1.55;color:var(--muted);max-width:34ch;margin-top:8px}
+.wacts{display:flex;align-items:center;gap:16px;margin-top:16px}
+.wbtn{background:var(--ink);color:var(--paper);font-size:13px;font-weight:600;padding:10px 16px;border-radius:5px}
+.wbtn.ghost{background:transparent;color:var(--ink);border:1px solid color-mix(in srgb, var(--ink) 30%, transparent)}
+.wlink{font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.wimg{border-radius:8px;overflow:hidden;height:232px;background:#DDE8DF}
+.wimg img{width:100%;height:100%;object-fit:cover;display:block}
+.wsec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:2px}
+.wsec h4{font-size:17px;letter-spacing:-.01em}
+.wsec span{font-size:12.5px;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.wcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wcard{background:#FAFBF7;color:#1B1D1F;border:1px solid rgba(27,29,31,.10);border-radius:8px;overflow:hidden}
+.wcard img{width:100%;height:96px;object-fit:cover;display:block;background:#DDE8DF}
+.wcard .wt{padding:10px 12px 12px}
+.wcard b{display:block;font-size:13.5px;line-height:1.3}
+.wcard small{display:block;font-size:11.5px;color:#5E6A62;margin-top:2px}
+.wcard .tag{display:inline-block;margin-top:8px}
+.wband{display:flex;align-items:center;gap:14px;background:color-mix(in srgb, var(--ink) 7%, transparent);border-radius:8px;padding:14px 18px}
+.wband .kick{margin:0}
+.wband b{font-size:15px;display:block;margin-top:2px}
+.wband .wbtn{margin-left:auto}
+.wfoot{display:flex;justify-content:space-between;gap:14px;padding:14px 36px;border-top:1px solid color-mix(in srgb, var(--ink) 15%, transparent);font-size:12px;color:var(--muted);flex:none}
+
+
+.whead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.chips{display:flex;gap:8px;margin-top:-4px}
+.chip{border:1px solid color-mix(in srgb, var(--ink) 24%, transparent);border-radius:999px;padding:8px 14px;font-size:12.5px;color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:600}
+.wcols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+.wrows{display:grid;gap:10px}
+.wrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;background:#FAFBF7;color:#1B1D1F;border:1px solid rgba(27,29,31,.10);border-radius:8px;padding:13px 16px}
+.wrow .date{width:44px;text-align:center;font-size:9.5px;color:#5E6A62;text-transform:uppercase;letter-spacing:.05em;line-height:1.2}
+.wrow .date b{display:block;font:600 20px/1.05 Georgia,"Times New Roman",serif;color:#1B1D1F;letter-spacing:0;text-transform:none}
+.wrow .n{font-size:14px;line-height:1.3;display:block}
+.wrow small{display:block;font-size:11.5px;color:#5E6A62;margin-top:2px}
+.wrow .thumb{width:46px;height:46px;border-radius:6px;object-fit:cover;display:block;background:#DDE8DF}
+.wrow .chev{font-size:16px;color:#8A948C}
+.waside{background:#FAFBF7;color:#1B1D1F;border:1px solid rgba(27,29,31,.10);border-radius:8px;padding:16px 18px}
+.waside .kick{color:#5E6A62}
+.waside b{display:block;font-size:15px;margin-top:6px;line-height:1.35}
+.waside small{display:block;font-size:12px;color:#5E6A62;margin-top:4px;line-height:1.5}
+.waside .wbtn{display:inline-block;margin-top:12px}
+.waside .wbtn{background:#1B1D1F;color:#FAFBF7}
+
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.pchips .chip{font-size:10.5px;padding:5px 10px;border-radius:999px}
+.psearch{border:1px solid rgba(27,29,31,.14);background:#FAFBF7;color:#5E6A62;border-radius:8px;padding:9px 11px;font-size:11.5px}
+.group-h{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+
+@media(max-width:1200px){
+  /* never squash the desktop page: pan it instead */
+  .web-grid{overflow-x:auto;padding-bottom:8px}
+  .web-grid .wf{width:1120px}
+}
+
+@media(max-width:440px){
+  .board{padding:20px 12px 28px}
+  .grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .wf{justify-items:center}
+  .phone{width:100%;max-width:365px}
+}
+</style>
+</head>
+<body>
+<header class="review-bar">
+  <span class="project">Rise Local <span>/</span> Colourways <span>/</span> On the wireframe</span>
+  <nav class="nav" aria-label="Boards">
+    <a href="./">Palettes</a>
+    <a href="wireframe.html" aria-current="page">On the wireframe</a>
+  </nav>
+  <div class="viewbar" role="group" aria-label="Screen">
+    <button data-view="app" aria-pressed="true">App screens</button>
+    <button data-view="web" aria-pressed="false">Website</button>
+  </div>
+  <div class="viewbar pagebar" role="group" aria-label="Page">
+    <button data-page="home" aria-pressed="true">Home</button>
+    <button data-page="markets" aria-pressed="false">Markets</button>
+    <button data-page="deals" aria-pressed="false">Deals</button>
+  </div>
+</header>
+
+<main class="board">
+  <div class="intro">
+    <h1>Every palette, on the screen it has to live on.</h1>
+    <p>Every palette, in both marks, on <b>three app screens</b> (Discover, Markets, Deals) and <b>three website pages</b> (home, markets, deals) at real sizes — a 365 × 690 screen and a 1120 × 760 page. Switch top right: app or website, then home, markets or deals. Every view runs all 29 palettes in both groups. Screens carry the brand bar, headline, one active tab and their list; pages share the header, search and footer and differ underneath. Cards stay <b>#FAFBF7</b> on every field palette, exactly as the handoff specifies, so what you are judging is the field, the type and the one accent — not a recoloured card. <b>Contour</b> group first, then <b>Daybreak</b>.</p>
+  </div>
+
+  <section class="group" aria-labelledby="contour-head">
+    <div class="group-head">
+      <svg class="mark mark-lg" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.4" fill="var(--sun)"/>
+        <path d="M5.6 14.4c3 1.8 9.6 1.6 12.8-2.6" fill="none" stroke="var(--sun-lo)" stroke-width="1.2" />
+        <path d="M6.4 10.8c3.2 1.7 8.4 1.3 10.8-2" fill="none" stroke="var(--sun-lo)" stroke-width=".8" opacity=".85"/>
+        <path d="M8.2 7.3c2.4 1.2 5.8.8 7.2-1.4" fill="none" stroke="var(--sun-hi)" stroke-width=".9"/>
+      </svg>
+      <h2 id="contour-head">Group A · Contour sun</h2>
+      <p>Topographic lines inside the sun. Your pick: the mark stays a disc, the light is drawn rather than rayed.</p>
+    </div>
+    <div class="grid app-grid" id="contour-grid"></div>
+    <div class="grid web-grid" id="contour-web"></div>
+  </section>
+
+  <section class="group" aria-labelledby="daybreak-head">
+    <div class="group-head">
+      <svg class="mark mark-lg" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.4" fill="var(--sun)"/>
+        <path d="M12 5.4v13.2M5.4 12h13.2M7.2 7.2l9.6 9.6M16.8 7.2l-9.6 9.6" stroke="var(--sun-hi)" stroke-width=".75" opacity=".55"/>
+        <path d="M12 8.6a3.4 3.4 0 0 1 0 6.8 3.4 3.4 0 0 1 0-6.8Z" fill="var(--sun-hi)" opacity=".55"/>
+      </svg>
+      <h2 id="daybreak-head">Group B · Daybreak sun</h2>
+      <p>Dawn rays inside the same disc. Identical palettes, so the only variable between the two groups is the sun.</p>
+    </div>
+    <div class="grid app-grid" id="daybreak-grid"></div>
+    <div class="grid web-grid" id="daybreak-web"></div>
+  </section>
+
+  <footer class="review-foot">Fort Myers edition <span>Fictional listings · Dec 2, 2026 · 29 palettes × 2 marks · Colour and mark only; layout unchanged</span></footer>
+</main>
+
+<script src="palettes.js"></script>
+<script>
+const PALETTES = window.RISE_PALETTES;
+
+function rgbOf(hex){ const h=hex.replace("#",""); return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16)); }
+function lumOf(rgb){ const [r,g,b]=rgb.map(v=>{ v/=255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4); }); return 0.2126*r+0.7152*g+0.0722*b; }
+function ratioOf(a,b){ const l1=lumOf(rgbOf(a)), l2=lumOf(rgbOf(b)); return ((Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05)); }
+
+function mark(kind){
+  if (kind === "contour") {
+    return `<svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="8.4" fill="var(--sun)"/>
+      <path d="M5.6 14.4c3 1.8 9.6 1.6 12.8-2.6" fill="none" stroke="var(--sun-lo)" stroke-width="1.15"/>
+      <path d="M6.4 10.8c3.2 1.7 8.4 1.3 10.8-2" fill="none" stroke="var(--sun-lo)" stroke-width="1.05" opacity=".9"/>
+      <path d="M8.2 7.3c2.4 1.2 5.8.8 7.2-1.4" fill="none" stroke="var(--sun-hi)" stroke-width="1.1"/>
+    </svg>`;
+  }
+  return `<svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="8.4" fill="var(--sun)"/>
+    <path d="M12 5.4v13.2M5.4 12h13.2M7.2 7.2l9.6 9.6M16.8 7.2l-9.6 9.6" stroke="var(--sun-hi)" stroke-width="1" opacity=".6"/>
+    <path d="M12 8.6a3.4 3.4 0 0 1 0 6.8 3.4 3.4 0 0 1 0-6.8Z" fill="var(--sun-hi)" opacity=".55"/>
+  </svg>`;
+}
+
+/* one token block, one caption — shared by the phone and the page */
+function tokens(p){
+  const tag = ratioOf(p.ink, p.sun) >= ratioOf(p.surface, p.sun) ? p.ink : p.surface;
+  return `--paper:${p.surface};--ink:${p.ink};--sun:${p.sun};--sun-hi:color-mix(in srgb, var(--sun) 70%, #fff);--sun-lo:color-mix(in srgb, var(--sun) 62%, #000 38%);--muted:${p.muted};--tag:${tag}`;
+}
+function caption(p){
+  return `<figcaption><b>${p.n}</b>${p.name}<span>TEXT ${p.text} · CHIP ${p.chip}</span></figcaption>`;
+}
+
+/* app frame: 365 x 690, four tabs, one active */
+function phoneFrame(p, kind, inner, tab){
+  const tabs = [["discover","Discover"],["market","Market"],["deals","Deals"],["profile","Profile"]];
+  return `
+  <figure class="wf" style="${tokens(p)}">
+    <div class="phone">
+      <header class="bar">
+        <span class="brand">${mark(kind)}Rise Local</span>
+        <span class="city">Fort Myers</span>
+      </header>
+      <div class="screen">${inner}</div>
+      <nav class="tabs" aria-label="Main">${tabs.map(([k, label]) => `<span class="${k === tab ? "on" : ""}">${label}</span>`).join("")}</nav>
+    </div>
+    ${caption(p)}
+  </figure>`;
+}
+
+/* web frame: 1120 x 760, header + search + body + footer */
+function siteFrame(p, kind, inner, tab){
+  const nav = [["home","This weekend"],["markets","Markets"],["deals","Deals"],["business","For business"]];
+  return `
+  <figure class="wf" style="${tokens(p)}">
+    <div class="site">
+      <header class="wbar">
+        <span class="brand">${mark(kind)}Rise Local</span>
+        <nav>${nav.map(([k, label]) => `<span class="${k === tab ? "on" : ""}">${label}</span>`).join("")}</nav>
+        <span class="wsearch">Search markets, deals…</span>
+      </header>
+      <div class="wbody">${inner}</div>
+      <footer class="wfoot"><span>Rise Local · Fort Myers</span><span>Markets · Deals · Pass · For business</span></footer>
+    </div>
+    ${caption(p)}
+  </figure>`;
+}
+
+/* ---------- app screens ---------- */
+
+function discoverApp(p, kind){
+  return phoneFrame(p, kind, `
+        <p class="kick">This week</p>
+        <h3 class="title">What's on in Fort Myers</h3>
+        <p class="sub">Markets to walk, deals from the shops around them.</p>
+        <div class="hero"><img src="assets/market.jpg" alt=""></div>
+        <div class="sec"><h4>Deals near you</h4><span>All deals</span></div>
+        <div class="card">
+          <img src="assets/vendor.jpg" alt="">
+          <div class="card-t"><b>10% off any brewed coffee</b><small>Corner Cup · 0.4 mi</small></div>
+          <span class="tag">10% off</span>
+        </div>
+        <div class="card">
+          <img src="assets/vendor.jpg" alt="">
+          <div class="card-t"><b>Half-price glazing night</b><small>Calusa Clay Studio · 1.1 mi</small></div>
+          <span class="tag pass">Pass</span>
+        </div>
+        <div class="sec"><h4>Also this weekend</h4><span>All markets</span></div>
+        <div class="mini">
+          <span class="date">Dec<b>11</b></span>
+          <span><b>Cape Coral Sunset Market</b><small>Fri, 5–9 pm · Four Freedoms Park</small></span>
+        </div>
+        <div class="mini">
+          <span class="date">Dec<b>13</b></span>
+          <span><b>River District Sunday Market</b><small>Sun, 10 am–2 pm · Centennial Park</small></span>
+        </div>`, "discover");
+}
+
+function marketsApp(p, kind){
+  const row = (d, day, name, when, where) => `
+        <div class="mini">
+          <span class="date">${d}<b>${day}</b></span>
+          <span><b>${name}</b><small>${when} · ${where}</small></span>
+        </div>`;
+  return phoneFrame(p, kind, `
+        <p class="kick">Markets</p>
+        <h3 class="title">Markets in Fort Myers</h3>
+        <p class="sub">Free to attend, rain or shine.</p>
+        <div class="pchips"><span class="chip on">This weekend</span><span class="chip">Next 30 days</span><span class="chip">Saved</span></div>
+        <p class="group-h">This weekend</p>
+        ${row("Dec","11","Cape Coral Sunset Market","Fri, 5–9 pm","Four Freedoms Park")}
+        ${row("Dec","12","Courtyard Saturday Market","Sat, 9 am–1 pm","Courtyard Square")}
+        ${row("Dec","13","River District Sunday Market","Sun, 10 am–2 pm","Centennial Park")}
+        <p class="group-h">Next weekend</p>
+        ${row("Dec","19","Sanibel Farmers Market","Sat, 8 am–1 pm","City Hall grounds")}
+        ${row("Dec","20","Fort Myers Beach Market","Sun, 9 am–1 pm","Times Square")}
+        ${row("Dec","21","Pine Island Farmers Market","Mon, 8 am–12 pm","Community Park")}
+        ${row("Dec","27","Bonita Springs Market","Sun, 10 am–2 pm","Riverside Park")}`, "market");
+}
+
+function dealsApp(p, kind){
+  const row = (name, biz, chip) => `
+        <div class="card">
+          <img src="assets/vendor.jpg" alt="">
+          <div class="card-t"><b>${name}</b><small>${biz}</small></div>
+          <span class="tag">${chip}</span>
+        </div>`;
+  return phoneFrame(p, kind, `
+        <p class="kick">Deals</p>
+        <h3 class="title">Deals near Fort Myers</h3>
+        <p class="sub">From locally owned shops within five miles.</p>
+        <div class="psearch">Search coffee, bakery, repairs…</div>
+        <div class="pchips"><span class="chip on">All deals</span><span class="chip">Free</span><span class="chip">Pass only</span><span class="chip">Food</span></div>
+        ${row("10% off any brewed coffee","Corner Cup · 0.4 mi","10% off")}
+        ${row("Half-price glazing night","Calusa Clay Studio · 1.1 mi","Pass")}
+        ${row("$5 off a $25 produce box","Gulf Coast Growers · 1.4 mi","$5 off")}
+        ${row("$8 off a first cut","River District Barber · 2.2 mi","Pass")}
+        ${row("Two for one pastries","Corner Cup · 0.4 mi","Pass")}`, "deals");
+}
+
+/* ---------- website pages ---------- */
+
+function homeSite(p, kind){
+  return siteFrame(p, kind, `
+        <section class="whero">
+          <div>
+            <p class="kick">Fort Myers edition</p>
+            <h3 class="wtitle">What's on this weekend in Fort Myers</h3>
+            <p class="wsub">Markets to walk, deals from the shops around them. Free entry, every weekend.</p>
+            <div class="wacts"><span class="wbtn">See the markets</span><span class="wlink">Browse deals</span></div>
+          </div>
+          <div class="wimg"><img src="assets/market.jpg" alt=""></div>
+        </section>
+        <div class="wsec"><h4>This weekend</h4><span>All markets</span></div>
+        <div class="wcards">
+          <article class="wcard">
+            <img src="assets/vendor.jpg" alt="">
+            <div class="wt"><b>Courtyard Saturday Market</b><small>Sat, Dec 12 · 9 am–1 pm</small><span class="tag">Free</span></div>
+          </article>
+          <article class="wcard">
+            <img src="assets/vendor.jpg" alt="">
+            <div class="wt"><b>Cape Coral Sunset Market</b><small>Fri, Dec 11 · 5–9 pm</small><span class="tag">Free</span></div>
+          </article>
+          <article class="wcard">
+            <img src="assets/vendor.jpg" alt="">
+            <div class="wt"><b>River District Sunday Market</b><small>Sun, Dec 13 · 10 am–2 pm</small><span class="tag">Free</span></div>
+          </article>
+        </div>
+        <div class="wband">
+          <div><p class="kick">Deals near you</p><b>10% off any brewed coffee · Corner Cup</b></div>
+          <span class="tag">10% off</span>
+          <span class="wbtn ghost">See all deals</span>
+        </div>`, "home");
+}
+
+function marketsSite(p, kind){
+  const row = (d, day, name, when, where) => `
+    <div class="wrow">
+      <span class="date">${d}<b>${day}</b></span>
+      <span><span class="n">${name}</span><small>${when} · ${where}</small></span>
+      <span class="chev">›</span>
+    </div>`;
+  return siteFrame(p, kind, `
+        <div class="whead">
+          <div>
+            <p class="kick">Markets</p>
+            <h3 class="wtitle">Markets in Fort Myers</h3>
+            <p class="wsub">Free to attend, rain or shine. Every market is outside.</p>
+          </div>
+        </div>
+        <div class="chips"><span class="chip on">This weekend</span><span class="chip">Next 30 days</span><span class="chip">Saved</span><span class="chip">Near me</span></div>
+        <div class="wcols">
+          <div class="wrows">
+            ${row("Dec","11","Cape Coral Sunset Market","Fri, 5–9 pm","Four Freedoms Park")}
+            ${row("Dec","12","Courtyard Saturday Market","Sat, 9 am–1 pm","Courtyard Square")}
+            ${row("Dec","13","River District Sunday Market","Sun, 10 am–2 pm","Centennial Park")}
+            ${row("Dec","19","Sanibel Farmers Market","Sat, 8 am–1 pm","City Hall grounds")}
+            ${row("Dec","21","Pine Island Farmers Market","Mon, 8 am–12 pm","Community Park")}
+          </div>
+          <aside class="waside">
+            <p class="kick">Plan it</p>
+            <b>Three markets this weekend.</b>
+            <small>All free entry. Dogs on leash at Courtyard; parking on First Street.</small>
+            <span class="wbtn">Add to calendar</span>
+          </aside>
+        </div>`, "markets");
+}
+
+function dealsSite(p, kind){
+  const row = (name, biz, chip) => `
+    <div class="wrow">
+      <img class="thumb" src="assets/vendor.jpg" alt="">
+      <span><span class="n">${name}</span><small>${biz}</small></span>
+      <span class="tag">${chip}</span>
+    </div>`;
+  return siteFrame(p, kind, `
+        <div class="whead">
+          <div>
+            <p class="kick">Deals</p>
+            <h3 class="wtitle">Deals near Fort Myers</h3>
+            <p class="wsub">From locally owned businesses within five miles.</p>
+          </div>
+        </div>
+        <div class="chips"><span class="chip on">All deals</span><span class="chip">Free</span><span class="chip">Pass only</span><span class="chip">Food</span><span class="chip">Home</span></div>
+        <div class="wcols">
+          <div class="wrows">
+            ${row("10% off any brewed coffee","Corner Cup · 0.4 mi","10% off")}
+            ${row("Half-price glazing night","Calusa Clay Studio · 1.1 mi","Pass")}
+            ${row("$5 off a $25 produce box","Gulf Coast Growers · 1.4 mi","$5 off")}
+            ${row("$8 off a first cut","River District Barber · 2.2 mi","Pass")}
+            ${row("Two for one pastries","Corner Cup · 0.4 mi","Pass")}
+          </div>
+          <aside class="waside">
+            <p class="kick">Rise Local Pass</p>
+            <b>$4.99 a month opens every member deal.</b>
+            <small>Markets stay free, member or not. Cancel any time.</small>
+            <span class="wbtn">Start the Pass</span>
+          </aside>
+        </div>`, "deals");
+}
+
+const APPS = { home: discoverApp, markets: marketsApp, deals: dealsApp };
+const SITES = { home: homeSite, markets: marketsSite, deals: dealsSite };
+const GRIDS = { contour: ["contour-grid", "contour-web"], daybreak: ["daybreak-grid", "daybreak-web"] };
+
+function fill(id, kind, view, page){
+  const build = view === "web" ? SITES[page] : APPS[page];
+  document.getElementById(id).innerHTML = PALETTES.map(p => build(p, kind)).join("");
+}
+
+let page = "home";
+
+function renderAll(){
+  for (const kind of ["contour", "daybreak"]) {
+    const [appId, webId] = GRIDS[kind];
+    fill(appId, kind, "app", page);
+    fill(webId, kind, "web", page);
+  }
+}
+
+renderAll();
+
+for (const b of document.querySelectorAll(".pagebar button[data-page]")) {
+  b.addEventListener("click", () => {
+    page = b.dataset.page;
+    for (const x of document.querySelectorAll(".pagebar button[data-page]")) x.setAttribute("aria-pressed", String(x.dataset.page === page));
+    renderAll();
+  });
+}
+
+document.body.dataset.view = "app";
+for (const b of document.querySelectorAll(".viewbar button[data-view]")) {
+  b.addEventListener("click", () => {
+    document.body.dataset.view = b.dataset.view;
+    for (const x of document.querySelectorAll(".viewbar button[data-view]")) x.setAttribute("aria-pressed", String(x.dataset.view === document.body.dataset.view));
+  });
+}
+</script>
+</body>
+</html>

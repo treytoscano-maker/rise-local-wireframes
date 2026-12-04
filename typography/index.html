@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rise Local · Type directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Figtree:ital,wght@0,300..700;1,400&family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,400&family=Public+Sans:ital,wght@0,300..700;1,400&family=Source+Sans+3:ital,wght@0,300..700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fbf8f1;
+    --card: #ffffff;
+    --ink: #2a201a;
+    --ink-2: #4a4038;
+    --muted: #7a6b5a;
+    --line: #ddd2bd;
+    --line-soft: #ece4d3;
+    --green: #3c8a5c;
+    --field: #143a2c;
+    --chalk: #f7f8f3;
+    --chalk-2: #c8d6cb;
+    --cochin: Cochin, "Hoefler Text", "Times New Roman", serif;
+    --georgia: Georgia, "Times New Roman", serif;
+    --charter: Charter, "Iowan Old Style", Georgia, serif;
+    --cinzel: Cinzel, "Trajan Pro", Georgia, serif;
+    --nature: "Realistic Nature", Georgia, serif;
+    --playfair: "Playfair Display", Georgia, serif;
+    --sans: "Source Sans 3", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, sans-serif;
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+  }
+  * { box-sizing: border-box }
+  body { margin: 0; min-width: 320px }
+  h1, h2, h3, p, ul, ol { margin: 0 }
+  ul { padding: 0; list-style: none }
+
+  .bar { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 14px max(4vw, 20px); border-bottom: 1px solid var(--line); background: #f2ebdc }
+  .bar .project { font-size: 13px; font-weight: 600 }
+  .bar .project span { color: #b4a68e; margin: 0 6px }
+  .bar .hint { font-size: 12px; color: var(--muted) }
+
+  main { max-width: 1240px; margin: 0 auto; padding: 40px 32px 60px }
+  .intro { max-width: 70ch }
+  .intro h1 { font-family: var(--georgia); font-style: italic; font-weight: 400; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.02; letter-spacing: -0.02em }
+  .intro p { margin-top: 16px; font-size: 16.5px; line-height: 1.6; color: var(--ink-2) }
+  .intro .note { font-size: 13px; color: var(--muted); max-width: 66ch }
+
+  section { margin-top: 52px }
+  .section-head { display: flex; align-items: baseline; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line) }
+  .section-head .num { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--muted) }
+  .section-head h2 { font-size: 19px; letter-spacing: -0.01em }
+  .section-head p { margin-left: auto; font-size: 12.5px; color: var(--muted) }
+
+  /* directions */
+  .directions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px }
+  .dir { border: 1px solid var(--line-soft); border-radius: 6px; background: var(--card); padding: 22px 22px 18px; display: flex; flex-direction: column; min-height: 210px }
+  .dir .meta { display: flex; align-items: baseline; justify-content: space-between; gap: 10px }
+  .dir .font { font-size: 12px; font-weight: 600; letter-spacing: .01em }
+  .dir .track { font-size: 11px; color: var(--muted) }
+  .dir .specimen { margin: 22px 0 18px; font-size: clamp(38px, 3.6vw, 50px); line-height: 1; white-space: nowrap }
+  .dir .reaction { font-size: 12.5px; color: var(--muted); margin-top: auto }
+  .dir .reaction b { color: var(--ink); font-weight: 600 }
+  .dir.lead { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink) }
+  .dir .flag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green) }
+
+  .cochin { font-family: var(--cochin); letter-spacing: -0.02em }
+  .georgia-i { font-family: var(--georgia); font-style: italic; letter-spacing: -0.02em }
+  .georgia-bi { font-family: var(--georgia); font-style: italic; font-weight: 700; letter-spacing: -0.02em }
+  .nature { font-family: var(--nature); letter-spacing: 0.04em }
+  .charter-bi { font-family: var(--charter); font-style: italic; font-weight: 700; letter-spacing: 0 }
+  .cinzel { font-family: var(--cinzel); font-weight: 700; font-size: clamp(31px, 2.9vw, 40px) !important; letter-spacing: 0.04em }
+
+  /* body shortlist */
+  .bodies { margin-top: 22px; border-top: 1px solid var(--line-soft) }
+  .body-row { display: grid; grid-template-columns: 190px minmax(0, 1fr) 210px; gap: 26px; align-items: start; padding: 22px 0; border-bottom: 1px solid var(--line-soft) }
+  .body-row .name { font-size: 13.5px; font-weight: 700 }
+  .body-row .name small { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.4 }
+  .body-row .sample { font-size: 15.5px; line-height: 1.62; color: var(--ink-2) }
+  .body-row .sample b { color: var(--ink) }
+  .body-row .verdict { font-size: 12.5px; line-height: 1.5; color: var(--muted) }
+  .body-row.shipped { background: #f6f0e2 }
+  .name .tag { font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--green); border: 1px solid var(--green); border-radius: 3px; padding: 1px 5px; margin-left: 6px; vertical-align: 1px }
+  .f-dm { font-family: "DM Sans", var(--sans) }
+  .f-ss3 { font-family: "Source Sans 3", var(--sans) }
+  .f-inter { font-family: "Inter", var(--sans) }
+  .f-public { font-family: "Public Sans", var(--sans) }
+  .f-figtree { font-family: "Figtree", var(--sans) }
+
+  /* pairings in use */
+  .pairings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 22px }
+  .pairing .pair-title { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px }
+  .pairing .pair-title b { font-size: 13.5px }
+  .pairing .pair-title span { font-size: 11.5px; color: var(--muted) }
+  .surface { border-radius: 8px; padding: 22px 20px 20px; border: 1px solid var(--line) }
+  .surface + .surface { margin-top: 10px }
+  .surface .kicker { font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase }
+  .surface h3 { margin-top: 8px; font-size: 27px; line-height: 1.06 }
+  .surface p { margin-top: 9px; font-size: 13.5px; line-height: 1.55 }
+  .surface .meta { margin-top: 10px; font-size: 12px; opacity: .75 }
+  .surface .btn { display: inline-flex; margin-top: 16px; padding: 11px 16px; border-radius: 6px; font-size: 13px; font-weight: 600 }
+  .surface.cream { background: #f7eedc; border-color: #ddd2bd; color: var(--ink) }
+  .surface.cream .kicker { color: var(--muted) }
+  .surface.cream p { color: #4a4038 }
+  .surface.cream .btn { background: var(--green); color: #fbf7ee }
+  .surface.field { background: var(--field); border-color: #2a5a45; color: var(--chalk) }
+  .surface.field .kicker { color: var(--chalk-2) }
+  .surface.field p { color: var(--chalk-2) }
+  .surface.field .btn { background: var(--chalk); color: #143a2c }
+
+  .p-georgia h3, .p-georgia .pair-title b { font-family: var(--georgia); font-style: italic; font-weight: 400; letter-spacing: -0.02em }
+  .p-charter h3, .p-charter .pair-title b { font-family: var(--charter); font-style: italic; font-weight: 700; letter-spacing: 0 }
+  .p-cinzel h3, .p-cinzel .pair-title b { font-family: var(--cinzel); font-weight: 700; letter-spacing: 0.03em }
+  .p-playfair h3, .p-playfair .pair-title b { font-family: var(--playfair); font-style: italic; font-weight: 700; letter-spacing: -0.01em }
+
+  .recommend { border: 1px solid var(--ink); border-radius: 8px; padding: 26px 26px 24px; margin-top: 22px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 34px; background: var(--card) }
+  .recommend h2 { font-family: var(--georgia); font-style: italic; font-weight: 400; font-size: 32px; line-height: 1.05; letter-spacing: -0.02em }
+  .recommend p { margin-top: 12px; font-size: 14.5px; line-height: 1.6; color: var(--ink-2) }
+  .recommend ol { counter-reset: pick; display: grid; gap: 12px; align-content: start }
+  .recommend ol li { counter-increment: pick; position: relative; padding-left: 26px; font-size: 13.5px; line-height: 1.55; color: var(--ink-2) }
+  .recommend ol li::before { content: counter(pick, decimal-leading-zero); position: absolute; left: 0; top: 1px; font-size: 11px; font-weight: 700; color: var(--muted) }
+  .recommend ol b { color: var(--ink) }
+
+  footer { margin-top: 46px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted) }
+
+  @media (max-width: 980px) {
+    .directions, .pairings { grid-template-columns: 1fr 1fr }
+    .body-row { grid-template-columns: 150px minmax(0, 1fr) }
+    .body-row .verdict { grid-column: 2 }
+    .recommend { grid-template-columns: 1fr; gap: 20px }
+  }
+  @media (max-width: 640px) {
+    main { padding: 26px 16px 44px }
+    .directions, .pairings { grid-template-columns: 1fr }
+    .body-row { grid-template-columns: 1fr; gap: 8px }
+    .body-row .verdict { grid-column: 1 }
+    .dir .specimen { font-size: 46px }
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <span class="project">Rise Local <span>/</span> Type directions <span>/</span> Draft 1</span>
+  <span class="hint">Six wordmark directions from Trey's font study, each paired with a body face. No logo decision is made here.</span>
+</header>
+
+<main>
+  <div class="intro">
+    <h1>The wordmark is a serif; the copy should not compete.</h1>
+    <p>Every direction you flagged is a high-contrast or calligraphic serif, so the pairing problem is the same for all six: paragraph text has to stay quiet, warm and readable at 13–15px on a cream or deep-green field, and it must not look like a second display face. The shortlist below is judged on that, not on style points.</p>
+    <p class="note">Tracking is shown in the study's own units converted to CSS: <b>−20</b> becomes <code>-0.02em</code>, <b>0</b> stays 0, <b>+40</b> becomes <code>0.04em</code>. Cochin, Georgia, Charter, Cinzel, Playfair Display and Realistic Nature are installed on this machine; the sans candidates load from Google Fonts, so this page needs a connection to show them at their true widths.</p>
+  </div>
+
+  <section aria-labelledby="directions-heading">
+    <div class="section-head">
+      <span class="num">01</span>
+      <h2 id="directions-heading">The six directions</h2>
+      <p>Set at the same size so the shapes compete fairly</p>
+    </div>
+    <ul class="directions">
+      <li class="dir lead">
+        <div class="meta"><span class="font">Georgia Italic</span><span class="track">−20 · −0.02em</span></div>
+        <p class="specimen georgia-i">Rise Local</p>
+        <p class="reaction"><span class="flag">Your pick</span><br><b>“Love this.”</b> Old-style italic, open counters, a real book face. Ships on every Mac and Windows box, so it costs nothing to use and never flashes.</p>
+      </li>
+      <li class="dir">
+        <div class="meta"><span class="font">Georgia Bold Italic</span><span class="track">−20 · −0.02em</span></div>
+        <p class="specimen georgia-bi">Rise Local</p>
+        <p class="reaction"><b>“This as well.”</b> Same voice with poster weight. Better for the market poster and the app icon; too heavy for a header at 19px.</p>
+      </li>
+      <li class="dir">
+        <div class="meta"><span class="font">Charter Bold Italic</span><span class="track">0</span></div>
+        <p class="specimen charter-bi">Rise Local</p>
+        <p class="reaction"><b>“Like.”</b> Narrower and more workmanlike than Georgia; sturdier at small sizes, less romantic. The safe alternative if Georgia feels too soft.</p>
+      </li>
+      <li class="dir">
+        <div class="meta"><span class="font">Cochin Regular</span><span class="track">−20 · −0.02em</span></div>
+        <p class="specimen cochin">Rise Local</p>
+        <p class="reaction"><b>“Nice.”</b> Lovely drawn shapes, but thin hairlines break up below 24px and it is not on Windows. A poster face, not a header face.</p>
+      </li>
+      <li class="dir">
+        <div class="meta"><span class="font">Realistic Nature Regular</span><span class="track">+40 · 0.04em</span></div>
+        <p class="specimen nature">Rise Local</p>
+        <p class="reaction"><b>“Clean.”</b> Wide, even, almost signage. The tracking does most of the work; needs a tight sans underneath so the page does not read as all-caps everywhere.</p>
+      </li>
+      <li class="dir">
+        <div class="meta"><span class="font">Cinzel Bold</span><span class="track">+40 · 0.04em</span></div>
+        <p class="specimen cinzel">RISE LOCAL</p>
+        <p class="reaction"><b>“Like these as well.”</b> Roman capitals, caps-only by design — no lowercase exists, so it can be a wordmark or a section label, never a heading with sentence case.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="body-heading">
+    <div class="section-head">
+      <span class="num">02</span>
+      <h2 id="body-heading">Paragraph and UI candidates</h2>
+      <p>Same copy, same 15.5px/1.62, same colour</p>
+    </div>
+    <div class="bodies">
+      <div class="body-row shipped">
+        <div class="name f-dm">DM Sans <span class="tag">Shipped</span><small>What the app uses today, with Playfair Display headings</small></div>
+        <p class="sample f-dm">Thirty-four growers and makers around the courtyard at Courtyard Square, 9 am to 1 pm. <b>Free to walk, rain or shine.</b> Three businesses at this market have a deal running this week.</p>
+        <p class="verdict">Geometric and a little cool. It works, and switching costs nothing — but next to Georgia it reads more product than place.</p>
+      </div>
+      <div class="body-row">
+        <div class="name f-ss3">Source Sans 3 <span class="tag">Recommended</span><small>Open source, humanist, by Adobe</small></div>
+        <p class="sample f-ss3">Thirty-four growers and makers around the courtyard at Courtyard Square, 9 am to 1 pm. <b>Free to walk, rain or shine.</b> Three businesses at this market have a deal running this week.</p>
+        <p class="verdict">Warmer and a touch narrower than DM Sans, with calmer numerals. Closest in temperament to Georgia without imitating it.</p>
+      </div>
+      <div class="body-row">
+        <div class="name f-public">Public Sans <small>US government design system, neutral grotesque</small></div>
+        <p class="sample f-public">Thirty-four growers and makers around the courtyard at Courtyard Square, 9 am to 1 pm. <b>Free to walk, rain or shine.</b> Three businesses at this market have a deal running this week.</p>
+        <p class="verdict">Civic and unfussy. Reads like a noticeboard — good for addresses, hours and prices, slightly stiff for marketing copy.</p>
+      </div>
+      <div class="body-row">
+        <div class="name f-inter">Inter <small>Made for screens, the default of half the web</small></div>
+        <p class="sample f-inter">Thirty-four growers and makers around the courtyard at Courtyard Square, 9 am to 1 pm. <b>Free to walk, rain or shine.</b> Three businesses at this market have a deal running this week.</p>
+        <p class="verdict">The most legible at 12px and the most generic. Right for dashboards, wrong for a market poster.</p>
+      </div>
+      <div class="body-row">
+        <div class="name f-figtree">Figtree <small>Friendly geometric, popular with consumer apps</small></div>
+        <p class="sample f-figtree">Thirty-four growers and makers around the courtyard at Courtyard Square, 9 am to 1 pm. <b>Free to walk, rain or shine.</b> Three businesses at this market have a deal running this week.</p>
+        <p class="verdict">Rounder and younger than DM Sans. Charming on Deals, too casual beside a high-contrast serif.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="pairing-heading">
+    <div class="section-head">
+      <span class="num">03</span>
+      <h2 id="pairing-heading">Three pairings in use</h2>
+      <p>Wordmark, heading, paragraph, button — on cream and on the Evergreen field</p>
+    </div>
+    <div class="pairings">
+      <div class="pairing p-georgia">
+        <p class="pair-title"><b>Georgia Italic</b><span>+ Source Sans 3</span></p>
+        <div class="surface cream">
+          <p class="kicker">Next market · Sat, Dec 12</p>
+          <h3>Courtyard Saturday Market</h3>
+          <p>Thirty-four growers and makers in the courtyard, 9 am to 1 pm. Free to walk, rain or shine.</p>
+          <p class="meta">Courtyard Square, Fort Myers · 0.8 mi</p>
+          <span class="btn">See the market</span>
+        </div>
+        <div class="surface field">
+          <p class="kicker">Next market · Sat, Dec 12</p>
+          <h3>Courtyard Saturday Market</h3>
+          <p>Thirty-four growers and makers in the courtyard, 9 am to 1 pm. Free to walk, rain or shine.</p>
+          <p class="meta">Courtyard Square, Fort Myers · 0.8 mi</p>
+          <span class="btn">See the market</span>
+        </div>
+      </div>
+
+      <div class="pairing p-charter">
+        <p class="pair-title"><b>Charter Bold Italic</b><span>+ Public Sans</span></p>
+        <div class="surface cream">
+          <p class="kicker">Next market · Sat, Dec 12</p>
+          <h3>Courtyard Saturday Market</h3>
+          <p>Thirty-four growers and makers in the courtyard, 9 am to 1 pm. Free to walk, rain or shine.</p>
+          <p class="meta">Courtyard Square, Fort Myers · 0.8 mi</p>
+          <span class="btn">See the market</span>
+        </div>
+        <div class="surface field">
+          <p class="kicker">Next market · Sat, Dec 12</p>
+          <h3>Courtyard Saturday Market</h3>
+          <p>Thirty-four growers and makers in the courtyard, 9 am to 1 pm. Free to walk, rain or shine.</p>
+          <p class="meta">Courtyard Square, Fort Myers · 0.8 mi</p>
+          <span class="btn">See the market</span>
+        </div>
+      </div>
+
+      <div class="pairing p-cinzel">
+        <p class="pair-title"><b>Cinzel Bold</b><span>+ Inter</span></p>
+        <div class="surface cream">
+          <p class="kicker">Next market · Sat, Dec 12</p>
+          <h3>Courtyard Saturday Market</h3>
+          <p>Thirty-four growers and makers in the courtyard, 9 am to 1 pm. Free to walk, rain or shine.</p>
+          <p class="meta">Courtyard Square, Fort Myers · 0.8 mi</p>
+          <span class="btn">See the market</span>
+        </div>
+        <div class="surface field">
+          <p class="kicker">Next market · Sat, Dec 12</p>
+          <h3>Courtyard Saturday Market</h3>
+          <p>Thirty-four growers and makers in the courtyard, 9 am to 1 pm. Free to walk, rain or shine.</p>
+          <p class="meta">Courtyard Square, Fort Myers · 0.8 mi</p>
+          <span class="btn">See the market</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="rec-heading">
+    <div class="section-head">
+      <span class="num">04</span>
+      <h2 id="rec-heading">The shortlist</h2>
+      <p>One pairing to test — not a decision. Trey's December 3 note: these are not the fonts they like or the style.</p>
+    </div>
+    <div class="recommend">
+      <div>
+        <h2>Georgia Italic for the mark, Source Sans 3 for everything you read.</h2>
+        <p>Georgia is the low-risk direction of the six: no licence, no flash, no fallback. Source Sans 3 matches its humanist warmth without competing, holds up at 12px in the deal rows, and has the weights a page needs (300–700) in one family. Keep Cinzel in the toolbox for a caps-only section label or poster line, and Charter Bold Italic for the market poster where Georgia gets polite.</p>
+        <p>If migration cost matters more than voice, DM Sans stays and only the mark changes — it is already shipped and credited in the brand notes. That is the conservative option, not the better-looking one.</p>
+      </div>
+      <ol>
+        <li><b>Wordmark and display:</b> Georgia Italic, −0.02em, weight 400. Poster: Georgia Bold Italic at the same tracking.</li>
+        <li><b>Paragraph, UI, labels:</b> Source Sans 3, 400/600, 15–16px body, 13px meta, 1.6 line height.</li>
+        <li><b>Numerals and prices:</b> Source Sans 3 tabular, so deal rows and dates line up.</li>
+        <li><b>Caps-only moments:</b> Cinzel Bold, +0.04em — a section label or a poster line, never a sentence-case heading.</li>
+        <li><b>Retire:</b> Playfair Display and the drawn sun for the mark, once you pick the substitute. Citrus Label's palette stays as shipped.</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <span>Fort Myers edition · Fictional listings</span>
+    <span>Type directions only · Dec 2, 2026 · Not yet reviewed with Ashlee</span>
+  </footer>
+</main>
+</body>
+</html>

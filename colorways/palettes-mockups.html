@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rise Local · Colourways</title>
+<style>
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:11in 8.5in;margin:10mm}
+html,body{margin:0;background:#fff;color:#1b1d1f;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:8pt}
+h1,h2,p,ul{margin:0}
+ul{padding:0;list-style:none}
+.sheet{break-after:page;page-break-after:always}
+.sheet:last-child{break-after:auto;page-break-after:auto}
+.num{font:600 6.5pt/15px ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid #c6c9c4;border-radius:3px;padding:0 5px;color:#4b4f52}
+.name{font-size:10.5pt;letter-spacing:-.015em}
+
+/* page 1 — five picks, the app */
+.picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6mm}
+.card{break-inside:avoid;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.card-head{display:flex;align-items:baseline;gap:6px;border-bottom:1px solid #1b1d1f;padding-bottom:3px}
+.card .name{font-size:9.5pt}
+.mock{border:1px solid rgba(0,0,0,.14);border-radius:8px;overflow:hidden;background:var(--p);color:var(--i)}
+.mock-top{display:flex;align-items:baseline;gap:5px;padding:5px 8px;border-bottom:1px solid rgba(127,127,127,.28)}
+.mock-top b{font-size:9px;letter-spacing:-.04em}
+.mock-top span{font-size:7px;opacity:.72}
+.mock-body{padding:7px 8px 8px}
+.mock-lede{font-size:11px;line-height:1.1;letter-spacing:-.035em;font-weight:700;margin-bottom:6px}
+.mock-card{background:var(--c);color:var(--ci);border-radius:4px;overflow:hidden}
+.mock-img{position:relative;aspect-ratio:16/8.4;background:url(assets/mock-street.jpg) center 45%/cover no-repeat}
+.mock-date{position:absolute;left:6px;top:6px;background:#fff;color:#1b1d1f;border-radius:3px;padding:2px 4px;font-size:9px;font-weight:700;line-height:1;text-align:center}
+.mock-date small{display:block;font-size:5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#6b6f72}
+.mock-text{padding:6px 7px 7px}
+.mock-kicker{display:block;font-size:5.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cm);font-weight:600}
+.mock-text b{display:block;font-size:10.5px;line-height:1.12;letter-spacing:-.02em;margin-top:2px}
+.mock-meta{display:block;font-size:6.5px;color:var(--cm);margin-top:2px}
+.mock-btn{display:inline-block;margin-top:6px;background:var(--ci);color:var(--c);border-radius:3px;padding:3px 7px;font-size:6.5px;font-weight:600}
+.mock-head{display:flex;justify-content:space-between;align-items:baseline;margin:7px 0 4px;padding-bottom:4px;border-bottom:1px solid rgba(127,127,127,.3)}
+.mock-head b{font-size:8.5px;letter-spacing:-.02em}
+.mock-head span{font-size:6px;opacity:.75;text-decoration:underline}
+.mock-row{display:flex;align-items:center;gap:5px;padding:3px 0;border-bottom:1px solid rgba(127,127,127,.18)}
+.mock-row i{width:26px;height:26px;border-radius:3px;flex:none;background-size:cover;background-position:center}
+.mock-row i.a{background-image:url(assets/mock-cafe.jpg)}
+.mock-row i.b{background-image:url(assets/mock-vendors.jpg);background-position:center 55%}
+.mock-row span{min-width:0;flex:1}
+.mock-row b{display:block;font-size:7.6px;line-height:1.15;letter-spacing:-.01em}
+.mock-row small{display:block;font-size:6.3px;color:var(--cm);margin-top:1px}
+.mock-row em{font-style:normal;background:var(--s);color:var(--si);border-radius:2px;padding:1px 4px;font-size:5.6px;font-weight:700}
+.mock-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(127,127,127,.28);padding:3px 0 4px}
+.mock-tabs span{text-align:center;font-size:5.8px;opacity:.62}
+.mock-tabs .on{opacity:1;font-weight:700}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:6px}
+.sw li i{display:block;height:26px;border-radius:2px;border:1px solid rgba(0,0,0,.12)}
+.sw li b{display:block;font:600 5.4pt/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:3px;letter-spacing:-.02em}
+
+/* pages 2+ — grid cards */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6mm 8mm}
+.gcard{break-inside:avoid;page-break-inside:avoid}
+.ghead{display:flex;align-items:baseline;gap:6px;border-bottom:1px solid #1b1d1f;padding-bottom:3px;margin-bottom:6px}
+.plate{background:var(--p);border-radius:4px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wm{font-family:Georgia,"Times New Roman",Times,serif;font-style:italic;font-weight:400;font-size:26px;letter-spacing:-.025em;color:var(--i);line-height:1}
+.chip{background:var(--s);color:var(--si);border-radius:3px;padding:3px 6px;font-size:7.5px;font-weight:700;white-space:nowrap}
+.uirow{display:flex;align-items:center;gap:7px;margin-top:6px;padding:7px 10px;background:var(--p);border-radius:4px}
+.btn-solid{background:var(--i);color:var(--p);border-radius:3px;padding:5px 10px;font-size:7.5px;font-weight:600}
+.btn-ghost{border:1px solid rgba(127,127,127,.55);color:var(--i);border-radius:3px;padding:4px 9px;font-size:7.5px;font-weight:600}
+.ui-link{color:var(--i);font-size:7.5px;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.tokens{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:7px}
+.tokens li i{display:block;height:16px;border-radius:2px;border:1px solid rgba(0,0,0,.12)}
+.tokens li b{display:block;font-size:5.8pt;font-weight:600;margin-top:3px;letter-spacing:-.01em}
+.tokens li em{display:block;font:400 5.2pt/1.25 ui-monospace,SFMono-Regular,Menlo,monospace;font-style:normal;color:#72777a;letter-spacing:-.02em}
+.ratios{margin-top:5px;padding-top:5px;border-top:1px solid #e3e5e5;display:flex;justify-content:space-between;font:400 5.8pt/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:#72777a;letter-spacing:.02em}
+.ratios b{font-weight:600;color:#4b4f52;letter-spacing:.08em}
+</style>
+</head>
+<body>
+
+<section class="sheet">
+  <div class="picks"><article class="card">
+  <div class="mock" style="--p:#143A2C;--i:#F2F7F7;--b:#3F6B4E;--s:#D6C34F;--si:#141414;--m:#9FAF9E;--c:#FAFBF7;--ci:#1B1D1F;--cm:#6B6F72">
+  <div class="mock-top"><b>Rise Local</b><span>Fort Myers</span></div>
+  <div class="mock-body">
+    <p class="mock-lede">What's on this week</p>
+    <div class="mock-card">
+      <div class="mock-img"><span class="mock-date"><small>DEC</small>12</span></div>
+      <div class="mock-text">
+        <span class="mock-kicker">Next market</span>
+        <b>Courtyard Saturday Market</b>
+        <span class="mock-meta">Sat, Dec 12 · 9 am–1 pm</span>
+        <span class="mock-btn">See the market</span>
+      </div>
+    </div>
+    <div class="mock-head"><b>Deals near you</b><span>All deals</span></div>
+    <div class="mock-row"><i class="a"></i><span><b>10% off any brewed coffee</b><small>Corner Cup · 0.4 mi</small></span></div>
+    <div class="mock-row"><i class="b"></i><span><b>Half-price glazing night</b><small>Calusa Clay Studio · 1.1 mi</small></span><em>Pass</em></div>
+  </div>
+  <div class="mock-tabs"><span class="on">Discover</span><span>Market</span><span>Deals</span><span>Profile</span></div>
+</div>
+  <div class="info">
+    <header class="card-head"><span class="num">03</span><b class="name">Evergreen &amp; Citrus</b></header>
+    <ul class="sw"><li><i style="background:#143A2C"></i><b>#143A2C</b></li><li><i style="background:#F2F7F7"></i><b>#F2F7F7</b></li><li><i style="background:#3F6B4E"></i><b>#3F6B4E</b></li><li><i style="background:#D6C34F"></i><b>#D6C34F</b></li><li><i style="background:#9FAF9E"></i><b>#9FAF9E</b></li></ul>
+  </div>
+</article>
+<article class="card">
+  <div class="mock" style="--p:#F7FAF9;--i:#1B4A44;--b:#2F7A6E;--s:#D8A25C;--si:#141414;--m:#6D7A72;--c:#FFFFFF;--ci:#1B4A44;--cm:#6D7A72">
+  <div class="mock-top"><b>Rise Local</b><span>Fort Myers</span></div>
+  <div class="mock-body">
+    <p class="mock-lede">What's on this week</p>
+    <div class="mock-card">
+      <div class="mock-img"><span class="mock-date"><small>DEC</small>12</span></div>
+      <div class="mock-text">
+        <span class="mock-kicker">Next market</span>
+        <b>Courtyard Saturday Market</b>
+        <span class="mock-meta">Sat, Dec 12 · 9 am–1 pm</span>
+        <span class="mock-btn">See the market</span>
+      </div>
+    </div>
+    <div class="mock-head"><b>Deals near you</b><span>All deals</span></div>
+    <div class="mock-row"><i class="a"></i><span><b>10% off any brewed coffee</b><small>Corner Cup · 0.4 mi</small></span></div>
+    <div class="mock-row"><i class="b"></i><span><b>Half-price glazing night</b><small>Calusa Clay Studio · 1.1 mi</small></span><em>Pass</em></div>
+  </div>
+  <div class="mock-tabs"><span class="on">Discover</span><span>Market</span><span>Deals</span><span>Profile</span></div>
+</div>
+  <div class="info">
+    <header class="card-head"><span class="num">16</span><b class="name">Sea Island</b></header>
+    <ul class="sw"><li><i style="background:#F7FAF9"></i><b>#F7FAF9</b></li><li><i style="background:#1B4A44"></i><b>#1B4A44</b></li><li><i style="background:#2F7A6E"></i><b>#2F7A6E</b></li><li><i style="background:#D8A25C"></i><b>#D8A25C</b></li><li><i style="background:#6D7A72"></i><b>#6D7A72</b></li></ul>
+  </div>
+</article>
+<article class="card">
+  <div class="mock" style="--p:#10343A;--i:#F2F7F7;--b:#2E6B6B;--s:#D8A25C;--si:#141414;--m:#A9B0A9;--c:#FAFBF7;--ci:#1B1D1F;--cm:#6B6F72">
+  <div class="mock-top"><b>Rise Local</b><span>Fort Myers</span></div>
+  <div class="mock-body">
+    <p class="mock-lede">What's on this week</p>
+    <div class="mock-card">
+      <div class="mock-img"><span class="mock-date"><small>DEC</small>12</span></div>
+      <div class="mock-text">
+        <span class="mock-kicker">Next market</span>
+        <b>Courtyard Saturday Market</b>
+        <span class="mock-meta">Sat, Dec 12 · 9 am–1 pm</span>
+        <span class="mock-btn">See the market</span>
+      </div>
+    </div>
+    <div class="mock-head"><b>Deals near you</b><span>All deals</span></div>
+    <div class="mock-row"><i class="a"></i><span><b>10% off any brewed coffee</b><small>Corner Cup · 0.4 mi</small></span></div>
+    <div class="mock-row"><i class="b"></i><span><b>Half-price glazing night</b><small>Calusa Clay Studio · 1.1 mi</small></span><em>Pass</em></div>
+  </div>
+  <div class="mock-tabs"><span class="on">Discover</span><span>Market</span><span>Deals</span><span>Profile</span></div>
+</div>
+  <div class="info">
+    <header class="card-head"><span class="num">02</span><b class="name">Night Sea</b></header>
+    <ul class="sw"><li><i style="background:#10343A"></i><b>#10343A</b></li><li><i style="background:#F2F7F7"></i><b>#F2F7F7</b></li><li><i style="background:#2E6B6B"></i><b>#2E6B6B</b></li><li><i style="background:#D8A25C"></i><b>#D8A25C</b></li><li><i style="background:#A9B0A9"></i><b>#A9B0A9</b></li></ul>
+  </div>
+</article>
+<article class="card">
+  <div class="mock" style="--p:#0B2F2E;--i:#F7F8F3;--b:#3A7370;--s:#D9664A;--si:#141414;--m:#A4B0AD;--c:#FAFBF7;--ci:#1B1D1F;--cm:#6B6F72">
+  <div class="mock-top"><b>Rise Local</b><span>Fort Myers</span></div>
+  <div class="mock-body">
+    <p class="mock-lede">What's on this week</p>
+    <div class="mock-card">
+      <div class="mock-img"><span class="mock-date"><small>DEC</small>12</span></div>
+      <div class="mock-text">
+        <span class="mock-kicker">Next market</span>
+        <b>Courtyard Saturday Market</b>
+        <span class="mock-meta">Sat, Dec 12 · 9 am–1 pm</span>
+        <span class="mock-btn">See the market</span>
+      </div>
+    </div>
+    <div class="mock-head"><b>Deals near you</b><span>All deals</span></div>
+    <div class="mock-row"><i class="a"></i><span><b>10% off any brewed coffee</b><small>Corner Cup · 0.4 mi</small></span></div>
+    <div class="mock-row"><i class="b"></i><span><b>Half-price glazing night</b><small>Calusa Clay Studio · 1.1 mi</small></span><em>Pass</em></div>
+  </div>
+  <div class="mock-tabs"><span class="on">Discover</span><span>Market</span><span>Deals</span><span>Profile</span></div>
+</div>
+  <div class="info">
+    <header class="card-head"><span class="num">11</span><b class="name">Pelican Ink</b></header>
+    <ul class="sw"><li><i style="background:#0B2F2E"></i><b>#0B2F2E</b></li><li><i style="background:#F7F8F3"></i><b>#F7F8F3</b></li><li><i style="background:#3A7370"></i><b>#3A7370</b></li><li><i style="background:#D9664A"></i><b>#D9664A</b></li><li><i style="background:#A4B0AD"></i><b>#A4B0AD</b></li></ul>
+  </div>
+</article>
+<article class="card">
+  <div class="mock" style="--p:#FBFCFA;--i:#1E3B24;--b:#4C7A54;--s:#B4553B;--si:#FFFFFF;--m:#6B7466;--c:#FFFFFF;--ci:#1E3B24;--cm:#6B7466">
+  <div class="mock-top"><b>Rise Local</b><span>Fort Myers</span></div>
+  <div class="mock-body">
+    <p class="mock-lede">What's on this week</p>
+    <div class="mock-card">
+      <div class="mock-img"><span class="mock-date"><small>DEC</small>12</span></div>
+      <div class="mock-text">
+        <span class="mock-kicker">Next market</span>
+        <b>Courtyard Saturday Market</b>
+        <span class="mock-meta">Sat, Dec 12 · 9 am–1 pm</span>
+        <span class="mock-btn">See the market</span>
+      </div>
+    </div>
+    <div class="mock-head"><b>Deals near you</b><span>All deals</span></div>
+    <div class="mock-row"><i class="a"></i><span><b>10% off any brewed coffee</b><small>Corner Cup · 0.4 mi</small></span></div>
+    <div class="mock-row"><i class="b"></i><span><b>Half-price glazing night</b><small>Calusa Clay Studio · 1.1 mi</small></span><em>Pass</em></div>
+  </div>
+  <div class="mock-tabs"><span class="on">Discover</span><span>Market</span><span>Deals</span><span>Profile</span></div>
+</div>
+  <div class="info">
+    <header class="card-head"><span class="num">17</span><b class="name">Basil &amp; Brick</b></header>
+    <ul class="sw"><li><i style="background:#FBFCFA"></i><b>#FBFCFA</b></li><li><i style="background:#1E3B24"></i><b>#1E3B24</b></li><li><i style="background:#4C7A54"></i><b>#4C7A54</b></li><li><i style="background:#B4553B"></i><b>#B4553B</b></li><li><i style="background:#6B7466"></i><b>#6B7466</b></li></ul>
+  </div>
+</article></div>
+</section>
+
+<section class="sheet">
+  <div class="grid"><article class="gcard" style="--p:#10343A;--i:#F2F7F7;--b:#8FA498;--s:#A98C4E;--si:#141414;--m:#A9A79C">
+  <header class="ghead"><span class="num">04</span><b class="name">Night Sea · Brass</b></header>
+  <div class="plate">
+    <span class="wm">Rise Local</span>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="uirow">
+    <span class="btn-solid">See the market</span>
+    <span class="btn-ghost">Save</span>
+    <span class="ui-link">All deals</span>
+  </div>
+  <ul class="tokens"><li><i style="background:#10343A"></i><b>Surface</b><em>#10343A</em></li><li><i style="background:#F2F7F7"></i><b>Ink</b><em>#F2F7F7</em></li><li><i style="background:#8FA498"></i><b>Brand</b><em>#8FA498</em></li><li><i style="background:#A98C4E"></i><b>Accent</b><em>#A98C4E</em></li><li><i style="background:#A9A79C"></i><b>Muted</b><em>#A9A79C</em></li></ul>
+  <p class="ratios">TEXT 12.3:1 · CHIP 5.7:1 <b>PASSES</b></p>
+</article>
+<article class="gcard" style="--p:#0F3B31;--i:#F2F4EE;--b:#2F6B5C;--s:#E8A33D;--si:#141414;--m:#A7B3AC">
+  <header class="ghead"><span class="num">05</span><b class="name">Harbor Green</b></header>
+  <div class="plate">
+    <span class="wm">Rise Local</span>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="uirow">
+    <span class="btn-solid">See the market</span>
+    <span class="btn-ghost">Save</span>
+    <span class="ui-link">All deals</span>
+  </div>
+  <ul class="tokens"><li><i style="background:#0F3B31"></i><b>Surface</b><em>#0F3B31</em></li><li><i style="background:#F2F4EE"></i><b>Ink</b><em>#F2F4EE</em></li><li><i style="background:#2F6B5C"></i><b>Brand</b><em>#2F6B5C</em></li><li><i style="background:#E8A33D"></i><b>Accent</b><em>#E8A33D</em></li><li><i style="background:#A7B3AC"></i><b>Muted</b><em>#A7B3AC</em></li></ul>
+  <p class="ratios">TEXT 11.2:1 · CHIP 8.5:1 <b>PASSES</b></p>
+</article>
+<article class="gcard" style="--p:#0C2A22;--i:#F6F7F4;--b:#356B52;--s:#D9B26A;--si:#141414;--m:#9DAFA4">
+  <header class="ghead"><span class="num">06</span><b class="name">Deep Pine</b></header>
+  <div class="plate">
+    <span class="wm">Rise Local</span>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="uirow">
+    <span class="btn-solid">See the market</span>
+    <span class="btn-ghost">Save</span>
+    <span class="ui-link">All deals</span>
+  </div>
+  <ul class="tokens"><li><i style="background:#0C2A22"></i><b>Surface</b><em>#0C2A22</em></li><li><i style="background:#F6F7F4"></i><b>Ink</b><em>#F6F7F4</em></li><li><i style="background:#356B52"></i><b>Brand</b><em>#356B52</em></li><li><i style="background:#D9B26A"></i><b>Accent</b><em>#D9B26A</em></li><li><i style="background:#9DAFA4"></i><b>Muted</b><em>#9DAFA4</em></li></ul>
+  <p class="ratios">TEXT 14.3:1 · CHIP 9.2:1 <b>PASSES</b></p>
+</article>
+<article class="gcard" style="--p:#173A33;--i:#F5F6F2;--b:#4A7A66;--s:#DFAF4E;--si:#141414;--m:#A3B0A9">
+  <header class="ghead"><span class="num">07</span><b class="name">Spruce &amp; Chalk</b></header>
+  <div class="plate">
+    <span class="wm">Rise Local</span>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="uirow">
+    <span class="btn-solid">See the market</span>
+    <span class="btn-ghost">Save</span>
+    <span class="ui-link">All deals</span>
+  </div>
+  <ul class="tokens"><li><i style="background:#173A33"></i><b>Surface</b><em>#173A33</em></li><li><i style="background:#F5F6F2"></i><b>Ink</b><em>#F5F6F2</em></li><li><i style="background:#4A7A66"></i><b>Brand</b><em>#4A7A66</em></li><li><i style="background:#DFAF4E"></i><b>Accent</b><em>#DFAF4E</em></li><li><i style="background:#A3B0A9"></i><b>Muted</b><em>#A3B0A9</em></li></ul>
+  <p class="ratios">TEXT 11.5:1 · CHIP 9.1:1 <b>PASSES</b></p>
+</article>
+<article class="gcard" style="--p:#0E3A3F;--i:#F1F3EE;--b:#2F7078;--s:#E4A11B;--si:#141414;--m:#A2AFAE">
+  <header class="ghead"><span class="num">08</span><b class="name">Teal Ink &amp; Marigold</b></header>
+  <div class="plate">
+    <span class="wm">Rise Local</span>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="uirow">
+    <span class="btn-solid">See the market</span>
+    <span class="btn-ghost">Save</span>
+    <span class="ui-link">All deals</span>
+  </div>
+  <ul class="tokens"><li><i style="background:#0E3A3F"></i><b>Surface</b><em>#0E3A3F</em></li><li><i style="background:#F1F3EE"></i><b>Ink</b><em>#F1F3EE</em></li><li><i style="background:#2F7078"></i><b>Brand</b><em>#2F7078</em></li><li><i style="background:#E4A11B"></i><b>Accent</b><em>#E4A11B</em></li><li><i style="background:#A2AFAE"></i><b>Muted</b><em>#A2AFAE</em></li></ul>
+  <p class="ratios">TEXT 11.1:1 · CHIP 8.3:1 <b>PASSES</b></p>
+</article>
+<article class="gcard" style="--p:#0D2B26;--i:#DDE8DF;--b:#46705F;--s:#C9A227;--si:#141414;--m:#A6B3AA">
+  <header class="ghead"><span class="num">09</span><b class="name">Midnight Pine &amp; Sea Glass</b></header>
+  <div class="plate">
+    <span class="wm">Rise Local</span>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="uirow">
+    <span class="btn-solid">See the market</span>
+    <span class="btn-ghost">Save</span>
+    <span class="ui-link">All deals</span>
+  </div>
+  <ul class="tokens"><li><i style="background:#0D2B26"></i><b>Surface</b><em>#0D2B26</em></li><li><i style="background:#DDE8DF"></i><b>Ink</b><em>#DDE8DF</em></li><li><i style="background:#46705F"></i><b>Brand</b><em>#46705F</em></li><li><i style="background:#C9A227"></i><b>Accent</b><em>#C9A227</em></li><li><i style="background:#A6B3AA"></i><b>Muted</b><em>#A6B3AA</em></li></ul>
+  <p class="ratios">TEXT 12.0:1 · CHIP 7.6:1 <b>PASSES</b></p>
+</article></div>
+</section>
+
+<section class="sheet">
+  <div class="grid"><article class="gcard" style="--p:#123529;--i:#F6F7F4;--b:#4C6E52;--s:#D08A55;--si:#141414;--m:#A5AEA6">
+  <header class="ghead"><span class="num">10</span><b class="name">Forest &amp; Salt</b></header>
+  <div class="plate">
+    <span class="wm">Rise Local</span>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="uirow">
+    <span class="btn-solid">See the market</span>
+    <span class="btn-ghost">Save</span>
+    <span class="ui-link">All deals</span>
+  </div>
+  <ul class="tokens"><li><i style="background:#123529"></i><b>Surface</b><em>#123529</em></li><li><i style="background:#F6F7F4"></i><b>Ink</b><em>#F6F7F4</em></li><li><i style="background:#4C6E52"></i><b>Brand</b><em>#4C6E52</em></li><li><i style="background:#D08A55"></i><b>Accent</b><em>#D08A55</em></li><li><i style="background:#A5AEA6"></i><b>Muted</b><em>#A5AEA6</em></li></ul>
+  <p class="ratios">TEXT 12.5:1 · CHIP 6.5:1 <b>PASSES</b></p>
+</article>
+<article class="gcard" style="--p:#0E2E24;--i:#CFE0D6;--b:#3F6B55;--s:#C9924A;--si:#141414;--m:#9FB2A6">
+  <header class="ghead"><span class="num">12</span><b class="name">Cypress &amp; Celadon</b></header>
+  <div class="plate">
+    <span class="wm">Rise Local</span>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="uirow">
+    <span class="btn-solid">See the market</span>
+    <span class="btn-ghost">Save</span>
+    <span class="ui-link">All deals</span>
+  </div>
+  <ul class="tokens"><li><i style="background:#0E2E24"></i><b>Surface</b><em>#0E2E24</em></li><li><i style="background:#CFE0D6"></i><b>Ink</b><em>#CFE0D6</em></li><li><i style="background:#3F6B55"></i><b>Brand</b><em>#3F6B55</em></li><li><i style="background:#C9924A"></i><b>Accent</b><em>#C9924A</em></li><li><i style="background:#9FB2A6"></i><b>Muted</b><em>#9FB2A6</em></li></ul>
+  <p class="ratios">TEXT 10.7:1 · CHIP 6.7:1 <b>PASSES</b></p>
+</article>
+<article class="gcard" style="--p:#FCFDFB;--i:#1C4A4A;--b:#3C8A5C;--s:#C9924A;--si:#141414;--m:#6F7C74">
+  <header class="ghead"><span class="num">13</span><b class="name">Grove on Chalk</b></header>
+  <div class="plate">
+    <span class="wm">Rise Local</span>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="uirow">
+    <span class="btn-solid">See the market</span>
+    <span class="btn-ghost">Save</span>
+    <span class="ui-link">All deals</span>
+  </div>
+  <ul class="tokens"><li><i style="background:#FCFDFB"></i><b>Surface</b><em>#FCFDFB</em></li><li><i style="background:#1C4A4A"></i><b>Ink</b><em>#1C4A4A</em></li><li><i style="background:#3C8A5C"></i><b>Brand</b><em>#3C8A5C</em></li><li><i style="background:#C9924A"></i><b>Accent</b><em>#C9924A</em></li><li><i style="background:#6F7C74"></i><b>Muted</b><em>#6F7C74</em></li></ul>
+  <p class="ratios">TEXT 9.7:1 · CHIP 6.7:1 <b>PASSES</b></p>
+</article>
+<article class="gcard" style="--p:#FFFFFF;--i:#0B3B2C;--b:#2E6B4F;--s:#E9A63C;--si:#141414;--m:#6E7A70">
+  <header class="ghead"><span class="num">14</span><b class="name">Pine on White</b></header>
+  <div class="plate">
+    <span class="wm">Rise Local</span>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="uirow">
+    <span class="btn-solid">See the market</span>
+    <span class="btn-ghost">Save</span>
+    <span class="ui-link">All deals</span>
+  </div>
+  <ul class="tokens"><li><i style="background:#FFFFFF"></i><b>Surface</b><em>#FFFFFF</em></li><li><i style="background:#0B3B2C"></i><b>Ink</b><em>#0B3B2C</em></li><li><i style="background:#2E6B4F"></i><b>Brand</b><em>#2E6B4F</em></li><li><i style="background:#E9A63C"></i><b>Accent</b><em>#E9A63C</em></li><li><i style="background:#6E7A70"></i><b>Muted</b><em>#6E7A70</em></li></ul>
+  <p class="ratios">TEXT 12.5:1 · CHIP 8.8:1 <b>PASSES</b></p>
+</article>
+<article class="gcard" style="--p:#E8E8E3;--i:#2F4A33;--b:#5C7A4E;--s:#C9714B;--si:#141414;--m:#6C6A5C">
+  <header class="ghead"><span class="num">15</span><b class="name">Moss on Stone</b></header>
+  <div class="plate">
+    <span class="wm">Rise Local</span>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="uirow">
+    <span class="btn-solid">See the market</span>
+    <span class="btn-ghost">Save</span>
+    <span class="ui-link">All deals</span>
+  </div>
+  <ul class="tokens"><li><i style="background:#E8E8E3"></i><b>Surface</b><em>#E8E8E3</em></li><li><i style="background:#2F4A33"></i><b>Ink</b><em>#2F4A33</em></li><li><i style="background:#5C7A4E"></i><b>Brand</b><em>#5C7A4E</em></li><li><i style="background:#C9714B"></i><b>Accent</b><em>#C9714B</em></li><li><i style="background:#6C6A5C"></i><b>Muted</b><em>#6C6A5C</em></li></ul>
+  <p class="ratios">TEXT 8.0:1 · CHIP 5.2:1 <b>PASSES</b></p>
+</article>
+<article class="gcard" style="--p:#FBFBF8;--i:#1A2B24;--b:#3C6B52;--s:#C8A24A;--si:#141414;--m:#6E7568">
+  <header class="ghead"><span class="num">18</span><b class="name">Ink &amp; Gold</b></header>
+  <div class="plate">
+    <span class="wm">Rise Local</span>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="uirow">
+    <span class="btn-solid">See the market</span>
+    <span class="btn-ghost">Save</span>
+    <span class="ui-link">All deals</span>
+  </div>
+  <ul class="tokens"><li><i style="background:#FBFBF8"></i><b>Surface</b><em>#FBFBF8</em></li><li><i style="background:#1A2B24"></i><b>Ink</b><em>#1A2B24</em></li><li><i style="background:#3C6B52"></i><b>Brand</b><em>#3C6B52</em></li><li><i style="background:#C8A24A"></i><b>Accent</b><em>#C8A24A</em></li><li><i style="background:#6E7568"></i><b>Muted</b><em>#6E7568</em></li></ul>
+  <p class="ratios">TEXT 14.3:1 · CHIP 7.7:1 <b>PASSES</b></p>
+</article></div>
+</section>
+
+<section class="sheet">
+  <div class="grid"><article class="gcard" style="--p:#16295C;--i:#F3F4F1;--b:#3A5AA8;--s:#D9A441;--si:#141414;--m:#9FA8BC">
+  <header class="ghead"><span class="num">19</span><b class="name">Civic Cobalt</b></header>
+  <div class="plate">
+    <span class="wm">Rise Local</span>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="uirow">
+    <span class="btn-solid">See the market</span>
+    <span class="btn-ghost">Save</span>
+    <span class="ui-link">All deals</span>
+  </div>
+  <ul class="tokens"><li><i style="background:#16295C"></i><b>Surface</b><em>#16295C</em></li><li><i style="background:#F3F4F1"></i><b>Ink</b><em>#F3F4F1</em></li><li><i style="background:#3A5AA8"></i><b>Brand</b><em>#3A5AA8</em></li><li><i style="background:#D9A441"></i><b>Accent</b><em>#D9A441</em></li><li><i style="background:#9FA8BC"></i><b>Muted</b><em>#9FA8BC</em></li></ul>
+  <p class="ratios">TEXT 12.6:1 · CHIP 8.2:1 <b>PASSES</b></p>
+</article>
+<article class="gcard" style="--p:#4A1B33;--i:#F6F1F4;--b:#7A3A57;--s:#D27390;--si:#141414;--m:#B0A1AA">
+  <header class="ghead"><span class="num">20</span><b class="name">Market Press</b></header>
+  <div class="plate">
+    <span class="wm">Rise Local</span>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="uirow">
+    <span class="btn-solid">See the market</span>
+    <span class="btn-ghost">Save</span>
+    <span class="ui-link">All deals</span>
+  </div>
+  <ul class="tokens"><li><i style="background:#4A1B33"></i><b>Surface</b><em>#4A1B33</em></li><li><i style="background:#F6F1F4"></i><b>Ink</b><em>#F6F1F4</em></li><li><i style="background:#7A3A57"></i><b>Brand</b><em>#7A3A57</em></li><li><i style="background:#D27390"></i><b>Accent</b><em>#D27390</em></li><li><i style="background:#B0A1AA"></i><b>Muted</b><em>#B0A1AA</em></li></ul>
+  <p class="ratios">TEXT 12.6:1 · CHIP 5.8:1 <b>PASSES</b></p>
+</article>
+<article class="gcard" style="--p:#4A1220;--i:#F6F4F1;--b:#7E2E3C;--s:#D9A24B;--si:#141414;--m:#B3A6A4">
+  <header class="ghead"><span class="num">21</span><b class="name">Oxblood &amp; Chalk</b></header>
+  <div class="plate">
+    <span class="wm">Rise Local</span>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="uirow">
+    <span class="btn-solid">See the market</span>
+    <span class="btn-ghost">Save</span>
+    <span class="ui-link">All deals</span>
+  </div>
+  <ul class="tokens"><li><i style="background:#4A1220"></i><b>Surface</b><em>#4A1220</em></li><li><i style="background:#F6F4F1"></i><b>Ink</b><em>#F6F4F1</em></li><li><i style="background:#7E2E3C"></i><b>Brand</b><em>#7E2E3C</em></li><li><i style="background:#D9A24B"></i><b>Accent</b><em>#D9A24B</em></li><li><i style="background:#B3A6A4"></i><b>Muted</b><em>#B3A6A4</em></li></ul>
+  <p class="ratios">TEXT 13.7:1 · CHIP 8.1:1 <b>PASSES</b></p>
+</article>
+<article class="gcard" style="--p:#141414;--i:#F5F5F2;--b:#3A3A38;--s:#E9A13B;--si:#141414;--m:#A6A6A1">
+  <header class="ghead"><span class="num">22</span><b class="name">Ink &amp; Marigold</b></header>
+  <div class="plate">
+    <span class="wm">Rise Local</span>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="uirow">
+    <span class="btn-solid">See the market</span>
+    <span class="btn-ghost">Save</span>
+    <span class="ui-link">All deals</span>
+  </div>
+  <ul class="tokens"><li><i style="background:#141414"></i><b>Surface</b><em>#141414</em></li><li><i style="background:#F5F5F2"></i><b>Ink</b><em>#F5F5F2</em></li><li><i style="background:#3A3A38"></i><b>Brand</b><em>#3A3A38</em></li><li><i style="background:#E9A13B"></i><b>Accent</b><em>#E9A13B</em></li><li><i style="background:#A6A6A1"></i><b>Muted</b><em>#A6A6A1</em></li></ul>
+  <p class="ratios">TEXT 16.9:1 · CHIP 8.4:1 <b>PASSES</b></p>
+</article>
+<article class="gcard" style="--p:#2E1638;--i:#F3F0EC;--b:#5B3268;--s:#E08A4B;--si:#141414;--m:#AEA3B2">
+  <header class="ghead"><span class="num">23</span><b class="name">Aubergine &amp; Apricot</b></header>
+  <div class="plate">
+    <span class="wm">Rise Local</span>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="uirow">
+    <span class="btn-solid">See the market</span>
+    <span class="btn-ghost">Save</span>
+    <span class="ui-link">All deals</span>
+  </div>
+  <ul class="tokens"><li><i style="background:#2E1638"></i><b>Surface</b><em>#2E1638</em></li><li><i style="background:#F3F0EC"></i><b>Ink</b><em>#F3F0EC</em></li><li><i style="background:#5B3268"></i><b>Brand</b><em>#5B3268</em></li><li><i style="background:#E08A4B"></i><b>Accent</b><em>#E08A4B</em></li><li><i style="background:#AEA3B2"></i><b>Muted</b><em>#AEA3B2</em></li></ul>
+  <p class="ratios">TEXT 14.4:1 · CHIP 6.9:1 <b>PASSES</b></p>
+</article>
+<article class="gcard" style="--p:#101F3A;--i:#F2F3EE;--b:#2C4570;--s:#CBD24E;--si:#141414;--m:#A3ACB8">
+  <header class="ghead"><span class="num">24</span><b class="name">Navy &amp; Citron</b></header>
+  <div class="plate">
+    <span class="wm">Rise Local</span>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="uirow">
+    <span class="btn-solid">See the market</span>
+    <span class="btn-ghost">Save</span>
+    <span class="ui-link">All deals</span>
+  </div>
+  <ul class="tokens"><li><i style="background:#101F3A"></i><b>Surface</b><em>#101F3A</em></li><li><i style="background:#F2F3EE"></i><b>Ink</b><em>#F2F3EE</em></li><li><i style="background:#2C4570"></i><b>Brand</b><em>#2C4570</em></li><li><i style="background:#CBD24E"></i><b>Accent</b><em>#CBD24E</em></li><li><i style="background:#A3ACB8"></i><b>Muted</b><em>#A3ACB8</em></li></ul>
+  <p class="ratios">TEXT 14.7:1 · CHIP 11.3:1 <b>PASSES</b></p>
+</article></div>
+</section>
+
+<section class="sheet">
+  <div class="grid"><article class="gcard" style="--p:#22303A;--i:#F4F4F0;--b:#405663;--s:#EFC85E;--si:#141414;--m:#A8B0B3">
+  <header class="ghead"><span class="num">25</span><b class="name">Slate &amp; Butter</b></header>
+  <div class="plate">
+    <span class="wm">Rise Local</span>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="uirow">
+    <span class="btn-solid">See the market</span>
+    <span class="btn-ghost">Save</span>
+    <span class="ui-link">All deals</span>
+  </div>
+  <ul class="tokens"><li><i style="background:#22303A"></i><b>Surface</b><em>#22303A</em></li><li><i style="background:#F4F4F0"></i><b>Ink</b><em>#F4F4F0</em></li><li><i style="background:#405663"></i><b>Brand</b><em>#405663</em></li><li><i style="background:#EFC85E"></i><b>Accent</b><em>#EFC85E</em></li><li><i style="background:#A8B0B3"></i><b>Muted</b><em>#A8B0B3</em></li></ul>
+  <p class="ratios">TEXT 12.3:1 · CHIP 11.5:1 <b>PASSES</b></p>
+</article>
+<article class="gcard" style="--p:#1E2A32;--i:#F5F6F4;--b:#3C5560;--s:#E2704F;--si:#141414;--m:#A6AEAF">
+  <header class="ghead"><span class="num">26</span><b class="name">Steel &amp; Coral</b></header>
+  <div class="plate">
+    <span class="wm">Rise Local</span>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="uirow">
+    <span class="btn-solid">See the market</span>
+    <span class="btn-ghost">Save</span>
+    <span class="ui-link">All deals</span>
+  </div>
+  <ul class="tokens"><li><i style="background:#1E2A32"></i><b>Surface</b><em>#1E2A32</em></li><li><i style="background:#F5F6F4"></i><b>Ink</b><em>#F5F6F4</em></li><li><i style="background:#3C5560"></i><b>Brand</b><em>#3C5560</em></li><li><i style="background:#E2704F"></i><b>Accent</b><em>#E2704F</em></li><li><i style="background:#A6AEAF"></i><b>Muted</b><em>#A6AEAF</em></li></ul>
+  <p class="ratios">TEXT 13.5:1 · CHIP 5.8:1 <b>PASSES</b></p>
+</article>
+<article class="gcard" style="--p:#6E2B22;--i:#F7F5F1;--b:#93513F;--s:#E5C27C;--si:#141414;--m:#C0AAA4">
+  <header class="ghead"><span class="num">27</span><b class="name">Brick &amp; Salt</b></header>
+  <div class="plate">
+    <span class="wm">Rise Local</span>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="uirow">
+    <span class="btn-solid">See the market</span>
+    <span class="btn-ghost">Save</span>
+    <span class="ui-link">All deals</span>
+  </div>
+  <ul class="tokens"><li><i style="background:#6E2B22"></i><b>Surface</b><em>#6E2B22</em></li><li><i style="background:#F7F5F1"></i><b>Ink</b><em>#F7F5F1</em></li><li><i style="background:#93513F"></i><b>Brand</b><em>#93513F</em></li><li><i style="background:#E5C27C"></i><b>Accent</b><em>#E5C27C</em></li><li><i style="background:#C0AAA4"></i><b>Muted</b><em>#C0AAA4</em></li></ul>
+  <p class="ratios">TEXT 9.5:1 · CHIP 10.8:1 <b>PASSES</b></p>
+</article>
+<article class="gcard" style="--p:#FCFAFC;--i:#5C1F3D;--b:#8C3A5C;--s:#D26C8A;--si:#141414;--m:#7A6A72">
+  <header class="ghead"><span class="num">28</span><b class="name">Mulberry on Chalk</b></header>
+  <div class="plate">
+    <span class="wm">Rise Local</span>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="uirow">
+    <span class="btn-solid">See the market</span>
+    <span class="btn-ghost">Save</span>
+    <span class="ui-link">All deals</span>
+  </div>
+  <ul class="tokens"><li><i style="background:#FCFAFC"></i><b>Surface</b><em>#FCFAFC</em></li><li><i style="background:#5C1F3D"></i><b>Ink</b><em>#5C1F3D</em></li><li><i style="background:#8C3A5C"></i><b>Brand</b><em>#8C3A5C</em></li><li><i style="background:#D26C8A"></i><b>Accent</b><em>#D26C8A</em></li><li><i style="background:#7A6A72"></i><b>Muted</b><em>#7A6A72</em></li></ul>
+  <p class="ratios">TEXT 11.8:1 · CHIP 5.5:1 <b>PASSES</b></p>
+</article>
+<article class="gcard" style="--p:#FBFAFB;--i:#1B2C63;--b:#2F4E9C;--s:#D9A441;--si:#141414;--m:#6C7488">
+  <header class="ghead"><span class="num">29</span><b class="name">Cobalt on Chalk</b></header>
+  <div class="plate">
+    <span class="wm">Rise Local</span>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="uirow">
+    <span class="btn-solid">See the market</span>
+    <span class="btn-ghost">Save</span>
+    <span class="ui-link">All deals</span>
+  </div>
+  <ul class="tokens"><li><i style="background:#FBFAFB"></i><b>Surface</b><em>#FBFAFB</em></li><li><i style="background:#1B2C63"></i><b>Ink</b><em>#1B2C63</em></li><li><i style="background:#2F4E9C"></i><b>Brand</b><em>#2F4E9C</em></li><li><i style="background:#D9A441"></i><b>Accent</b><em>#D9A441</em></li><li><i style="background:#6C7488"></i><b>Muted</b><em>#6C7488</em></li></ul>
+  <p class="ratios">TEXT 12.7:1 · CHIP 8.2:1 <b>PASSES</b></p>
+</article></div>
+</section>
+
+</body>
+</html>

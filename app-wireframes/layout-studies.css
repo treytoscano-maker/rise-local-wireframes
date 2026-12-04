@@ -1,0 +1,538 @@
+/* Layout studies for the three detail pages.
+   Same copy, same photos, same palette tokens as the app board — only the
+   composition changes, so a page can be judged apart from the skin. */
+
+:root {
+  --board: #e9eae7;
+  --sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--sans);
+  color: #1b1d1f;
+  background: var(--board);
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box }
+body { margin: 0; min-width: 320px }
+h1, h2, h3, p, figure { margin: 0 }
+ul { list-style: none; padding: 0; margin: 0 }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left }
+a { color: inherit }
+svg.defs { position: absolute; width: 0; height: 0; overflow: hidden }
+.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none }
+
+/* ---------- review chrome ---------- */
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  min-height: 60px;
+  padding: 8px max(4vw, 18px);
+  border-bottom: 1px solid #c6c9ca;
+  background: #f6f7f5;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.bar-l { display: flex; align-items: center; gap: 10px; min-width: 0 }
+.bar-l a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid #c6c9ca;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  background: #fff;
+  white-space: nowrap;
+}
+.bar-l a:hover { border-color: #72777a }
+.bar-title { font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap }
+.bar-title span { color: #a4a8a6; margin: 0 6px }
+
+.pal-switch { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border: 1px solid #c6c9ca; border-radius: 6px; background: #f2f3f2 }
+.pal-switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 11px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.pal-switch button[aria-pressed="true"] { background: #1b1d1f; color: #fff }
+.dot { width: 11px; height: 11px; border-radius: 999px; background: var(--dot); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3); flex: none }
+
+.board { max-width: 1280px; margin: 0 auto; padding: 34px 26px 40px }
+.intro { padding-bottom: 26px; border-bottom: 1px solid #a9adaa }
+.eyebrow { font: 600 11px/1.6 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: #6c7174 }
+.intro h1 { font-size: clamp(30px, 4vw, 48px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 700; max-width: 15em; margin-top: 8px }
+.premise { margin-top: 14px; max-width: 66ch; font-size: 15.5px; line-height: 1.55; color: #4b4f52 }
+.premise b { color: #1b1d1f; font-weight: 600 }
+.legend { display: flex; flex-wrap: wrap; gap: 9px 22px; margin-top: 20px; font-size: 12.5px; color: #6c7174 }
+.legend li { display: flex; align-items: center; gap: 9px }
+.key { width: 16px; height: 16px; border: 1px solid #b3b7b4; flex: none; border-radius: 3px }
+.key-chalk { background: #fbfbf7; border-color: #ddd9cd }
+.key-line { border-style: solid; border-color: #1b1d1f; background: transparent }
+.key-accent { background: #d8a25c; border-color: #d8a25c }
+.key-field { background: #10343a; border-color: #10343a }
+
+.set { padding: 30px 0 6px; border-top: 1px solid #c6c9ca; margin-top: 30px }
+.set:first-of-type { border-top: 0; margin-top: 0 }
+.set-head { display: flex; align-items: start; gap: 12px; margin-bottom: 20px }
+.num {
+  font: 600 11.5px/18px var(--mono);
+  min-width: 22px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #b3b7b4;
+  border-radius: 3px;
+  color: #4b4f52;
+}
+.set-head h2 { font-size: 19px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 700 }
+.set-head p { font-size: 13px; line-height: 1.5; color: #6c7174; margin-top: 4px; max-width: 74ch }
+
+.row3 { display: flex; flex-wrap: wrap; gap: 26px; padding-bottom: 8px }
+.study { width: 390px; flex: none; min-width: 0; margin: 0 }
+.study figcaption { margin-bottom: 10px; min-height: 62px }
+.study figcaption b { display: block; font-size: 14px; letter-spacing: -0.01em }
+.study figcaption b em { font-style: normal; font-weight: 500; color: #6c7174 }
+.study figcaption span { display: block; font-size: 12.5px; line-height: 1.45; color: #6c7174; margin-top: 3px }
+
+.phone {
+  width: 390px;
+  height: 700px;
+  border: 1px solid #9a9e9b;
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+  box-shadow: 0 1px 0 #d2d5d2;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.scroll { flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; scrollbar-width: none }
+.scroll::-webkit-scrollbar { display: none }
+.phone h1, .phone h2 { letter-spacing: -0.03em; line-height: 1.08; font-weight: 700 }
+.phone img { display: block }
+.pad { padding-left: 18px; padding-right: 18px }
+
+/* shell pieces shared by the studies */
+.tabbar {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line-soft);
+  background: var(--paper);
+  padding: 6px 0 5px;
+}
+.tabbar span {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  font-size: 9.5px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+.tabbar span[data-on] { color: var(--ink); font-weight: 700 }
+.tabbar .i { width: 19px; height: 19px; stroke-width: 1.6 }
+.tabbar span[data-on] .i { stroke-width: 2.1 }
+
+.k { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted) }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  background: transparent;
+}
+.btn-solid { background: var(--solid); border-color: var(--solid); color: var(--solid-ink) }
+.btn-wide { display: flex; width: 100% }
+.map {
+  border-radius: 8px;
+  background-color: var(--wash);
+  background-image: repeating-linear-gradient(-45deg, var(--hatch-line, rgba(127, 127, 127, 0.12)) 0 1px, transparent 1px 8px);
+}
+.card {
+  background: var(--card);
+  color: var(--card-ink);
+  border: 1px solid var(--card-edge);
+  border-radius: 10px;
+  /* every token inside a chalk card reads from the card, not the field */
+  --ink: var(--card-ink);
+  --ink-2: var(--card-ink-2);
+  --muted: var(--card-muted);
+  --line: var(--card-line);
+  --line-soft: var(--card-line-soft);
+  --wash: var(--card-wash);
+  --solid: var(--card-ink);
+  --solid-ink: var(--card);
+}
+.copy { font-size: 13.5px; line-height: 1.6; color: var(--ink-2) }
+.fine { font-size: 11.5px; line-height: 1.5; color: var(--muted) }
+.chev { width: 15px; height: 15px; color: var(--muted) }
+.orb {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgba(20, 22, 22, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(8px);
+}
+.orb .i { width: 17px; height: 17px }
+.glass-top { position: absolute; left: 14px; right: 14px; top: 12px; display: flex; justify-content: space-between; z-index: 2 }
+
+/* the contextual bar the B studies use instead of a brand bar */
+.titlebar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--paper);
+}
+.titlebar button { display: inline-flex; align-items: center; gap: 2px; font-size: 13px; font-weight: 600; color: var(--ink-2); min-height: 44px }
+.titlebar .save { font-size: 13px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px }
+.titlebar .i { width: 16px; height: 16px }
+
+/* ---------- today: the current composition, for comparison ---------- */
+
+.p-today .t-brandbar { display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 16px; border-bottom: 1px solid var(--line-soft) }
+.p-today .t-brand { font-size: 15.5px; font-weight: 700; letter-spacing: -0.04em }
+.p-today .t-city { font-size: 11px; color: var(--muted) }
+.p-today .t-body { padding: 0 16px 24px }
+.p-today .t-back { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; font-size: 12.5px; font-weight: 600; color: var(--ink-2) }
+.p-today .hero { aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; margin: 2px 0 14px; position: relative }
+.p-today .hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 45% }
+.p-today h1 { font-size: 25px; letter-spacing: -0.035em; margin-top: 6px }
+.p-today .t-meta { font-size: 12.5px; line-height: 1.5; color: var(--ink-2); margin-top: 7px }
+.p-today .t-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px }
+.p-today .t-actions .btn { min-height: 42px; flex: 1 1 auto; font-size: 13.5px }
+.p-today h2 { font-size: 15.5px; letter-spacing: -0.015em; margin-top: 24px; margin-bottom: 8px; line-height: 1.3 }
+.p-today .t-list { border-top: 1px solid var(--line-soft) }
+.p-today .t-row { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; padding: 9px 0; border-bottom: 1px solid var(--line-soft) }
+.p-today .t-row img { width: 58px; height: 58px; border-radius: 3px; object-fit: cover; border: 1px solid var(--line-soft) }
+.p-today .t-row > span { display: block; min-width: 0 }
+.p-today .t-row b { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.35 }
+.p-today .t-row small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px }
+.p-today .tag { font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 3px; background: var(--accent); color: var(--accent-ink) }
+.p-today .map { height: 132px; margin-bottom: 10px }
+.p-today .datechip { position: absolute; left: 12px; top: 12px; min-width: 44px; padding: 5px 6px; background: var(--paper); border: 1px solid var(--line); text-align: center; border-radius: 3px }
+.p-today .datechip span { display: block; font-size: 9px; font-weight: 600; color: var(--ink-2) }
+.p-today .datechip b { display: block; font-size: 19px; line-height: 1.1; letter-spacing: -0.04em }
+.p-today .kv { border-top: 1px solid var(--line); margin-top: 14px }
+.p-today .kv > div { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line-soft) }
+.p-today .kv dt { font-size: 12px; color: var(--muted) }
+.p-today .kv dd { font-size: 13px; line-height: 1.45 }
+.p-today .biz-line { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; padding: 9px 0; margin: 10px 0 2px; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft) }
+.p-today .biz-line img { width: 44px; height: 44px; border-radius: 3px; object-fit: cover }
+.p-today .gate { border: 1px solid var(--ink); border-radius: 8px; padding: 15px; margin-top: 20px }
+.p-today .gate h2 { margin: 0 0 6px; font-size: 15.5px }
+.p-today .gate .btn { margin-top: 9px }
+.p-today .fine { margin-top: 12px }
+
+/* ---------- A1 · business as a storefront ---------- */
+
+.p-a1 .cover { position: relative; height: 300px; background: #23282a }
+.p-a1 .cover > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 46% }
+.p-a1 .cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 14, 14, 0.82) 0%, rgba(8, 14, 14, 0.32) 44%, rgba(8, 14, 14, 0.04) 74%, rgba(8, 14, 14, 0.34) 100%);
+}
+.p-a1 .cover-t { position: absolute; left: 18px; right: 18px; bottom: 34px; z-index: 2; color: #fff }
+.p-a1 .cover-t .k { color: rgba(255, 255, 255, 0.8) }
+.p-a1 .cover-t h1 { font-size: 34px; letter-spacing: -0.04em; margin-top: 5px; color: #fff }
+.p-a1 .cover-meta { font-size: 12.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.88); margin-top: 6px }
+.p-a1 .status { margin: -22px 18px 0; position: relative; z-index: 3; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.18); overflow: hidden; border-radius: 12px }
+.p-a1 .status-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px }
+.p-a1 .live { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600 }
+.p-a1 .live i { width: 7px; height: 7px; border-radius: 50%; background: #3f9c6a; flex: none }
+.p-a1 .live span { font-weight: 400; color: var(--card-muted) }
+.p-a1 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--card-line) }
+.p-a1 .tile { display: grid; justify-items: center; gap: 5px; padding: 9px 4px 10px; font-size: 11px; font-weight: 600; border-right: 1px solid var(--card-line) }
+.p-a1 .tile:last-child { border-right: 0 }
+.p-a1 .tile .i { width: 17px; height: 17px; color: var(--card-ink-2) }
+.p-a1 .body { padding: 20px 18px 28px }
+.p-a1 .body > .head:first-child { margin-top: 0 }
+.p-a1 .head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 24px }
+.p-a1 .head h2 { font-size: 16px; letter-spacing: -0.02em }
+.p-a1 .head .count { font-size: 11px; color: var(--muted) }
+.p-a1 .offer { display: block; width: 100%; padding: 14px 15px 15px; margin-top: 9px; border-radius: 10px }
+.p-a1 .offer-top { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+.p-a1 .pill { font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--card-line) }
+.p-a1 .pill[data-pass] { background: var(--card-ink); border-color: var(--card-ink); color: var(--card) }
+.p-a1 .offer-when { font-size: 11px; color: var(--card-muted) }
+.p-a1 .offer-t { font-size: 19px; font-weight: 650; line-height: 1.2; letter-spacing: -0.022em; margin-top: 8px }
+.p-a1 .offer-meta { font-size: 11.5px; color: var(--card-muted); margin-top: 6px }
+.p-a1 .statement { font-size: 24px; line-height: 1.14; letter-spacing: -0.035em; margin-top: 30px; max-width: 15em }
+.p-a1 .body .copy { margin-top: 10px }
+.p-a1 .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 12px }
+.p-a1 .week div { display: grid; justify-items: center; gap: 1px; padding: 7px 0 6px; border: 1px solid var(--line); border-radius: 6px }
+.p-a1 .week span { font-size: 8.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted) }
+.p-a1 .week b { font-size: 10.5px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 700 }
+.p-a1 .week div[data-today] { background: var(--solid); border-color: var(--solid); color: var(--solid-ink) }
+.p-a1 .week div[data-today] span { color: var(--solid-ink); opacity: 0.75 }
+.p-a1 .map { height: 148px; margin-top: 12px }
+.p-a1 .stall { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-top: 16px; border-radius: 10px }
+.p-a1 .stall .datebox { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--card-line); border-radius: 5px; flex: none }
+.p-a1 .stall .datebox span { font-size: 8px; font-weight: 700; text-transform: uppercase; color: var(--card-muted); line-height: 1 }
+.p-a1 .stall .datebox b { font-size: 14px; line-height: 1.2; letter-spacing: -0.03em }
+.p-a1 .stall b { display: block; font-size: 12.5px; font-weight: 600 }
+.p-a1 .stall small { display: block; font-size: 11px; color: var(--card-muted); margin-top: 2px }
+
+/* ---------- B1 · business as a trade card ---------- */
+
+.p-b1 .trade { margin: 14px 18px 0; padding: 16px 16px 14px; border-radius: 12px; position: relative; overflow: hidden }
+.p-b1 .trade-head { display: flex; align-items: start; justify-content: space-between; gap: 10px; min-height: 30px }
+.p-b1 .stamp {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border: 1px solid var(--card-ink);
+  border-radius: 3px;
+  transform: rotate(-3.5deg);
+  color: var(--card-ink);
+  white-space: nowrap;
+}
+.p-b1 .trade h1 { font-size: 32px; letter-spacing: -0.04em; margin-top: 6px }
+.p-b1 .trade-foot { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 11px; border-top: 1px dashed var(--card-line) }
+.p-b1 .trade-foot span { font-size: 12px; line-height: 1.45; color: var(--card-ink-2) }
+.p-b1 .dist { display: flex; align-items: baseline; gap: 3px; font-size: 11px; color: var(--card-muted); white-space: nowrap }
+.p-b1 .dist b { font-size: 24px; line-height: 1; letter-spacing: -0.045em; color: var(--card-ink) }
+.p-b1 .cta2 { display: grid; grid-template-columns: minmax(0, 1fr) 72px; gap: 8px; margin: 10px 18px 0 }
+.p-b1 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-top: 18px }
+.p-b1 .pair img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover }
+.p-b1 .pair img:first-child { object-position: 40% 50% }
+.p-b1 .menu { padding: 0 18px }
+.p-b1 .menu .k { margin-top: 24px; margin-bottom: 10px }
+.p-b1 .menu-line { display: flex; align-items: baseline; gap: 8px; width: 100% }
+.p-b1 .menu-line span:first-child { font-size: 14.5px; font-weight: 600; letter-spacing: -0.012em; line-height: 1.3 }
+.p-b1 .leaders { flex: 1 1 auto; border-bottom: 1px dotted var(--line); transform: translateY(-3px); min-width: 12px }
+.p-b1 .menu-token {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  white-space: nowrap;
+  transform: translateY(-1px);
+}
+.p-b1 .menu-meta { font-size: 11.5px; color: var(--muted); margin-top: 3px; padding-bottom: 11px; border-bottom: 1px solid var(--line-soft) }
+.p-b1 .menu-meta + .menu-line { padding-top: 11px }
+.p-b1 .hours { margin: 24px 18px 0; padding: 14px 15px; border-radius: 10px }
+.p-b1 .hour-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 6px 0; font-size: 13px; border-bottom: 1px solid var(--card-line-soft) }
+.p-b1 .hour-row:last-child { border-bottom: 0 }
+.p-b1 .hour-row span { color: var(--card-muted); font-size: 12.5px }
+.p-b1 .hour-row b { font-weight: 600 }
+.p-b1 .hour-row[data-today] { font-weight: 700 }
+.p-b1 .hour-row[data-today] span { color: var(--card-ink); font-weight: 700 }
+.p-b1 .hour-row[data-today] span::after { content: "today"; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; margin-left: 7px; padding: 2px 5px; border-radius: 3px; background: var(--card-ink); color: var(--card); vertical-align: 1px }
+.p-b1 .find { padding: 22px 18px 26px }
+.p-b1 .map { height: 140px; margin-top: 10px }
+
+/* ---------- A2 · market as a field guide ---------- */
+
+.p-a2 .poster { position: relative; height: 238px; background: #23282a }
+.p-a2 .poster > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52% }
+.p-a2 .poster::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8, 14, 14, 0.55), rgba(8, 14, 14, 0) 55%, rgba(8, 14, 14, 0.3)) }
+.p-a2 .datelock {
+  position: absolute;
+  left: 18px;
+  bottom: -18px;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  padding: 7px 12px 8px;
+  background: var(--card);
+  color: var(--card-ink);
+  border: 1px solid var(--card-edge);
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+.p-a2 .datelock span { font-size: 8.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--card-muted); line-height: 1.3 }
+.p-a2 .datelock b { font-size: 34px; line-height: 0.95; letter-spacing: -0.05em }
+.p-a2 .head { padding-top: 30px }
+.p-a2 .head h1 { font-size: 30px; letter-spacing: -0.04em; margin-top: 6px; max-width: 12em }
+.p-a2 .head .sub { font-size: 13px; color: var(--ink-2); margin-top: 7px }
+.p-a2 .facts { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 20px }
+.p-a2 .facts div { padding: 0 10px; border-left: 1px solid var(--line) }
+.p-a2 .facts div:first-child { padding-left: 0; border-left: 0 }
+.p-a2 .facts b { display: block; font-size: 22px; line-height: 1.05; letter-spacing: -0.045em }
+.p-a2 .facts span { display: block; font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 5px }
+.p-a2 .go { padding: 18px 18px 0 }
+.p-a2 .dir { padding: 26px 18px 0 }
+.p-a2 .dir .k { margin-bottom: 8px }
+.p-a2 .vend { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; padding: 10px 0; border-top: 1px solid var(--line-soft) }
+.p-a2 .vend:last-child { border-bottom: 1px solid var(--line-soft) }
+.p-a2 .vend .stall-no { font: 600 23px/1 var(--mono); letter-spacing: -0.06em; color: var(--muted) }
+.p-a2 .vend b { display: block; font-size: 14px; font-weight: 600; letter-spacing: -0.012em }
+.p-a2 .vend small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px }
+.p-a2 .about { padding: 26px 18px 0 }
+.p-a2 .about h2 { font-size: 20px; letter-spacing: -0.03em; line-height: 1.15; max-width: 14em }
+.p-a2 .about .copy { margin-top: 9px }
+.p-a2 .there { padding: 24px 18px 0 }
+.p-a2 .there .k { margin-bottom: 8px }
+.p-a2 .map { height: 150px }
+.p-a2 .there .copy { margin-top: 9px }
+.p-a2 .note { margin: 22px 18px 26px; padding: 13px 15px; border-radius: 10px }
+.p-a2 .note .k { color: var(--card-muted) }
+.p-a2 .note p + p { font-size: 12.5px; line-height: 1.5; margin-top: 5px }
+
+/* ---------- B2 · market as a plan ---------- */
+
+.p-b2 .planhead { padding-top: 16px; padding-bottom: 14px }
+.p-b2 .planhead h1 { font-size: 27px; letter-spacing: -0.038em; margin-top: 5px; max-width: 11em }
+.p-b2 .planmap { position: relative; padding: 0 18px }
+.p-b2 .map { height: 210px; border-radius: 12px }
+.p-b2 .pin { position: absolute; left: 50%; top: 96px; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.28) }
+.p-b2 .place { margin: -46px 8px 0; position: relative; z-index: 2; padding: 13px 14px 14px; border-radius: 12px; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16) }
+.p-b2 .place .k { color: var(--card-muted) }
+.p-b2 .place-addr { font-size: 12.5px; line-height: 1.45; color: var(--card-ink-2); margin-top: 4px }
+.p-b2 .place .btn { margin-top: 11px; min-height: 42px; font-size: 13.5px }
+.p-b2 .quick { margin-top: 16px }
+.p-b2 .qrow { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 11px 18px; border-top: 1px solid var(--line-soft) }
+.p-b2 .qrow:last-child { border-bottom: 1px solid var(--line-soft) }
+.p-b2 .qi { width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--line); display: grid; place-items: center; color: var(--ink-2) }
+.p-b2 .qi .i { width: 16px; height: 16px }
+.p-b2 .qrow b { display: block; font-size: 13.5px; font-weight: 600 }
+.p-b2 .qrow small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 1px }
+.p-b2 .mini-btn { font-size: 11.5px; font-weight: 600; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap }
+.p-b2 .kinds { display: flex; gap: 7px; overflow-x: auto; padding: 18px 18px 0; scrollbar-width: none }
+.p-b2 .kinds::-webkit-scrollbar { display: none }
+.p-b2 .kinds span { flex: none; font-size: 11.5px; font-weight: 600; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2) }
+.p-b2 .kinds span[data-on] { background: var(--solid); border-color: var(--solid); color: var(--solid-ink) }
+.p-b2 .stalls { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-top: 14px }
+.p-b2 .stall { position: relative; aspect-ratio: 1 / 1; overflow: hidden }
+.p-b2 .stall img { width: 100%; height: 100%; object-fit: cover }
+.p-b2 .stall::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8, 14, 14, 0.72), rgba(8, 14, 14, 0) 58%) }
+.p-b2 .stall span { position: absolute; left: 10px; bottom: 9px; z-index: 2; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase }
+.p-b2 .note { margin: 18px; padding: 13px 15px; border-radius: 10px }
+.p-b2 .note .k { color: var(--card-muted) }
+.p-b2 .note p + p { font-size: 12.5px; line-height: 1.5; margin-top: 5px }
+
+/* ---------- A3 · deal as a ticket ---------- */
+
+.p-a3 .ticket { margin: 12px 18px 0; border-radius: 14px; overflow: hidden; position: relative; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16) }
+.p-a3 .ticket-main { padding: 16px 17px 17px }
+.p-a3 .ticket-main .k { color: var(--card-muted) }
+.p-a3 .ticket h1 { font-size: 30px; line-height: 1.02; letter-spacing: -0.045em; margin-top: 7px; max-width: 8em }
+.p-a3 .biz { display: flex; align-items: center; gap: 10px; margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--card-line-soft) }
+.p-a3 .biz img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1px solid var(--card-line) }
+.p-a3 .biz b { display: block; font-size: 12.5px; font-weight: 600 }
+.p-a3 .biz small { display: block; font-size: 11px; color: var(--card-muted); margin-top: 1px }
+.p-a3 .perf { position: relative; border-top: 1px dashed var(--card-line) }
+.p-a3 .perf::before, .p-a3 .perf::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--paper);
+  top: -10px;
+  border: 1px solid var(--card-edge);
+}
+.p-a3 .perf::before { left: -11px }
+.p-a3 .perf::after { right: -11px }
+.p-a3 .stub { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 17px 16px }
+.p-a3 .stub .k { color: var(--card-muted); font-size: 8.5px }
+.p-a3 .stub b { display: block; font-size: 13px; line-height: 1.35; font-weight: 600; margin-top: 4px }
+.p-a3 .body { padding: 0 18px 26px }
+.p-a3 .rows { margin-top: 22px; border-top: 1px solid var(--line-soft) }
+.p-a3 .rows > div { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line-soft) }
+.p-a3 .rows span { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-top: 2px }
+.p-a3 .rows p { font-size: 13px; line-height: 1.5; color: var(--ink-2) }
+.p-a3 .gate { margin-top: 20px; padding: 14px 15px 15px; border-radius: 12px }
+.p-a3 .gate .k { color: var(--card-muted) }
+.p-a3 .gate-t { font-size: 15px; font-weight: 650; letter-spacing: -0.02em; margin-top: 5px }
+.p-a3 .gate .btn { margin-top: 8px; min-height: 44px; font-size: 13.5px }
+.p-a3 .gate .btn + .btn { margin-top: 7px }
+.p-a3 .dock { position: sticky; bottom: 0; padding: 10px 18px 12px; background: linear-gradient(to bottom, transparent, var(--paper) 34%) }
+.p-a3 .dock .btn { min-height: 48px; font-size: 14.5px }
+
+/* ---------- B3 · deal as a statement ---------- */
+
+.p-b3 .lead { padding-top: 20px }
+.p-b3 .lead h1 { font-size: 33px; line-height: 1.04; letter-spacing: -0.042em; margin-top: 8px; max-width: 12em }
+.p-b3 .bizrow { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; margin-top: 18px; padding-top: 13px; border-top: 1px solid var(--line-soft) }
+.p-b3 .bizrow img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line-soft) }
+.p-b3 .bizrow b { display: block; font-size: 13px; font-weight: 600 }
+.p-b3 .bizrow small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 1px }
+.p-b3 .band { width: 100%; height: 168px; object-fit: cover; object-position: center 40%; margin-top: 18px }
+.p-b3 .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 20px; border-top: 1px solid var(--line) }
+.p-b3 .specs > div { padding: 11px 0 12px; border-bottom: 1px solid var(--line-soft) }
+.p-b3 .specs > div:nth-child(odd) { padding-right: 12px }
+.p-b3 .specs > div:nth-child(even) { padding-left: 12px; border-left: 1px solid var(--line-soft) }
+.p-b3 .specs span { display: block; font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted) }
+.p-b3 .specs b { display: block; font-size: 13px; line-height: 1.4; font-weight: 600; margin-top: 4px }
+.p-b3 .about { padding-top: 18px }
+.p-b3 .gate { margin: 22px 18px 26px; padding: 15px 15px 16px; border-radius: 12px }
+.p-b3 .gate .k { color: var(--card-muted) }
+.p-b3 .gate-t { font-size: 16px; font-weight: 650; letter-spacing: -0.022em; line-height: 1.25; margin-top: 5px }
+.p-b3 .gate .btn { margin-top: 10px; min-height: 44px; font-size: 13.5px }
+.p-b3 .gate .btn + .btn { margin-top: 7px }
+
+/* ---------- notes ---------- */
+
+.notes { margin-top: 34px; padding-top: 26px; border-top: 1px solid #a9adaa; display: grid; gap: 22px }
+.notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px 34px }
+.notes h2 { font-size: 15px; letter-spacing: -0.015em; margin-bottom: 7px }
+.notes p, .notes li { font-size: 13.5px; line-height: 1.55; color: #4b4f52; max-width: 46ch }
+.notes ul { display: grid; gap: 7px; margin-top: 4px }
+.notes li { padding-left: 15px; position: relative }
+.notes li::before { content: ""; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; border: 1px solid #4b4f52; border-radius: 50% }
+.notes b { color: #1b1d1f; font-weight: 600 }
+.review-foot { display: flex; justify-content: space-between; gap: 10px; font-size: 11.5px; color: #6c7174; padding: 18px 0 4px; border-top: 1px solid #c6c9ca; margin-top: 26px }
+
+@media (max-width: 860px) {
+  .board { padding: 24px 14px 30px }
+  .row3 { gap: 30px }
+  .study { width: 100%; max-width: 390px }
+  .phone { width: 100% }
+  .bar { position: static }
+  .bar-title { white-space: normal }
+  .review-foot { flex-direction: column; gap: 4px }
+}
+
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  .bar { display: none }
+  .board { max-width: none; padding: 0 }
+  .intro, .notes, .review-foot { display: none }
+  .row3 { display: block }
+  .study { width: 390px; margin: 0 auto; break-inside: avoid; page-break-inside: avoid }
+  .phone { border-radius: 10px }
+}

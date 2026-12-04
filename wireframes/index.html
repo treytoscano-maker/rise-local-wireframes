@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-device="phone" data-choice="equal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rise Local · Homepage wireframes</title>
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<header class="review-bar">
+  <span class="project">Rise Local <span>/</span> Product design</span>
+  <div class="switch" aria-label="Preview size" role="group">
+    <button data-device="phone" aria-pressed="true">Phone</button>
+    <button data-device="desktop" aria-pressed="false">Desktop</button>
+  </div>
+</header>
+<main class="board">
+  <div class="intro">
+    <div><h1>Homepage wireframes</h1><p>What should a local see first when they open Rise Local?</p></div>
+    <div class="choices switch" aria-label="Layout direction" role="group">
+      <button data-choice="equal" aria-pressed="true">A · Equal entry</button>
+      <button data-choice="market" aria-pressed="false">B · Market first</button>
+    </div>
+  </div>
+  <div class="studies">
+    <section class="study" data-study="equal" aria-label="A. Equal entry">
+      <header class="caption"><span class="letter">A</span><div><h2>Equal entry</h2><p>Two equally prominent paths into the neighborhood.</p></div></header>
+      <div class="frame"><div class="screen" data-home="equal"></div></div>
+    </section>
+    <section class="study" data-study="market" aria-label="B. Market first">
+      <header class="caption"><span class="letter">B</span><div><h2>Market first</h2><p>An upcoming market leads, with a deal one tap away.</p></div></header>
+      <div class="frame"><div class="screen" data-home="market"></div></div>
+    </section>
+  </div>
+  <footer class="review-foot">Fort Myers edition <span>Fictional listings for design review</span></footer>
+</main>
+<template id="masthead">
+  <header class="mast"><span class="wordmark">Rise Local</span><span class="place"><i class="pin" aria-hidden="true"></i>Fort Myers, FL</span></header>
+</template>
+<template id="bottom-nav">
+  <nav class="app-nav" aria-label="Prototype navigation">
+    <button data-go="home"><span class="nav-icon">⌂</span>Discover</button>
+    <button data-go="markets"><span class="nav-icon calendar-icon"></span>Markets</button>
+    <button data-go="deals"><span class="nav-icon ticket-icon"></span>Deals</button>
+  </nav>
+</template>
+<template id="equal-home">
+  <div class="home equal-home">
+    <div class="guide-intro"><p class="kicker">Neighborhood guide</p><h3>Explore Fort Myers<span>.</span></h3></div>
+    <div class="lanes">
+      <button class="lane" data-go="markets">
+        <span class="lane-body"><span class="lane-heading">Markets</span><b>Courtyard Saturday Market</b><span class="meta">Sat, Dec 12 · 9 am–1 pm</span><span class="linkline">Browse markets <span>→</span></span></span>
+        <img src="../photos/market.jpg" alt="">
+      </button>
+      <button class="lane" data-go="deals">
+        <span class="lane-body"><span class="lane-heading">Deals</span><b>10% off your coffee</b><span class="meta">Corner Cup · Fort Myers</span><span class="linkline">Browse deals <span>→</span></span></span>
+        <img src="../photos/cafe.jpg" alt="">
+      </button>
+    </div>
+  </div>
+</template>
+<template id="market-home">
+  <div class="home market-home">
+    <div class="lead">
+      <div class="feature-photo"><img src="../photos/market.jpg" alt="Stalls along an outdoor market aisle"><span class="date"><span>DEC</span><b>12</b></span></div>
+      <div class="feature-text"><p class="kicker">Next market</p><h3>Courtyard Saturday Market</h3>
+        <p class="meta">Sat, Dec 12 · 9 am–1 pm<br>Courtyard Square, Fort Myers</p>
+        <button data-go="market" class="primary">View market <span>→</span></button>
+      </div>
+    </div>
+    <div class="deal-block">
+      <h4>Local deals</h4>
+      <button class="offer" data-go="deal"><img src="../photos/cafe.jpg" alt=""><span><b>10% off your coffee</b><small>Corner Cup · Fort Myers</small></span><span class="arrow" aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</template>
+<template id="markets-view">
+  <div class="inner-view">
+    <p class="kicker">Fort Myers</p><h3>Upcoming markets</h3>
+    <button class="result" data-go="market"><img src="../photos/market.jpg" alt=""><span><b>Courtyard Saturday Market</b><small>Sat, Dec 12 · 9 am–1 pm</small><small>Courtyard Square, Fort Myers</small><span class="linkline">View market →</span></span></button>
+  </div>
+</template>
+<template id="deals-view">
+  <div class="inner-view">
+    <p class="kicker">Fort Myers</p><h3>Neighborhood deals</h3>
+    <button class="result" data-go="deal"><img src="../photos/cafe.jpg" alt=""><span><b>10% off your coffee</b><small>Corner Cup · Fort Myers</small><span class="linkline">View deal →</span></span></button>
+  </div>
+</template>
+<template id="market-view">
+  <div class="inner-view detail-view">
+    <div class="detail-photo"><img src="../photos/market.jpg" alt="Outdoor neighborhood market"></div>
+    <p class="kicker">Market details</p><h3>Courtyard Saturday Market</h3>
+    <dl><div><dt>When</dt><dd>Saturday, December 12<br>9 am–1 pm</dd></div><div><dt>Where</dt><dd>Courtyard Square, Fort Myers</dd></div></dl>
+    <h4>At the market</h4><button class="offer" data-go="deal"><img src="../photos/cafe.jpg" alt=""><span><b>10% off your coffee</b><small>Corner Cup</small></span><span class="arrow" aria-hidden="true">→</span></button>
+  </div>
+</template>
+<template id="deal-view">
+  <div class="inner-view detail-view">
+    <div class="detail-photo"><img src="../photos/cafe.jpg" alt="People gathered around a coffee counter"></div>
+    <p class="kicker">Deal details</p><h3>10% off your coffee</h3>
+    <dl><div><dt>Business</dt><dd>Corner Cup · Fort Myers</dd></div><div><dt>Offer</dt><dd>Save 10% on one brewed coffee during Saturday market hours.</dd></div><div><dt>When</dt><dd>Saturday, December 12 · 9 am–1 pm</dd></div></dl>
+  </div>
+</template>
+<script src="board.js"></script>
+</body>
+</html>

@@ -184,12 +184,15 @@ setView(root.dataset.view || "breakdown");
  * Deep link: ?palette=night-sea
  * ------------------------------------------------------------------ */
 const PALETTES = {
-  structure: { surface: "#ffffff", ink: "#1b1d1f", brand: "#4b4f52", sun: "#1b1d1f", muted: "#72777a" },
-  evergreen: { surface: "#143a2c", ink: "#f2f7f7", brand: "#3f6b4e", sun: "#d6c34f", muted: "#9faf9e" },
-  "sea-island": { surface: "#f7faf9", ink: "#1b4a44", brand: "#2f7a6e", sun: "#d8a25c", muted: "#6d7a72" },
-  "night-sea": { surface: "#10343a", ink: "#f2f7f7", brand: "#2e6b6b", sun: "#d8a25c", muted: "#a9b0a9" },
-  "pelican-ink": { surface: "#0b2f2e", ink: "#f7f8f3", brand: "#3a7370", sun: "#d9664a", muted: "#a4b0ad" },
-  "basil-brick": { surface: "#fbfcfa", ink: "#1e3b24", brand: "#4c7a54", sun: "#b4553b", muted: "#6b7466" },
+  structure: { surface: "#ffffff", ink: "#1b1d1f", brand: "#4b4f52", sun: "#1b1d1f", muted: "#72777a", card: "#ffffff", cardInk: "#1b1d1f", edge: "#dfe1e0" },
+  evergreen: { surface: "#143a2c", ink: "#f2f7f7", brand: "#3f6b4e", sun: "#d6c34f", muted: "#9faf9e", card: "#fbfbf7", cardInk: "#0f2b21" },
+  "sea-island": { surface: "#f7faf9", ink: "#1b4a44", brand: "#2f7a6e", sun: "#d8a25c", muted: "#6d7a72", card: "#ffffff", cardInk: "#16332f", edge: "#dfe7e2" },
+  /* Sea Island with Evergreen's forest green in the place of its teal: same
+     pale field, white cards and sand accent, only the ink moves. */
+  "island-pine": { surface: "#f7faf9", ink: "#143a2c", brand: "#3f6b4e", sun: "#d8a25c", muted: "#6d7a72", card: "#ffffff", cardInk: "#0f2b21", edge: "#dfe7e2" },
+  "night-sea": { surface: "#10343a", ink: "#f2f7f7", brand: "#2e6b6b", sun: "#d8a25c", muted: "#a9b0a9", card: "#fbfbf7", cardInk: "#0c272c" },
+  "pelican-ink": { surface: "#0b2f2e", ink: "#f7f8f3", brand: "#3a7370", sun: "#d9664a", muted: "#a4b0ad", card: "#fbfbf7", cardInk: "#08211f" },
+  "basil-brick": { surface: "#fbfcfa", ink: "#1e3b24", brand: "#4c7a54", sun: "#b4553b", muted: "#6b7466", card: "#ffffff", cardInk: "#1e3b24", edge: "#dfe2d7" },
 };
 
 const PALETTE_VARS = [
@@ -233,10 +236,24 @@ function paintPalette(id) {
     "--hatch-line": `rgba(${rgb(p.ink).join(",")}, 0.09)`,
   };
 
+  /* the chalk card the detail pages are built on: a light listing surface
+     that keeps its own ink, so a card reads the same in every palette */
+  const cards = {
+    "--card": p.card,
+    "--card-ink": p.cardInk,
+    "--card-ink-2": mix(p.cardInk, p.card, 0.16),
+    "--card-muted": mix(p.cardInk, p.card, 0.44),
+    "--card-line": mix(p.cardInk, p.card, 0.85),
+    "--card-line-soft": mix(p.cardInk, p.card, 0.92),
+    "--card-wash": mix(p.cardInk, p.card, 0.94),
+    "--card-edge": p.edge || mix(p.cardInk, p.card, 0.9),
+  };
+  const vars = { ...paints, ...cards };
+
   for (const screen of document.querySelectorAll(".screen")) {
-    for (const name of PALETTE_VARS) {
+    for (const [name, value] of Object.entries(vars)) {
       if (key === "structure") screen.style.removeProperty(name);
-      else screen.style.setProperty(name, paints[name]);
+      else screen.style.setProperty(name, value);
     }
   }
 
@@ -251,3 +268,24 @@ for (const button of document.querySelectorAll("button[data-palette]")) {
 
 paintPalette(params.get("palette") || root.dataset.palette || "structure");
 
+
+/* ------------------------------------------------------------------ *
+ * Type: four settings on the same nine screens, none of them a decision.
+ * The review chrome stays in the sans, so only the frames change.
+ * Deep link: ?type=georgia|charter|cinzel
+ * ------------------------------------------------------------------ */
+const TYPES = ["neutral", "georgia", "charter", "cinzel"];
+
+function setType(id) {
+  const key = TYPES.includes(id) ? id : "neutral";
+  root.dataset.type = key;
+  for (const button of document.querySelectorAll("button[data-type]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.type === key));
+  }
+}
+
+for (const button of document.querySelectorAll("button[data-type]")) {
+  button.addEventListener("click", () => setType(button.dataset.type));
+}
+
+setType(params.get("type") || root.dataset.type || "neutral");

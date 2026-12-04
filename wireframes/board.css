@@ -1,0 +1,145 @@
+:root {
+  --ink:#272923; --muted:#565950; --line:#c4c4ba; --paper:#fffef9;
+  --accent:#a4472a; --serif:Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  font-family:var(--sans); color:var(--ink); background:#eeeee7;
+}
+* {box-sizing:border-box}
+body {margin:0; min-width:280px}
+h1,h2,h3,h4,p,dl,dd {margin:0}
+button {font:inherit; color:inherit; cursor:pointer; background:transparent; border:0}
+button:focus-visible {outline:3px solid #9f452c; outline-offset:3px}
+img {display:block; width:100%; height:100%; object-fit:cover; filter:grayscale(100%) contrast(.9)}
+.review-bar {
+  min-height:62px; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:8px max(4vw,18px); border-bottom:1px solid var(--line); background:#f8f8f2;
+}
+.project {font-size:14px; font-weight:600; letter-spacing:-.03em}
+.project span {color:#909286; margin:0 8px}
+.switch {display:inline-flex; gap:2px; padding:3px; border:1px solid #b7b9ac; border-radius:6px; background:#edeee6}
+.switch button {min-height:35px; padding:0 14px; border-radius:3px; font-size:13px; font-weight:600}
+.switch button[aria-pressed=true] {background:var(--ink); color:white}
+.board {max-width:1060px; margin:0 auto; padding:31px 40px 22px}
+.intro {display:flex; align-items:end; justify-content:space-between; gap:15px; padding-bottom:22px; border-bottom:1px solid #a2a499}
+h1 {font:normal clamp(32px,4.1vw,54px)/1.03 var(--serif); letter-spacing:-.055em}
+.intro p {font-size:15px; line-height:1.45; margin-top:9px; color:var(--muted)}
+.choices {display:none}
+.studies {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:min(6vw,78px); padding:24px 0}
+.caption {display:flex; align-items:start; gap:12px; margin:0 auto 14px; max-width:415px}
+.letter {display:grid; place-items:center; min-width:26px; height:26px; margin-top:1px; color:var(--accent); border:1px solid #bc8e74; border-radius:50%; font:italic 16px var(--serif)}
+.caption h2 {font-size:19px; letter-spacing:-.035em; line-height:1.4}
+.caption p {font-size:12px; line-height:1.45; color:var(--muted); margin-top:2px}
+.frame {max-width:415px; margin:auto; border:1px solid #717669; border-radius:15px; overflow:hidden; background:var(--paper); box-shadow:0 4px 0 #d8d9ce}
+.screen {container-type:inline-size; display:flex; flex-direction:column; min-height:641px; background:var(--paper); color:#262820}
+.mast {display:flex; align-items:center; justify-content:space-between; padding:0 17px; min-height:56px; border-bottom:1px solid var(--line)}
+.wordmark {font: bold 26px/1 var(--serif); letter-spacing:-.075em}
+.place {font-size:11px; font-weight:600; display:inline-flex; gap:7px; align-items:center}
+.pin {width:9px; height:9px; border:1.5px solid currentColor; border-radius:50% 50% 50% 0; transform:rotate(-45deg); position:relative}
+.pin:after {content:""; width:2px; height:2px; background:currentColor; border-radius:50%; inset:2px; position:absolute}
+.page-body {flex:1}
+.home,.inner-view {padding:18px}
+.kicker,.date>span,dt {font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.13em; line-height:1.4}
+.kicker {display:flex; gap:8px; align-items:center}
+.kicker:before {content:""; width:20px; height:1px; background:#6d7066}
+h3,.lane-heading {font-family:var(--serif); font-weight:normal; letter-spacing:-.055em}
+h3 {font-size:36px; line-height:1.04; text-wrap:balance}
+.guide-intro {padding:9px 0 21px}
+.guide-intro h3 {font-size:clamp(38px,13cqw,55px); max-width:7.4em; margin-top:8px}
+.guide-intro h3 span {color:#717465}
+.lanes {display:grid; gap:12px}
+.lane {display:grid; grid-template-columns:minmax(0,1fr) 30%; padding:0; border:1px solid #b9bbae; background:#f6f6ef; text-align:left; overflow:hidden}
+.lane:hover,.offer:hover,.result:hover {background:#eeeee5}
+.lane-body {padding:14px; display:flex; flex-direction:column; align-items:start}
+.lane-heading {font-size:30px; line-height:1; margin-bottom:14px}
+.lane b,.offer b {font-size:14px; line-height:1.25; letter-spacing:-.02em}
+.meta,.offer small,.result small {color:var(--muted); font-size:12px; line-height:1.5}
+.lane .meta {margin-top:4px}
+.lane img {min-height:100%; object-position:48% center}
+.linkline {font-weight:650; font-size:12px; display:flex; align-items:center; gap:10px; margin-top:13px}
+.linkline>span,.primary>span,.arrow {font:normal 20px/1 var(--sans)}
+.feature-photo,.detail-photo {position:relative; height:143px; background:#d4d5c9; overflow:hidden}
+.feature-photo img {object-position:50% 57%}
+.date {position:absolute; top:9px; left:9px; background:var(--paper); display:flex; flex-direction:column; align-items:center; padding:5px 10px; border:1px solid #64665e}
+.date>span {font-size:9px}
+.date b {font:normal 29px/.97 var(--serif); letter-spacing:-.07em}
+.feature-text {padding-top:12px}
+.feature-text h3 {font-size:clamp(31px,8.7cqw,38px); margin:6px 0 7px; max-width:11em}
+.primary {font-size:13px; font-weight:650; background:var(--ink); color:var(--paper); padding:8px 12px; min-height:42px; display:inline-flex; align-items:center; gap:22px; margin-top:11px}
+.primary:hover {background:#44473d}
+.deal-block {margin-top:16px; padding-top:11px; border-top:1px solid #8d9085}
+h4 {font:normal 23px/1.2 var(--serif); letter-spacing:-.045em; margin:0 0 8px}
+.offer {width:100%; min-height:56px; padding:0; display:grid; grid-template-columns:61px minmax(0,1fr) auto; align-items:center; gap:11px; text-align:left}
+.offer img {height:56px}
+.offer small,.result small {display:block; margin-top:3px}
+.arrow {margin-right:4px}
+.app-nav {display:flex; align-items:stretch; justify-content:space-around; border-top:1px solid var(--line); padding:0 9px; margin-top:auto; min-height:53px}
+.app-nav button {min-width:55px; min-height:48px; display:grid; justify-items:center; align-content:center; gap:3px; color:var(--muted); font-size:10px}
+.app-nav button[aria-current=page] {color:var(--ink); font-weight:750; border-top:2px solid currentColor}
+.nav-icon {height:16px; font:normal 21px/14px Arial,sans-serif}
+.calendar-icon,.ticket-icon {width:14px; height:12px; border:1.4px solid currentColor; border-radius:2px; margin:2px 0}
+.calendar-icon {background:linear-gradient(to bottom,transparent 2px,currentColor 2px,currentColor 3px,transparent 3px)}
+.ticket-icon {height:9px; margin:3px 0 4px; transform:rotate(-20deg); position:relative}
+.ticket-icon:after {content:""; position:absolute; height:100%; right:3px; border-left:1px dashed currentColor}
+.back {font-size:13px; font-weight:600; padding:0 18px; min-height:44px; text-align:left}
+.inner-view {padding-top:2px}
+.inner-view h3 {margin:7px 0 20px}
+.result {width:100%; display:grid; grid-template-columns:27% minmax(0,1fr); align-items:stretch; text-align:left; padding:0; border:1px solid var(--line)}
+.result>span {padding:16px}
+.result b {font:normal 24px/1.1 var(--serif); letter-spacing:-.04em}
+.detail-photo {margin-bottom:16px; height:134px}
+dl {border-top:1px solid var(--line); margin:0 0 17px}
+dl>div {display:grid; grid-template-columns:70px 1fr; gap:8px; padding:11px 0; border-bottom:1px solid var(--line)}
+dt {font-size:9px; color:var(--muted); padding-top:2px}
+dd {font-size:14px; line-height:1.4}
+.review-foot {border-top:1px solid #a2a499; display:flex; justify-content:space-between; gap:8px; font-size:11px; padding:13px 0; color:var(--muted)}
+html[data-device=desktop] .choices {display:flex}
+html[data-device=desktop] .studies {display:block}
+html[data-device=desktop] .frame {max-width:none; border-radius:8px; overflow-x:auto}
+html[data-device=desktop] .screen {min-width:760px; min-height:460px}
+html[data-device=desktop] .caption {max-width:none}
+html[data-device=desktop][data-choice=equal] [data-study=market],
+html[data-device=desktop][data-choice=market] [data-study=equal] {display:none}
+@container (min-width:700px) {
+  .mast {min-height:64px; padding-inline:32px}
+  .wordmark {font-size:33px}
+  .place {font-size:13px}
+  .home {padding:26px 32px}
+  .guide-intro {padding:0 0 18px}
+  .guide-intro h3 {max-width:none; font-size:50px}
+  .lanes {grid-template-columns:1fr 1fr; gap:18px}
+  .lane {grid-template-columns:1fr; grid-template-rows:110px 1fr}
+  .lane img {grid-row:1}
+  .lane-body {padding:14px 16px}
+  .lane-heading {font-size:32px; margin-bottom:9px}
+  .market-home {display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:26px}
+  .feature-photo {height:145px}
+  .feature-text h3 {max-width:100%; font-size:36px}
+  .deal-block {margin:0; padding:0 0 0 22px; border-top:0; border-left:1px solid var(--line)}
+  .deal-block h4 {font-size:26px; margin-bottom:14px}
+  .deal-block .offer {grid-template-columns:1fr auto; gap:12px}
+  .deal-block .offer img {grid-column:1/-1; width:100%; height:128px}
+  .inner-view {max-width:680px; padding:0 32px 24px}
+  .back {padding-inline:32px}
+  .app-nav {justify-content:center; gap:70px}
+}
+@media (max-width:760px) {
+  .review-bar {min-height:52px}
+  .board {padding:22px 14px 12px}
+  .intro {align-items:start; flex-direction:column; padding-bottom:16px}
+  .intro p {font-size:14px}
+  .choices {display:flex}
+  .studies {display:block; padding:16px 0}
+  .caption {margin-bottom:10px}
+  html[data-choice=equal] [data-study=market],html[data-choice=market] [data-study=equal] {display:none}
+  .screen {min-height:590px}
+  html[data-device=desktop] .frame:before {content:"Scroll sideways to see the desktop layout →"; display:block; padding:8px 14px; font-size:12px; color:var(--muted)}
+}
+@media (max-width:370px) {
+  .project {font-size:12px}
+  .project span {margin:0 3px}
+  .review-bar {padding-inline:12px}
+  .switch button {padding:0 10px}
+  .home,.inner-view {padding-inline:13px}
+  .lane-body {padding:11px}
+  .caption p {font-size:11px}
+}

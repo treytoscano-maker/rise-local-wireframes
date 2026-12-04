@@ -1,0 +1,1232 @@
+<!doctype html>
+<html lang="en" data-mark="daybreak">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rise Local · Colourways · Second pass</title>
+<style>
+*{box-sizing:border-box}
+:root{--chrome-ink:#1b1d1f;--chrome-ink-2:#4b4f52;--chrome-muted:#72777a;--line:#c6c9ca;--board:#eaebe9;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+body{margin:0;min-width:320px;background:var(--board);color:var(--chrome-ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul{margin:0}
+ul{padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--chrome-ink);outline-offset:3px}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.review-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;min-height:60px;padding:8px max(4vw,18px);background:#f6f7f5;border-bottom:1px solid var(--line)}
+.project{font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+.project span{color:#a4a8a6;margin:0 6px}
+.switches{display:flex;flex-wrap:wrap;gap:10px}
+.switch{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:6px;background:#f2f3f2}
+.switch button{min-height:32px;padding:0 12px;border-radius:4px;font-size:12.5px;font-weight:600;color:var(--chrome-ink-2)}
+.switch button[aria-pressed="true"]{background:var(--chrome-ink);color:#fff}
+.board{max-width:1340px;margin:0 auto;padding:32px 40px 26px}
+.intro{border-bottom:1px solid #a9adaa;padding-bottom:24px}
+.eyebrow{font:600 11px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--chrome-muted)}
+.intro h1{font:italic 400 clamp(32px,4.6vw,56px)/1.03 "Times New Roman",Times,serif;letter-spacing:-.025em;max-width:17em;margin-top:10px}
+.premise{margin-top:16px;max-width:72ch;font-size:15.5px;line-height:1.6;color:var(--chrome-ink-2)}
+.premise b{color:var(--chrome-ink);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:12.5px;color:var(--chrome-muted)}
+.legend li{display:flex;align-items:center;gap:8px}
+.key{width:16px;height:16px;border-radius:3px;border:1px solid #0002;flex:none}
+.today{margin-top:24px;border:1px solid #a9adaa;border-radius:6px;background:#fbfbf9;padding:18px 20px}
+.today h2{font-size:14px;letter-spacing:-.01em}
+.today p{font-size:13px;line-height:1.55;color:var(--chrome-muted);margin-top:6px;max-width:86ch}
+.today-sample{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;background:#F7EEDC;border:1px solid #00000014;border-radius:5px;padding:12px}
+.today-sample .ts-pill{background:#3C8A5C;color:#fff;font-size:11px;font-weight:700;border-radius:3px;padding:3px 8px}
+.today-sample .ts-btn{background:#3C8A5C;color:#fff;font-size:12px;font-weight:600;border-radius:4px;padding:8px 14px}
+.today-sample .ts-h{font:700 15px/1.2 var(--sans);color:#1C4A4A}
+.today-sample small{font-size:11.5px;color:#7A6B5A}
+.today-swatches{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}
+.today-swatches li{font-size:10px;color:var(--chrome-ink-2)}
+.today-swatches i{display:block;height:26px;border-radius:3px;border:1px solid #00000014;margin-bottom:4px}
+.today-swatches b{display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.today-swatches small{display:block;font:400 9.5px/1.3 var(--mono);color:var(--chrome-muted)}
+.palettes{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px;padding:24px 0 8px}
+.group-label{grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--chrome-muted)}
+.group-label:not(:first-child){margin-top:18px;border-top:1px solid #b6bab7;padding-top:22px}
+.section-note{grid-column:1/-1;max-width:88ch;margin-top:-10px;font-size:13.5px;line-height:1.55;color:var(--chrome-ink-2);padding-bottom:4px}
+.section-note b{color:var(--chrome-ink);font-weight:600}
+.palette{--paper:var(--paper);display:flex;flex-direction:column;background:#fbfbf9;border:1px solid #a9adaa;border-radius:5px;padding:14px;box-shadow:0 1px 0 #d2d5d2}
+.p-head{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:start;gap:9px;margin-bottom:10px;min-height:62px}
+.p-num{font:600 10.5px/18px var(--mono);border:1px solid #b3b7b4;border-radius:3px;min-width:22px;height:18px;display:grid;place-items:center;color:var(--chrome-ink-2)}
+.p-head h3{font-size:14px;letter-spacing:-.01em;color:var(--chrome-ink);line-height:1.25}
+.p-head p{font-size:11.5px;line-height:1.4;color:var(--chrome-muted);margin-top:3px;max-width:36ch}
+.p-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
+.pick{font-size:8.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#dfe2dc;color:#3e4a40;border-radius:3px;padding:2px 5px;white-space:nowrap}
+.ratio{font:600 10.5px/1.45 var(--mono);color:var(--chrome-ink-2);white-space:nowrap}
+.p-mark{background:var(--paper);color:var(--ink);border:1px solid #00000014;border-radius:4px;display:grid;place-items:center;padding:18px 14px;min-height:104px}
+.lockup{display:block;width:100%;height:auto;max-width:300px}
+.p-invert{margin-top:8px;background:var(--bar);color:var(--bar-text);--ink:var(--bar-text);border-radius:4px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px}
+.p-invert .lockup{max-width:190px}
+.p-invert .pill{font-size:9.5px;font-weight:700;padding:3px 6px;border-radius:3px;background:var(--bar-text);color:var(--bar);flex:none}
+.p-applied{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;background:var(--paper);border-radius:4px;padding:9px}
+.p-btn{background:var(--ink);color:var(--paper);border-radius:4px;font-size:11.5px;font-weight:600;padding:7px 10px;min-height:30px}
+.p-btn.ghost{background:transparent;color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 28%,transparent)}
+.p-tag{background:var(--sun);color:var(--tag,var(--ink));font-size:10px;font-weight:700;padding:3px 6px;border-radius:3px}
+.p-link{font-size:11.5px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.p-swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:auto;padding-top:11px}
+.p-swatches i{display:block;height:28px;border-radius:3px;border:1px solid #00000014;margin-bottom:4px}
+.p-swatches b{display:block;font-size:9.5px;font-weight:600;color:var(--chrome-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-swatches small{display:block;font:400 9px/1.3 var(--mono);color:var(--chrome-muted);text-transform:uppercase}
+.lights{margin-top:34px;padding-top:24px;border-top:1px solid #a9adaa}
+.lights h2,.inuse h2{font:italic 400 clamp(25px,3.3vw,38px)/1.1 "Times New Roman",Times,serif;letter-spacing:-.02em;max-width:26em}
+.lights-note,.inuse-note{margin-top:10px;max-width:76ch;font-size:13.5px;line-height:1.55;color:var(--chrome-ink-2)}
+.lights-note b,.inuse-note b{color:var(--chrome-ink);font-weight:600}
+.light-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:16px}
+.light{--field:#10343A;--sun:#D8A25C;border:1px solid #00000020;border-radius:5px;overflow:hidden;background:#fbfbf9}
+.light-head{padding:8px 10px;line-height:1.35}
+.light-head b{display:block;font-size:11px;letter-spacing:-.01em}
+.light-head small{display:block;font:400 9.5px/1.4 var(--mono);color:var(--chrome-muted);text-transform:uppercase}
+.light-mark{background:var(--field);padding:14px 12px;display:grid;place-items:center}
+.light-card{background:var(--tone);color:var(--field);padding:9px 10px;font-size:9.5px;line-height:1.4}
+.light-card b{display:block;font-size:10.5px;margin-bottom:2px}
+.light-card span{opacity:.72}
+.light-card em{display:block;font-style:normal;margin-top:6px;font-size:9px;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+.inuse{margin-top:34px;padding-top:24px;border-top:1px solid #a9adaa}
+.ip{margin-top:26px}
+.ip-head{display:flex;align-items:baseline;gap:9px;margin-bottom:10px;flex-wrap:wrap}
+.ip-head h3{font-size:15px;letter-spacing:-.01em}
+.ip-head span{font:600 10px/1.4 var(--mono);color:var(--chrome-muted);letter-spacing:.03em}
+.ip-row{display:grid;grid-template-columns:minmax(0,352px) minmax(0,286px);gap:24px;align-items:start}
+.surface{background:var(--paper);color:var(--ink);border-radius:14px;overflow:hidden;border:1px solid #0002;box-shadow:0 2px 10px #00000016}
+.phone{display:flex;flex-direction:column;height:626px}
+.ph-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.ph-head .lockup{max-width:118px}
+.ph-city{font-size:9.5px;letter-spacing:.05em;opacity:.72;white-space:nowrap}
+.ph-body{padding:14px 14px 0;flex:1;overflow:hidden}
+.ph-kicker{font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.ph-title{font:italic 400 22px/1.06 "Times New Roman",Times,serif;margin:5px 0 4px;letter-spacing:-.02em}
+.ph-sub{font-size:10.5px;line-height:1.45;opacity:.78}
+.ph-card{background:var(--card);border-radius:6px;overflow:hidden;margin-top:12px}
+.ph-card img{width:100%;height:104px;object-fit:cover;display:block}
+.ph-card-text{padding:10px 11px 12px}
+.ph-card-text b{display:block;font-size:13px;line-height:1.2;letter-spacing:-.02em;margin:3px 0 4px}
+.ph-card-text span{display:block;font-size:9.5px;line-height:1.4;color:#5c5b52}
+.ph-card-text span.ph-btn{display:inline-block;margin-top:9px;background:var(--paper);color:var(--ink);font-size:9.5px;font-weight:600;padding:6px 10px;border-radius:3px}
+.ph-sec{margin-top:14px;opacity:.85}
+.ph-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.ph-row img{width:34px;height:34px;border-radius:3px;object-fit:cover;flex:none}
+.ph-row b{display:block;font-size:10.5px;font-weight:600;line-height:1.25}
+.ph-row small{display:block;font-size:9px;opacity:.66;margin-top:1px}
+.ph-row em{margin-left:auto;font-style:normal;font-size:8.5px;font-weight:700;background:var(--card);padding:2px 5px;border-radius:2px;flex:none}
+.ph-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding:9px 0 10px;font-size:9px;text-align:center}
+.ph-tabs span{opacity:.6}
+.ph-tabs .on{opacity:1;font-weight:700;color:var(--ink)}
+.poster{display:flex;flex-direction:column;padding:16px 15px;height:626px}
+.po-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.po-top .lockup{max-width:104px}
+.po-top span{font-size:8px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;text-align:right;line-height:1.5}
+.po-mid{padding-top:18px}
+.po-kicker{font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;opacity:.72}
+.po-title{font:italic 400 33px/.98 "Times New Roman",Times,serif;letter-spacing:-.025em;margin:9px 0 10px}
+.po-when{font-size:10px;line-height:1.5;opacity:.82}
+.po-photo{margin-top:auto;border-radius:4px;overflow:hidden}
+.po-photo img{width:100%;height:206px;object-fit:cover;display:block}
+.po-foot{display:flex;justify-content:space-between;align-items:end;gap:10px;padding-top:11px;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.78}
+.po-sun{width:15px;height:15px;border-radius:50%;background:var(--sun);flex:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 28%,transparent)}
+.notes{display:grid;gap:10px;margin-top:32px;padding-top:24px;border-top:1px solid #a9adaa}
+.notes h2{font-size:14px;letter-spacing:-.01em;margin-top:8px}
+.notes h2:first-child{margin-top:0}
+.notes ul{display:grid;gap:8px;max-width:84ch}
+.notes li{font-size:13.5px;line-height:1.55;color:var(--chrome-ink-2);padding-left:16px;position:relative}
+.notes li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border:1px solid var(--chrome-ink-2);border-radius:50%}
+.notes b{color:var(--chrome-ink);font-weight:600}
+.review-foot{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--chrome-muted)}
+@media(max-width:1200px){.light-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){.board{padding:24px 18px 20px}.today-swatches{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:860px){.ip-row{grid-template-columns:minmax(0,1fr)}.phone,.poster{max-width:352px;margin:0 auto}}
+@media(max-width:720px){.light-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.intro h1{font-size:31px}.today-swatches{grid-template-columns:repeat(3,minmax(0,1fr))}.p-swatches b{font-size:9px}.p-swatches small{font-size:8.5px}.review-foot{flex-direction:column;gap:4px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="mark-daybreak" viewBox="-15 -15 490 125"><defs><clipPath id="db-inside-o" clipPathUnits="userSpaceOnUse"><path d="M829 654Q829 796 778.5 867.0Q728 938 633 938Q550 938 476.5 887.0Q403 836 350 721Q309 634 290.0 527.5Q271 421 271 331Q271 188 320.5 114.5Q370 41 470 41Q559 41 628.0 97.0Q697 153 740 239Q783 323 806.0 431.5Q829 540 829 654Z" /></clipPath><clipPath id="db-inside-sun" clipPathUnits="userSpaceOnUse"><path d="M135 -150 V-12 C135 150 281 284 464 284 C647 284 793 156 793 -12 V-150 Z" /></clipPath></defs><g style="fill:var(--ink)" transform="translate(9 9)"><g transform="translate(1.2695 75.5859) scale(1)"><path transform="translate(0 0) scale(0.0488 -0.0488)" d="M1370 66 1354 0H995Q910 202 834.5 345.5Q759 489 675 646H527L421 188Q419 180 417.5 169.0Q416 158 416 153Q416 130 424.5 113.0Q433 96 455 86Q469 80 514.5 73.5Q560 67 590 66L574 0H-26L-10 66Q15 68 61.0 73.0Q107 78 127 86Q163 100 182.0 126.5Q201 153 208 188L447 1224Q449 1234 450.5 1244.5Q452 1255 452 1265Q452 1286 444.0 1302.0Q436 1318 414 1327Q393 1335 353.0 1343.0Q313 1351 287 1353L302 1419H940Q1026 1419 1097.0 1402.0Q1168 1385 1216 1355Q1269 1323 1299.5 1271.0Q1330 1219 1330 1148Q1330 1054 1295.0 976.5Q1260 899 1200 844Q1137 787 1057.0 749.5Q977 712 881 690Q959 539 1008.0 451.0Q1057 363 1123 234Q1157 169 1184.0 140.5Q1211 112 1241 95Q1266 81 1306.0 74.0Q1346 67 1370 66ZM1084 1127Q1084 1229 1021.5 1286.0Q959 1343 846 1343H687L546 727H688Q852 727 968.0 841.5Q1084 956 1084 1127Z" /><path transform="translate(67.766 0) scale(0.0488 -0.0488)" d="M551 109 536 45Q444 8 389.0 -6.5Q334 -21 295 -21Q215 -21 175.0 20.5Q135 62 135 123Q135 146 139.0 171.0Q143 196 152 234L258 659Q266 694 273.5 734.0Q281 774 281 802Q281 858 262.5 876.5Q244 895 187 895Q165 895 128.5 888.0Q92 881 73 876L88 940Q166 975 228.0 992.0Q290 1009 326 1009Q408 1009 445.0 970.0Q482 931 482 865Q482 847 478.0 816.0Q474 785 466 754L359 329Q349 290 341.5 252.5Q334 215 334 191Q334 134 359.5 113.0Q385 92 442 92Q461 92 496.5 97.0Q532 102 551 109ZM622 1387Q622 1330 585.0 1287.5Q548 1245 493 1245Q442 1245 405.0 1285.5Q368 1326 368 1378Q368 1433 405.0 1474.0Q442 1515 493 1515Q550 1515 586.0 1476.5Q622 1438 622 1387Z" /><path transform="translate(95.1023 0) scale(0.0488 -0.0488)" d="M362 -29Q214 -29 115.5 23.5Q17 76 17 161Q17 201 46.0 236.0Q75 271 117 271Q157 271 181.5 252.5Q206 234 220 209Q235 183 246.5 147.0Q258 111 266 88Q281 71 307.5 56.5Q334 42 384 42Q492 42 547.5 96.0Q603 150 603 242Q603 310 551.0 350.5Q499 391 396 425Q359 437 309.0 461.5Q259 486 229 514Q193 546 171.0 590.0Q149 634 149 694Q149 822 263.5 915.5Q378 1009 545 1009Q584 1009 629.0 1005.0Q674 1001 728 983Q775 967 808.0 935.5Q841 904 841 854Q841 813 813.5 779.5Q786 746 741 746Q704 746 680.0 762.0Q656 778 640 805Q624 832 614.0 863.0Q604 894 592 924Q573 932 558.0 935.0Q543 938 518 938Q420 938 369.5 885.5Q319 833 319 761Q319 691 364.5 655.5Q410 620 515 582Q651 533 712.5 470.0Q774 407 774 314Q774 162 657.0 66.5Q540 -29 362 -29Z" /><path transform="translate(135.8176 0) scale(0.0488 -0.0488)" d="M926 801Q926 695 859.5 619.0Q793 543 666 498Q573 464 478.0 443.0Q383 422 268 408Q268 250 326.5 166.5Q385 83 498 83Q598 83 674.5 133.0Q751 183 825 282L882 240Q802 118 682.0 45.0Q562 -28 433 -28Q256 -28 162.5 71.0Q69 170 69 352Q69 478 108.5 592.5Q148 707 224 802Q298 895 405.5 952.0Q513 1009 643 1009Q787 1009 856.5 950.5Q926 892 926 801ZM742 826Q742 865 731.0 887.5Q720 910 703 921Q685 933 665.0 936.0Q645 939 624 939Q504 939 402.5 807.0Q301 675 274 478Q344 488 432.0 506.5Q520 525 578 555Q661 598 701.5 665.5Q742 733 742 826Z" /><g transform="translate(204.2531 0) scale(1)"><path transform="translate(0 0) scale(0.0488 -0.0488)" d="M1211 422 1084 0H-25L-10 66Q15 68 61.0 73.0Q107 78 128 86Q164 100 182.5 126.5Q201 153 208 188L445 1214Q447 1223 448.5 1232.5Q450 1242 450 1251Q450 1271 441.5 1287.5Q433 1304 411 1316Q391 1328 352.5 1339.0Q314 1350 287 1353L302 1419H901L886 1353Q863 1352 819.5 1344.5Q776 1337 743 1327Q704 1314 686.0 1285.0Q668 1256 660 1224L438 261Q430 226 425.5 199.5Q421 173 421 156Q421 101 465.5 87.0Q510 73 628 73Q694 73 778.5 84.5Q863 96 896 126Q947 171 1024.5 265.5Q1102 360 1140 422Z" /><path transform="translate(57.9516 0) scale(0.0488 -0.0488)" d="M1033 616Q1033 498 993.0 380.0Q953 262 877 173Q800 81 691.5 25.5Q583 -30 440 -30Q274 -30 170.5 77.0Q67 184 67 365Q67 498 111.0 613.0Q155 728 229 815Q304 902 414.5 955.5Q525 1009 654 1009Q832 1009 932.5 900.5Q1033 792 1033 616ZM829 654Q829 796 778.5 867.0Q728 938 633 938Q550 938 476.5 887.0Q403 836 350 721Q309 634 290.0 527.5Q271 421 271 331Q271 188 320.5 114.5Q370 41 470 41Q559 41 628.0 97.0Q697 153 740 239Q783 323 806.0 431.5Q829 540 829 654Z" /><path transform="translate(109.2625 0) scale(0.0488 -0.0488)" d="M445 -28Q270 -28 168.5 74.0Q67 176 67 364Q67 489 105.5 603.5Q144 718 213 807Q282 896 387.5 952.5Q493 1009 622 1009Q765 1009 839.5 948.5Q914 888 914 796Q914 727 881.5 675.0Q849 623 784 623Q730 623 703.0 650.0Q676 677 676 710Q676 742 698.0 797.5Q720 853 733 887Q722 914 684.0 926.5Q646 939 605 939Q469 939 370.5 780.5Q272 622 272 392Q272 250 335.5 166.5Q399 83 507 83Q604 83 679.5 135.0Q755 187 824 282L881 240Q812 131 693.5 51.5Q575 -28 445 -28Z" /><path transform="translate(152.2238 0) scale(0.0488 -0.0488)" d="M696 132H689Q667 114 636.5 86.5Q606 59 565 34Q526 9 480.0 -9.5Q434 -28 380 -28Q235 -28 152.5 76.0Q70 180 70 360Q70 484 116.0 601.0Q162 718 243 811Q320 900 426.0 954.5Q532 1009 644 1009Q715 1009 779.5 990.0Q844 971 881 947L1064 994L1076 979L924 334Q916 303 907.5 258.5Q899 214 899 193Q899 136 923.0 116.0Q947 96 1004 96Q1023 96 1058.0 102.0Q1093 108 1112 115L1097 51Q1007 15 963.0 -1.0Q919 -17 856 -17Q784 -17 742.0 25.0Q700 67 696 132ZM839 764Q839 797 832.0 827.0Q825 857 803 883Q783 908 748.0 923.0Q713 938 660 938Q587 938 518.0 890.0Q449 842 394 761Q342 685 309.0 577.0Q276 469 276 358Q276 297 283.0 250.0Q290 203 310 164Q329 126 365.0 105.0Q401 84 456 84Q512 84 573.5 115.5Q635 147 712 226Z" /><path transform="translate(207.0992 0) scale(0.0488 -0.0488)" d="M600 1533 321 329Q312 291 304.0 253.0Q296 215 296 191Q296 134 321.5 113.0Q347 92 404 92Q424 92 463.5 97.0Q503 102 523 109L508 45Q418 9 369.5 -6.0Q321 -21 260 -21Q180 -21 138.5 20.5Q97 62 97 123Q97 146 101.5 171.0Q106 196 114 234L357 1287Q364 1318 366.5 1330.0Q369 1342 369 1360Q369 1396 357.0 1415.5Q345 1435 323 1445Q302 1454 270.0 1457.0Q238 1460 205 1464L219 1525L590 1548Z" /><g transform="translate(57.9516 0) scale(0.0488 -0.0488)" id="db-sun-in-o"><g clip-path="url(#db-inside-o)"><path id="db-sun" style="fill:var(--sun)" d="M135 -150 V-12 C135 150 281 284 464 284 C647 284 793 156 793 -12 V-150 Z" /><g clip-path="url(#db-inside-sun)"><path id="db-dawn-light" style="fill:var(--sun-hi)" d="M303 62 Q328 179 366 277 Q389 281 408 283 Q352 181 303 62 Z" /><path id="db-long-ray" style="fill:var(--sun-hi)" d="M303 62 Q423 210 506 283 L543 278 Q441 215 303 62 Z" /><path id="db-wide-shadow" style="fill:var(--sun-mid)" d="M303 62 Q532 121 685 210 C750 169 791 100 805 43 Q577 86 303 62 Z" /><path id="db-lower-shadow" style="fill:var(--sun-lo)" d="M303 62 Q519 85 785 80 L814 -85 L412 -100 Q502 5 617 40 Q461 56 303 62 Z" /></g></g></g></g></g></g></symbol><symbol id="mark-contour" viewBox="-15 -15 490 125"><defs><clipPath id="ct-inside-o" clipPathUnits="userSpaceOnUse"><path d="M829 654Q829 796 778.5 867.0Q728 938 633 938Q550 938 476.5 887.0Q403 836 350 721Q309 634 290.0 527.5Q271 421 271 331Q271 188 320.5 114.5Q370 41 470 41Q559 41 628.0 97.0Q697 153 740 239Q783 323 806.0 431.5Q829 540 829 654Z" /></clipPath><clipPath id="ct-inside-sun" clipPathUnits="userSpaceOnUse"><path d="M135 -150 V-12 C135 150 281 284 464 284 C647 284 793 156 793 -12 V-150 Z" /></clipPath></defs><g style="fill:var(--ink)" transform="translate(9 9)"><g transform="translate(1.2695 75.5859) scale(1)"><path transform="translate(0 0) scale(0.0488 -0.0488)" d="M1370 66 1354 0H995Q910 202 834.5 345.5Q759 489 675 646H527L421 188Q419 180 417.5 169.0Q416 158 416 153Q416 130 424.5 113.0Q433 96 455 86Q469 80 514.5 73.5Q560 67 590 66L574 0H-26L-10 66Q15 68 61.0 73.0Q107 78 127 86Q163 100 182.0 126.5Q201 153 208 188L447 1224Q449 1234 450.5 1244.5Q452 1255 452 1265Q452 1286 444.0 1302.0Q436 1318 414 1327Q393 1335 353.0 1343.0Q313 1351 287 1353L302 1419H940Q1026 1419 1097.0 1402.0Q1168 1385 1216 1355Q1269 1323 1299.5 1271.0Q1330 1219 1330 1148Q1330 1054 1295.0 976.5Q1260 899 1200 844Q1137 787 1057.0 749.5Q977 712 881 690Q959 539 1008.0 451.0Q1057 363 1123 234Q1157 169 1184.0 140.5Q1211 112 1241 95Q1266 81 1306.0 74.0Q1346 67 1370 66ZM1084 1127Q1084 1229 1021.5 1286.0Q959 1343 846 1343H687L546 727H688Q852 727 968.0 841.5Q1084 956 1084 1127Z" /><path transform="translate(67.766 0) scale(0.0488 -0.0488)" d="M551 109 536 45Q444 8 389.0 -6.5Q334 -21 295 -21Q215 -21 175.0 20.5Q135 62 135 123Q135 146 139.0 171.0Q143 196 152 234L258 659Q266 694 273.5 734.0Q281 774 281 802Q281 858 262.5 876.5Q244 895 187 895Q165 895 128.5 888.0Q92 881 73 876L88 940Q166 975 228.0 992.0Q290 1009 326 1009Q408 1009 445.0 970.0Q482 931 482 865Q482 847 478.0 816.0Q474 785 466 754L359 329Q349 290 341.5 252.5Q334 215 334 191Q334 134 359.5 113.0Q385 92 442 92Q461 92 496.5 97.0Q532 102 551 109ZM622 1387Q622 1330 585.0 1287.5Q548 1245 493 1245Q442 1245 405.0 1285.5Q368 1326 368 1378Q368 1433 405.0 1474.0Q442 1515 493 1515Q550 1515 586.0 1476.5Q622 1438 622 1387Z" /><path transform="translate(95.1023 0) scale(0.0488 -0.0488)" d="M362 -29Q214 -29 115.5 23.5Q17 76 17 161Q17 201 46.0 236.0Q75 271 117 271Q157 271 181.5 252.5Q206 234 220 209Q235 183 246.5 147.0Q258 111 266 88Q281 71 307.5 56.5Q334 42 384 42Q492 42 547.5 96.0Q603 150 603 242Q603 310 551.0 350.5Q499 391 396 425Q359 437 309.0 461.5Q259 486 229 514Q193 546 171.0 590.0Q149 634 149 694Q149 822 263.5 915.5Q378 1009 545 1009Q584 1009 629.0 1005.0Q674 1001 728 983Q775 967 808.0 935.5Q841 904 841 854Q841 813 813.5 779.5Q786 746 741 746Q704 746 680.0 762.0Q656 778 640 805Q624 832 614.0 863.0Q604 894 592 924Q573 932 558.0 935.0Q543 938 518 938Q420 938 369.5 885.5Q319 833 319 761Q319 691 364.5 655.5Q410 620 515 582Q651 533 712.5 470.0Q774 407 774 314Q774 162 657.0 66.5Q540 -29 362 -29Z" /><path transform="translate(135.8176 0) scale(0.0488 -0.0488)" d="M926 801Q926 695 859.5 619.0Q793 543 666 498Q573 464 478.0 443.0Q383 422 268 408Q268 250 326.5 166.5Q385 83 498 83Q598 83 674.5 133.0Q751 183 825 282L882 240Q802 118 682.0 45.0Q562 -28 433 -28Q256 -28 162.5 71.0Q69 170 69 352Q69 478 108.5 592.5Q148 707 224 802Q298 895 405.5 952.0Q513 1009 643 1009Q787 1009 856.5 950.5Q926 892 926 801ZM742 826Q742 865 731.0 887.5Q720 910 703 921Q685 933 665.0 936.0Q645 939 624 939Q504 939 402.5 807.0Q301 675 274 478Q344 488 432.0 506.5Q520 525 578 555Q661 598 701.5 665.5Q742 733 742 826Z" /><g transform="translate(204.2531 0) scale(1)"><path transform="translate(0 0) scale(0.0488 -0.0488)" d="M1211 422 1084 0H-25L-10 66Q15 68 61.0 73.0Q107 78 128 86Q164 100 182.5 126.5Q201 153 208 188L445 1214Q447 1223 448.5 1232.5Q450 1242 450 1251Q450 1271 441.5 1287.5Q433 1304 411 1316Q391 1328 352.5 1339.0Q314 1350 287 1353L302 1419H901L886 1353Q863 1352 819.5 1344.5Q776 1337 743 1327Q704 1314 686.0 1285.0Q668 1256 660 1224L438 261Q430 226 425.5 199.5Q421 173 421 156Q421 101 465.5 87.0Q510 73 628 73Q694 73 778.5 84.5Q863 96 896 126Q947 171 1024.5 265.5Q1102 360 1140 422Z" /><path transform="translate(57.9516 0) scale(0.0488 -0.0488)" d="M1033 616Q1033 498 993.0 380.0Q953 262 877 173Q800 81 691.5 25.5Q583 -30 440 -30Q274 -30 170.5 77.0Q67 184 67 365Q67 498 111.0 613.0Q155 728 229 815Q304 902 414.5 955.5Q525 1009 654 1009Q832 1009 932.5 900.5Q1033 792 1033 616ZM829 654Q829 796 778.5 867.0Q728 938 633 938Q550 938 476.5 887.0Q403 836 350 721Q309 634 290.0 527.5Q271 421 271 331Q271 188 320.5 114.5Q370 41 470 41Q559 41 628.0 97.0Q697 153 740 239Q783 323 806.0 431.5Q829 540 829 654Z" /><path transform="translate(109.2625 0) scale(0.0488 -0.0488)" d="M445 -28Q270 -28 168.5 74.0Q67 176 67 364Q67 489 105.5 603.5Q144 718 213 807Q282 896 387.5 952.5Q493 1009 622 1009Q765 1009 839.5 948.5Q914 888 914 796Q914 727 881.5 675.0Q849 623 784 623Q730 623 703.0 650.0Q676 677 676 710Q676 742 698.0 797.5Q720 853 733 887Q722 914 684.0 926.5Q646 939 605 939Q469 939 370.5 780.5Q272 622 272 392Q272 250 335.5 166.5Q399 83 507 83Q604 83 679.5 135.0Q755 187 824 282L881 240Q812 131 693.5 51.5Q575 -28 445 -28Z" /><path transform="translate(152.2238 0) scale(0.0488 -0.0488)" d="M696 132H689Q667 114 636.5 86.5Q606 59 565 34Q526 9 480.0 -9.5Q434 -28 380 -28Q235 -28 152.5 76.0Q70 180 70 360Q70 484 116.0 601.0Q162 718 243 811Q320 900 426.0 954.5Q532 1009 644 1009Q715 1009 779.5 990.0Q844 971 881 947L1064 994L1076 979L924 334Q916 303 907.5 258.5Q899 214 899 193Q899 136 923.0 116.0Q947 96 1004 96Q1023 96 1058.0 102.0Q1093 108 1112 115L1097 51Q1007 15 963.0 -1.0Q919 -17 856 -17Q784 -17 742.0 25.0Q700 67 696 132ZM839 764Q839 797 832.0 827.0Q825 857 803 883Q783 908 748.0 923.0Q713 938 660 938Q587 938 518.0 890.0Q449 842 394 761Q342 685 309.0 577.0Q276 469 276 358Q276 297 283.0 250.0Q290 203 310 164Q329 126 365.0 105.0Q401 84 456 84Q512 84 573.5 115.5Q635 147 712 226Z" /><path transform="translate(207.0992 0) scale(0.0488 -0.0488)" d="M600 1533 321 329Q312 291 304.0 253.0Q296 215 296 191Q296 134 321.5 113.0Q347 92 404 92Q424 92 463.5 97.0Q503 102 523 109L508 45Q418 9 369.5 -6.0Q321 -21 260 -21Q180 -21 138.5 20.5Q97 62 97 123Q97 146 101.5 171.0Q106 196 114 234L357 1287Q364 1318 366.5 1330.0Q369 1342 369 1360Q369 1396 357.0 1415.5Q345 1435 323 1445Q302 1454 270.0 1457.0Q238 1460 205 1464L219 1525L590 1548Z" /><g transform="translate(57.9516 0) scale(0.0488 -0.0488)" id="ct-sun-in-o"><g clip-path="url(#ct-inside-o)"><path id="ct-sun" style="fill:var(--sun)" d="M135 -150 V-12 C135 150 281 284 464 284 C647 284 793 156 793 -12 V-150 Z" /><g clip-path="url(#ct-inside-sun)"><path id="ct-reflected-light" style="fill:var(--sun-hi)" d="M153 100 C265 249 398 296 568 271 C451 287 324 243 235 159 C191 117 166 95 153 100 Z" /><path id="ct-rounded-shadow" style="fill:var(--sun-mid)" d="M351 -30 C492 46 590 143 611 254 C686 233 768 154 818 73 L832 -90 Z" /><path id="ct-cut-one" style="fill:var(--sun-lo)" d="M441 39 C535 83 603 158 626 230 C619 163 572 95 498 54 C475 42 453 36 441 39 Z" /><path id="ct-cut-two" style="fill:var(--sun-lo)" d="M490 37 C582 81 649 148 665 210 C661 154 611 90 547 51 C524 38 503 33 490 37 Z" /></g></g></g></g></g></g></symbol></svg>
+<header class="review-bar">
+  <span class="project">Rise Local <span>/</span> Colourways <span>/</span> Second pass</span>
+  <div class="switches">
+    <div class="switch" role="group" aria-label="Mark">
+      <button data-mark="daybreak" aria-pressed="true">Daybreak</button>
+      <button data-mark="contour" aria-pressed="false">Contour</button>
+    </div>
+  </div>
+</header>
+
+<main class="board">
+  <div class="intro">
+    <p class="eyebrow">29 palettes · December 2, 2026 · colour only</p>
+    <h1>Where the green goes — and what could replace it.</h1>
+    <p class="premise">Draft 1 asked whether green was the problem. This pass tests the answer three ways, on the same lockup, market card and action row: <b>green as the whole field</b> (the direction you picked), <b>green as ink on a light that is not cream</b>, and <b>no green at all</b>, built as a field rather than a pale wash. Cream and beige are pulled back to a short list of cool lights, so the page stops being the brand and starts holding it. Nothing here is finished brand work — it is a colour test on the mark, type and layout already on the other boards.</p>
+    <ul class="legend">
+      <li><span class="key" style="background:#1b1d1f"></span>Ink: lettering and the one main action</li>
+      <li><span class="key" style="background:#e9a63c"></span>Sun: the single accent, in the mark and the deal chip</li>
+      <li><span class="key" style="background:#f7f8f3;border-color:#1b1d1f"></span>Surface: the page under everything</li>
+      <li><span class="key" style="border-color:#1b1d1f;background:transparent"></span>Each figure is ink-to-surface contrast; the chip is accent-to-its-text</li>
+    </ul>
+
+    <div class="today">
+      <h2>What the app renders today</h2>
+      <p>Read from the local build: the page is warm cream, the headings are deep teal, and every action — the primary button, the tab, the “Member Only” tag — is the same mid-green #3C8A5C. One amber sun sits in the lockup. There is no dark surface anywhere, so the cream carries the whole brand and the green sits on top of it as a wash. That is the thing to move away from, whether or not green survives.</p>
+      <div class="today-sample">
+        <span class="ts-h">Courtyard Saturday Market</span>
+        <span class="ts-pill">Member Only</span>
+        <span class="ts-btn">Join to unlock</span>
+        <small>Grove green on label paper, as shipped</small>
+      </div>
+      <ul class="today-swatches">
+        <li><i style="background:#3C8A5C"></i><b>Grove Green</b><small>#3C8A5C</small></li>
+        <li><i style="background:#1C4A4A"></i><b>Grove Ink</b><small>#1C4A4A</small></li>
+        <li><i style="background:#2A201A"></i><b>Ink</b><small>#2A201A</small></li>
+        <li><i style="background:#F7EEDC"></i><b>Label Paper</b><small>#F7EEDC</small></li>
+        <li><i style="background:#EDE8DF"></i><b>Paper Dark</b><small>#EDE8DF</small></li>
+        <li><i style="background:#C9B89A"></i><b>Shell Sand</b><small>#C9B89A</small></li>
+        <li><i style="background:#7A6B5A"></i><b>Dusk</b><small>#7A6B5A</small></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="palettes">
+    <h2 class="group-label">0 · The reference</h2>
+    <p class="section-note">The shipped palette, on the same card as everything else, so every other number can be compared against it.</p>
+<article class="palette" style="--ink:#1C4A4A;--paper:#F7EEDC;--second:#3C8A5C;--sun:#C9924A;--sun-hi:#DEBB8F;--sun-mid:#A1753B;--sun-lo:#7D5B2E;--muted:#7A6B5A;--tag:#1B1D1F;--bar:#1C4A4A;--bar-text:#F7EEDC" data-name="Grove, as shipped">
+  <div class="p-head">
+    <span class="p-num">01</span>
+    <div><h3>Grove, as shipped</h3><p>What the app renders today: Grove green on label paper, amber sun, cream everywhere. The picture Ashlee is reacting to.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Grove, as shipped"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Grove Ink</b><small>#1C4A4A</small></li>
+    <li><i style="background:var(--second)"></i><b>Grove Green</b><small>#3C8A5C</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#C9924A</small></li>
+    <li><i style="background:var(--paper)"></i><b>Label Paper</b><small>#F7EEDC</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#7A6B5A</small></li>
+  </ul>
+</article>
+
+    <h2 class="group-label">1 · Green as the field — the direction you picked</h2>
+    <p class="section-note">Night Sea and Evergreen &amp; Citrus are kept exactly as you chose them. The nine beside them push the same idea: <b>the field is the brand, the lettering is light, the sun is the only hue</b>. Cream is largely retired here — only your two picks keep the warm off-white; the rest use chalk, salt, sea glass and celadon. If Ashlee still wants green, this is the version that does not read as a wash.</p>
+<article class="palette field" style="--ink:#EFE7D6;--paper:#10343A;--second:#2E6B6B;--sun:#D8A25C;--sun-hi:#E7C59A;--sun-mid:#AD824A;--sun-lo:#866439;--muted:#A9B0A9;--tag:#1B1D1F;--bar:#EFE7D6;--bar-text:#10343A" data-name="Night Sea">
+  <div class="p-head">
+    <span class="p-num">02</span>
+    <div><h3>Night Sea</h3><p>Your pick. Deep teal field, warm off-white type, sand sun.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span><span class="pick">Trey's pick</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Night Sea"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Type</b><small>#EFE7D6</small></li>
+    <li><i style="background:var(--second)"></i><b>Night Green</b><small>#2E6B6B</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D8A25C</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#10343A</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A9B0A9</small></li>
+  </ul>
+</article>
+<article class="palette field" style="--ink:#F7EFDF;--paper:#143A2C;--second:#3F6B4E;--sun:#D6C34F;--sun-hi:#E6DA92;--sun-mid:#AB9C3F;--sun-lo:#857931;--muted:#9FAF9E;--tag:#1B1D1F;--bar:#F7EFDF;--bar-text:#143A2C" data-name="Evergreen & Citrus">
+  <div class="p-head">
+    <span class="p-num">03</span>
+    <div><h3>Evergreen & Citrus</h3><p>Your pick. Forest field; citrus sun instead of gold.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span><span class="pick">Trey's pick</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Evergreen & Citrus"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Type</b><small>#F7EFDF</small></li>
+    <li><i style="background:var(--second)"></i><b>Evergreen</b><small>#3F6B4E</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D6C34F</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#143A2C</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#9FAF9E</small></li>
+  </ul>
+</article>
+<article class="palette field" style="--ink:#EFE7D6;--paper:#10343A;--second:#8FA498;--sun:#A98C4E;--sun-hi:#CAB891;--sun-mid:#87703E;--sun-lo:#695730;--muted:#A9A79C;--tag:#1B1D1F;--bar:#EFE7D6;--bar-text:#10343A" data-name="Night Sea · Brass">
+  <div class="p-head">
+    <span class="p-num">04</span>
+    <div><h3>Night Sea · Brass</h3><p>Night Sea with the accent cooled to brass, so it stops reading as gold.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Night Sea · Brass"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Type</b><small>#EFE7D6</small></li>
+    <li><i style="background:var(--second)"></i><b>Sage</b><small>#8FA498</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#A98C4E</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#10343A</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A9A79C</small></li>
+  </ul>
+</article>
+<article class="palette field" style="--ink:#F2F4EE;--paper:#0F3B31;--second:#2F6B5C;--sun:#E8A33D;--sun-hi:#F1C687;--sun-mid:#BA8231;--sun-lo:#906526;--muted:#A7B3AC;--tag:#1B1D1F;--bar:#F2F4EE;--bar-text:#0F3B31" data-name="Harbor Green">
+  <div class="p-head">
+    <span class="p-num">05</span>
+    <div><h3>Harbor Green</h3><p>Greener and cooler than Night Sea; chalk type, amber sun.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Harbor Green"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F2F4EE</small></li>
+    <li><i style="background:var(--second)"></i><b>Harbor</b><small>#2F6B5C</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#E8A33D</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#0F3B31</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A7B3AC</small></li>
+  </ul>
+</article>
+<article class="palette field" style="--ink:#F6F7F4;--paper:#0C2A22;--second:#356B52;--sun:#D9B26A;--sun-hi:#E7CFA3;--sun-mid:#AE8E55;--sun-lo:#876E42;--muted:#9DAFA4;--tag:#1B1D1F;--bar:#F6F7F4;--bar-text:#0C2A22" data-name="Deep Pine">
+  <div class="p-head">
+    <span class="p-num">06</span>
+    <div><h3>Deep Pine</h3><p>Almost black-green. The quietest field here, and the most expensive-looking.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Deep Pine"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Salt</b><small>#F6F7F4</small></li>
+    <li><i style="background:var(--second)"></i><b>Pine</b><small>#356B52</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D9B26A</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#0C2A22</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#9DAFA4</small></li>
+  </ul>
+</article>
+<article class="palette field" style="--ink:#F5F6F2;--paper:#173A33;--second:#4A7A66;--sun:#DFAF4E;--sun-hi:#EBCD91;--sun-mid:#B28C3E;--sun-lo:#8A6D30;--muted:#A3B0A9;--tag:#1B1D1F;--bar:#F5F6F2;--bar-text:#173A33" data-name="Spruce & Chalk">
+  <div class="p-head">
+    <span class="p-num">07</span>
+    <div><h3>Spruce & Chalk</h3><p>A blue-leaning spruce; chalk type keeps it from going country-club.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Spruce & Chalk"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F5F6F2</small></li>
+    <li><i style="background:var(--second)"></i><b>Spruce</b><small>#4A7A66</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#DFAF4E</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#173A33</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A3B0A9</small></li>
+  </ul>
+</article>
+<article class="palette field" style="--ink:#F1F3EE;--paper:#0E3A3F;--second:#2F7078;--sun:#E4A11B;--sun-hi:#EEC572;--sun-mid:#B68116;--sun-lo:#8D6411;--muted:#A2AFAE;--tag:#1B1D1F;--bar:#F1F3EE;--bar-text:#0E3A3F" data-name="Teal Ink & Marigold">
+  <div class="p-head">
+    <span class="p-num">08</span>
+    <div><h3>Teal Ink & Marigold</h3><p>Field pushed fully to teal; marigold is the only warm thing on the page.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Teal Ink & Marigold"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F1F3EE</small></li>
+    <li><i style="background:var(--second)"></i><b>Teal</b><small>#2F7078</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#E4A11B</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#0E3A3F</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A2AFAE</small></li>
+  </ul>
+</article>
+<article class="palette field" style="--ink:#DDE8DF;--paper:#0D2B26;--second:#46705F;--sun:#C9A227;--sun-hi:#DEC579;--sun-mid:#A1821F;--sun-lo:#7D6418;--muted:#A6B3AA;--tag:#1B1D1F;--bar:#DDE8DF;--bar-text:#0D2B26" data-name="Midnight Pine & Sea Glass">
+  <div class="p-head">
+    <span class="p-num">09</span>
+    <div><h3>Midnight Pine & Sea Glass</h3><p>The light itself is green-tinted, so cream is not doing any of the work.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Midnight Pine & Sea Glass"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Sea Glass</b><small>#DDE8DF</small></li>
+    <li><i style="background:var(--second)"></i><b>Pine</b><small>#46705F</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#C9A227</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#0D2B26</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A6B3AA</small></li>
+  </ul>
+</article>
+<article class="palette field" style="--ink:#F6F7F4;--paper:#123529;--second:#4C6E52;--sun:#D08A55;--sun-hi:#E2B696;--sun-mid:#A66E44;--sun-lo:#815635;--muted:#A5AEA6;--tag:#1B1D1F;--bar:#F6F7F4;--bar-text:#123529" data-name="Forest & Salt">
+  <div class="p-head">
+    <span class="p-num">10</span>
+    <div><h3>Forest & Salt</h3><p>Field green, salt-white type, clay sun. Warmer than the rest without beige.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Forest & Salt"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Salt</b><small>#F6F7F4</small></li>
+    <li><i style="background:var(--second)"></i><b>Forest</b><small>#4C6E52</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D08A55</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#123529</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A5AEA6</small></li>
+  </ul>
+</article>
+<article class="palette field" style="--ink:#F7F8F3;--paper:#0B2F2E;--second:#3A7370;--sun:#D9664A;--sun-hi:#E7A08F;--sun-mid:#AE523B;--sun-lo:#873F2E;--muted:#A4B0AD;--tag:#1B1D1F;--bar:#F7F8F3;--bar-text:#0B2F2E" data-name="Pelican Ink">
+  <div class="p-head">
+    <span class="p-num">11</span>
+    <div><h3>Pelican Ink</h3><p>The greenest black on the board, with coral as the deal colour.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Pelican Ink"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F7F8F3</small></li>
+    <li><i style="background:var(--second)"></i><b>Teal</b><small>#3A7370</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D9664A</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#0B2F2E</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A4B0AD</small></li>
+  </ul>
+</article>
+<article class="palette field" style="--ink:#CFE0D6;--paper:#0E2E24;--second:#3F6B55;--sun:#C9924A;--sun-hi:#DEBB8F;--sun-mid:#A1753B;--sun-lo:#7D5B2E;--muted:#9FB2A6;--tag:#1B1D1F;--bar:#CFE0D6;--bar-text:#0E2E24" data-name="Cypress & Celadon">
+  <div class="p-head">
+    <span class="p-num">12</span>
+    <div><h3>Cypress & Celadon</h3><p>Celadon type on near-black green: the softest of the fields, still not cream.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Cypress & Celadon"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Celadon</b><small>#CFE0D6</small></li>
+    <li><i style="background:var(--second)"></i><b>Cypress</b><small>#3F6B55</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#C9924A</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#0E2E24</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#9FB2A6</small></li>
+  </ul>
+</article>
+
+    <h2 class="group-label">2 · Green as ink, on a light that isn't cream</h2>
+    <p class="section-note">The other way to keep green: keep the page light but <b>stop painting it beige</b>. Dark green type, a chalk or white or stone page, one accent. This is the smallest change from today's app and the safest if the Pass and the dashboard need to stay light.</p>
+<article class="palette" style="--ink:#1C4A4A;--paper:#F7F8F3;--second:#3C8A5C;--sun:#C9924A;--sun-hi:#DEBB8F;--sun-mid:#A1753B;--sun-lo:#7D5B2E;--muted:#6F7C74;--tag:#1B1D1F;--bar:#1C4A4A;--bar-text:#F7F8F3" data-name="Grove on Chalk">
+  <div class="p-head">
+    <span class="p-num">13</span>
+    <div><h3>Grove on Chalk</h3><p>Today's green, moved onto chalk. Same brand, none of the beige.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span><span class="pick">Trey's pick</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Grove on Chalk"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Grove Ink</b><small>#1C4A4A</small></li>
+    <li><i style="background:var(--second)"></i><b>Grove Green</b><small>#3C8A5C</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#C9924A</small></li>
+    <li><i style="background:var(--paper)"></i><b>Chalk</b><small>#F7F8F3</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#6F7C74</small></li>
+  </ul>
+</article>
+<article class="palette" style="--ink:#0B3B2C;--paper:#FFFFFF;--second:#2E6B4F;--sun:#E9A63C;--sun-hi:#F1C886;--sun-mid:#BA8530;--sun-lo:#906725;--muted:#6E7A70;--tag:#1B1D1F;--bar:#0B3B2C;--bar-text:#FFFFFF" data-name="Pine on White">
+  <div class="p-head">
+    <span class="p-num">14</span>
+    <div><h3>Pine on White</h3><p>Deep pine type on pure white. The cleanest version of green-as-ink.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Pine on White"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Pine</b><small>#0B3B2C</small></li>
+    <li><i style="background:var(--second)"></i><b>Evergreen</b><small>#2E6B4F</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#E9A63C</small></li>
+    <li><i style="background:var(--paper)"></i><b>White</b><small>#FFFFFF</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#6E7A70</small></li>
+  </ul>
+</article>
+<article class="palette" style="--ink:#2F4A33;--paper:#E8E8E3;--second:#5C7A4E;--sun:#C9714B;--sun-hi:#DEA78F;--sun-mid:#A15A3C;--sun-lo:#7D462F;--muted:#6C6A5C;--tag:#1B1D1F;--bar:#2F4A33;--bar-text:#E8E8E3" data-name="Moss on Stone">
+  <div class="p-head">
+    <span class="p-num">15</span>
+    <div><h3>Moss on Stone</h3><p>Moss green and clay, on a warm grey that is not beige.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Moss on Stone"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Moss</b><small>#2F4A33</small></li>
+    <li><i style="background:var(--second)"></i><b>Sage</b><small>#5C7A4E</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#C9714B</small></li>
+    <li><i style="background:var(--paper)"></i><b>Stone</b><small>#E8E8E3</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#6C6A5C</small></li>
+  </ul>
+</article>
+<article class="palette" style="--ink:#1B4A44;--paper:#EFF2EE;--second:#2F7A6E;--sun:#D8A25C;--sun-hi:#E7C59A;--sun-mid:#AD824A;--sun-lo:#866439;--muted:#6D7A72;--tag:#1B1D1F;--bar:#1B4A44;--bar-text:#EFF2EE" data-name="Sea Island">
+  <div class="p-head">
+    <span class="p-num">16</span>
+    <div><h3>Sea Island</h3><p>Blue-green ink on a pale mint paper, sand accent.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Sea Island"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Sea Island</b><small>#1B4A44</small></li>
+    <li><i style="background:var(--second)"></i><b>Marsh</b><small>#2F7A6E</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D8A25C</small></li>
+    <li><i style="background:var(--paper)"></i><b>Mint</b><small>#EFF2EE</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#6D7A72</small></li>
+  </ul>
+</article>
+<article class="palette" style="--ink:#1E3B24;--paper:#F4F5F1;--second:#4C7A54;--sun:#B4553B;--sun-hi:#D19685;--sun-mid:#90442F;--sun-lo:#703525;--muted:#6B7466;--tag:#FFFFFF;--bar:#1E3B24;--bar-text:#F4F5F1" data-name="Basil & Brick">
+  <div class="p-head">
+    <span class="p-num">17</span>
+    <div><h3>Basil & Brick</h3><p>Basil ink with a brick sun; the accent stops being gold.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Basil & Brick"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Basil</b><small>#1E3B24</small></li>
+    <li><i style="background:var(--second)"></i><b>Leaf</b><small>#4C7A54</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#B4553B</small></li>
+    <li><i style="background:var(--paper)"></i><b>Chalk</b><small>#F4F5F1</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#6B7466</small></li>
+  </ul>
+</article>
+<article class="palette" style="--ink:#1A2B24;--paper:#F3F2EC;--second:#3C6B52;--sun:#C8A24A;--sun-hi:#DDC58F;--sun-mid:#A0823B;--sun-lo:#7C642E;--muted:#6E7568;--tag:#1B1D1F;--bar:#1A2B24;--bar-text:#F3F2EC" data-name="Ink & Gold">
+  <div class="p-head">
+    <span class="p-num">18</span>
+    <div><h3>Ink & Gold</h3><p>The greenest black type, chalk page, one gold sun.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Ink & Gold"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Ink</b><small>#1A2B24</small></li>
+    <li><i style="background:var(--second)"></i><b>Fern</b><small>#3C6B52</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#C8A24A</small></li>
+    <li><i style="background:var(--paper)"></i><b>Chalk</b><small>#F3F2EC</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#6E7568</small></li>
+  </ul>
+</article>
+
+    <h2 class="group-label">3 · Away from green — built as a field, not a wash</h2>
+    <p class="section-note">The honest test of Ashlee's instinct. Pale green failed because it is neither neutral nor a colour; these commit to a strong field and let chalk carry the type. Cobalt, mulberry, oxblood, black, aubergine, navy, slate, terracotta — each with a single accent and no second hue. <b>If she wants out of green, this is what out of green can look like without going generic.</b></p>
+<article class="palette field" style="--ink:#F3F4F1;--paper:#16295C;--second:#3A5AA8;--sun:#D9A441;--sun-hi:#E7C789;--sun-mid:#AE8334;--sun-lo:#876628;--muted:#9FA8BC;--tag:#1B1D1F;--bar:#F3F4F1;--bar-text:#16295C" data-name="Civic Cobalt">
+  <div class="p-head">
+    <span class="p-num">19</span>
+    <div><h3>Civic Cobalt</h3><p>The strongest non-green option: a navy field a city could actually own.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span><span class="pick">Trey's pick</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Civic Cobalt"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F3F4F1</small></li>
+    <li><i style="background:var(--second)"></i><b>Cobalt</b><small>#3A5AA8</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D9A441</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#16295C</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#9FA8BC</small></li>
+  </ul>
+</article>
+<article class="palette field" style="--ink:#F6F1F4;--paper:#4A1B33;--second:#7A3A57;--sun:#D27390;--sun-hi:#E3A8BA;--sun-mid:#A85C73;--sun-lo:#824759;--muted:#B0A1AA;--tag:#1B1D1F;--bar:#F6F1F4;--bar-text:#4A1B33" data-name="Market Press">
+  <div class="p-head">
+    <span class="p-num">20</span>
+    <div><h3>Market Press</h3><p>Mulberry field with a rose sun. Reads local-editorial, not corporate.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Market Press"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F6F1F4</small></li>
+    <li><i style="background:var(--second)"></i><b>Plum</b><small>#7A3A57</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D27390</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#4A1B33</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#B0A1AA</small></li>
+  </ul>
+</article>
+<article class="palette field" style="--ink:#F6F4F1;--paper:#4A1220;--second:#7E2E3C;--sun:#D9A24B;--sun-hi:#E7C58F;--sun-mid:#AE823C;--sun-lo:#87642F;--muted:#B3A6A4;--tag:#1B1D1F;--bar:#F6F4F1;--bar-text:#4A1220" data-name="Oxblood & Chalk">
+  <div class="p-head">
+    <span class="p-num">21</span>
+    <div><h3>Oxblood & Chalk</h3><p>Deep wine field, chalk type, antique gold. The most traditional here.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Oxblood & Chalk"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F6F4F1</small></li>
+    <li><i style="background:var(--second)"></i><b>Oxblood</b><small>#7E2E3C</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D9A24B</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#4A1220</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#B3A6A4</small></li>
+  </ul>
+</article>
+<article class="palette field" style="--ink:#F5F5F2;--paper:#141414;--second:#3A3A38;--sun:#E9A13B;--sun-hi:#F1C585;--sun-mid:#BA812F;--sun-lo:#906425;--muted:#A6A6A1;--tag:#141414;--bar:#F5F5F2;--bar-text:#141414" data-name="Ink & Marigold">
+  <div class="p-head">
+    <span class="p-num">22</span>
+    <div><h3>Ink & Marigold</h3><p>No brand hue at all — black field, chalk type, one marigold. The high-contrast option.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Ink & Marigold"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F5F5F2</small></li>
+    <li><i style="background:var(--second)"></i><b>Graphite</b><small>#3A3A38</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#E9A13B</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#141414</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A6A6A1</small></li>
+  </ul>
+</article>
+<article class="palette field" style="--ink:#F3F0EC;--paper:#2E1638;--second:#5B3268;--sun:#E08A4B;--sun-hi:#ECB68F;--sun-mid:#B36E3C;--sun-lo:#8B562F;--muted:#AEA3B2;--tag:#1B1D1F;--bar:#F3F0EC;--bar-text:#2E1638" data-name="Aubergine & Apricot">
+  <div class="p-head">
+    <span class="p-num">23</span>
+    <div><h3>Aubergine & Apricot</h3><p>Purple-black field with apricot. Warmer than it sounds, and nothing like green.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Aubergine & Apricot"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F3F0EC</small></li>
+    <li><i style="background:var(--second)"></i><b>Aubergine</b><small>#5B3268</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#E08A4B</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#2E1638</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#AEA3B2</small></li>
+  </ul>
+</article>
+<article class="palette field" style="--ink:#F2F3EE;--paper:#101F3A;--second:#2C4570;--sun:#CBD24E;--sun-hi:#DFE391;--sun-mid:#A2A83E;--sun-lo:#7E8230;--muted:#A3ACB8;--tag:#1B1D1F;--bar:#F2F3EE;--bar-text:#101F3A" data-name="Navy & Citron">
+  <div class="p-head">
+    <span class="p-num">24</span>
+    <div><h3>Navy & Citron</h3><p>Keeps the citrus you liked, but the field is navy rather than green.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Navy & Citron"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F2F3EE</small></li>
+    <li><i style="background:var(--second)"></i><b>Navy</b><small>#2C4570</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#CBD24E</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#101F3A</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A3ACB8</small></li>
+  </ul>
+</article>
+<article class="palette field" style="--ink:#F4F4F0;--paper:#22303A;--second:#405663;--sun:#EFC85E;--sun-hi:#F5DD9B;--sun-mid:#BFA04B;--sun-lo:#947C3A;--muted:#A8B0B3;--tag:#1B1D1F;--bar:#F4F4F0;--bar-text:#22303A" data-name="Slate & Butter">
+  <div class="p-head">
+    <span class="p-num">25</span>
+    <div><h3>Slate & Butter</h3><p>Cool slate with a butter sun — quiet enough for a business directory.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Slate & Butter"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F4F4F0</small></li>
+    <li><i style="background:var(--second)"></i><b>Slate</b><small>#405663</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#EFC85E</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#22303A</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A8B0B3</small></li>
+  </ul>
+</article>
+<article class="palette field" style="--ink:#F5F6F4;--paper:#1E2A32;--second:#3C5560;--sun:#E2704F;--sun-hi:#EDA692;--sun-mid:#B55A3F;--sun-lo:#8C4531;--muted:#A6AEAF;--tag:#1B1D1F;--bar:#F5F6F4;--bar-text:#1E2A32" data-name="Steel & Coral">
+  <div class="p-head">
+    <span class="p-num">26</span>
+    <div><h3>Steel & Coral</h3><p>Steel blue with coral; the friendliest of the cool fields.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Steel & Coral"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F5F6F4</small></li>
+    <li><i style="background:var(--second)"></i><b>Steel</b><small>#3C5560</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#E2704F</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#1E2A32</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A6AEAF</small></li>
+  </ul>
+</article>
+<article class="palette field" style="--ink:#F7F5F1;--paper:#6E2B22;--second:#93513F;--sun:#E5C27C;--sun-hi:#EFD9AE;--sun-mid:#B79B63;--sun-lo:#8E784D;--muted:#C0AAA4;--tag:#1B1D1F;--bar:#F7F5F1;--bar-text:#6E2B22" data-name="Brick & Salt">
+  <div class="p-head">
+    <span class="p-num">27</span>
+    <div><h3>Brick & Salt</h3><p>Terracotta field — a market colour, not a tech one. Salt type.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Brick & Salt"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Salt</b><small>#F7F5F1</small></li>
+    <li><i style="background:var(--second)"></i><b>Brick</b><small>#93513F</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#E5C27C</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#6E2B22</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#C0AAA4</small></li>
+  </ul>
+</article>
+<article class="palette field" style="--ink:#5C1F3D;--paper:#F4F1F3;--second:#8C3A5C;--sun:#D26C8A;--sun-hi:#E3A4B6;--sun-mid:#A8566E;--sun-lo:#824356;--muted:#7A6A72;--tag:#1B1D1F;--bar:#5C1F3D;--bar-text:#F4F1F3" data-name="Mulberry on Chalk">
+  <div class="p-head">
+    <span class="p-num">28</span>
+    <div><h3>Mulberry on Chalk</h3><p>The mulberry idea on a light page, if the field feels too heavy for the app.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Mulberry on Chalk"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Mulberry</b><small>#5C1F3D</small></li>
+    <li><i style="background:var(--second)"></i><b>Rose</b><small>#8C3A5C</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D26C8A</small></li>
+    <li><i style="background:var(--paper)"></i><b>Shell</b><small>#F4F1F3</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#7A6A72</small></li>
+  </ul>
+</article>
+<article class="palette field" style="--ink:#1B2C63;--paper:#F5F6F3;--second:#2F4E9C;--sun:#D9A441;--sun-hi:#E7C789;--sun-mid:#AE8334;--sun-lo:#876628;--muted:#6C7488;--tag:#1B1D1F;--bar:#1B2C63;--bar-text:#F5F6F3" data-name="Cobalt on Chalk">
+  <div class="p-head">
+    <span class="p-num">29</span>
+    <div><h3>Cobalt on Chalk</h3><p>Cobalt as ink rather than field: the latest, cleanest way to leave green.</p></div>
+    <div class="p-meta"><span class="ratio" data-ratio>—</span></div>
+  </div>
+  <div class="p-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Cobalt on Chalk"><use href="#mark-daybreak" data-use/></svg></div>
+  <div class="p-invert">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak" data-use/></svg>
+    <span class="pill">Pass</span>
+  </div>
+  <div class="p-applied">
+    <button class="p-btn">See the market</button>
+    <button class="p-btn ghost">Save</button>
+    <span class="p-tag">10% off</span>
+    <span class="p-link">All deals</span>
+  </div>
+  <ul class="p-swatches">
+    <li><i style="background:var(--ink)"></i><b>Cobalt</b><small>#1B2C63</small></li>
+    <li><i style="background:var(--second)"></i><b>Blue</b><small>#2F4E9C</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D9A441</small></li>
+    <li><i style="background:var(--paper)"></i><b>Chalk</b><small>#F5F6F3</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#6C7488</small></li>
+  </ul>
+</article>
+  </div>
+
+  <section class="lights" aria-labelledby="lights-head">
+    <h2 id="lights-head">Light without cream.</h2>
+    <p class="lights-note">Six replacements for cream, each shown on the Night Sea field and as a card panel. <b>Chalk</b> is the default and the closest in feel to today's paper without the beige; <b>salt</b> and <b>stone</b> are the neutral fallbacks; <b>sea glass</b> and <b>celadon</b> keep a little green; <b>white</b> is what cards and store listings will be anyway. Pick one light and the field group can run the whole app.</p>
+    <div class="light-grid">
+      <div class="light" style="--tone:#F7F8F3">
+        <div class="light-head"><b>Chalk</b><small>#F7F8F3</small></div>
+        <div class="light-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local"><use href="#mark-daybreak" data-use/></svg></div>
+        <div class="light-card"><b>Courtyard Saturday Market</b><span>Sat, Dec 12 · 9 am–1 pm</span><em>The default. Clean, a touch warm.</em></div>
+      </div>
+      <div class="light" style="--tone:#F2F4EE">
+        <div class="light-head"><b>Salt</b><small>#F2F4EE</small></div>
+        <div class="light-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local"><use href="#mark-daybreak" data-use/></svg></div>
+        <div class="light-card"><b>Courtyard Saturday Market</b><span>Sat, Dec 12 · 9 am–1 pm</span><em>A hair cooler and greyer than chalk.</em></div>
+      </div>
+      <div class="light" style="--tone:#E8E8E3">
+        <div class="light-head"><b>Stone</b><small>#E8E8E3</small></div>
+        <div class="light-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local"><use href="#mark-daybreak" data-use/></svg></div>
+        <div class="light-card"><b>Courtyard Saturday Market</b><span>Sat, Dec 12 · 9 am–1 pm</span><em>Neutral fallback if white feels clinical.</em></div>
+      </div>
+      <div class="light" style="--tone:#DDE8DF">
+        <div class="light-head"><b>Sea Glass</b><small>#DDE8DF</small></div>
+        <div class="light-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local"><use href="#mark-daybreak" data-use/></svg></div>
+        <div class="light-card"><b>Courtyard Saturday Market</b><span>Sat, Dec 12 · 9 am–1 pm</span><em>Keeps a little green in the page.</em></div>
+      </div>
+      <div class="light" style="--tone:#CFE0D6">
+        <div class="light-head"><b>Celadon</b><small>#CFE0D6</small></div>
+        <div class="light-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local"><use href="#mark-daybreak" data-use/></svg></div>
+        <div class="light-card"><b>Courtyard Saturday Market</b><span>Sat, Dec 12 · 9 am–1 pm</span><em>The most colour of the lights.</em></div>
+      </div>
+      <div class="light" style="--tone:#FFFFFF">
+        <div class="light-head"><b>White</b><small>#FFFFFF</small></div>
+        <div class="light-mark"><svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local"><use href="#mark-daybreak" data-use/></svg></div>
+        <div class="light-card"><b>Courtyard Saturday Market</b><span>Sat, Dec 12 · 9 am–1 pm</span><em>What cards and store listings will be anyway.</em></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="inuse" aria-labelledby="inuse-head">
+    <h2 id="inuse-head">In use: two greens and two ways out of it.</h2>
+    <p class="inuse-note">The same phone homepage and market poster for the four strongest candidates, so they can be judged as a product and not as swatches. In every block the accent is cut back to one moment — the sun in the mark and a dot on the poster; buttons, tags and the active tab stay chalk, so the light never competes with the field. The phone carries the four-tab direction: Discover, Market, Deals, Profile.</p>
+<div class="ip" style="--paper:#10343A;--ink:#EFE7D6;--card:#FAFBF7;--sun:#D8A25C;--sun-hi:#E7C59A;--sun-mid:#AD824A;--sun-lo:#866439">
+  <div class="ip-head"><h3>Night Sea</h3><span>Field · warm off-white type · sand used only in the sun</span></div>
+  <div class="ip-row">
+    <div class="surface phone">
+      <div class="ph-head">
+        <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local"><use href="#mark-daybreak" data-use/></svg>
+        <span class="ph-city">Fort Myers</span>
+      </div>
+      <div class="ph-body">
+        <p class="ph-kicker">This week</p>
+        <h4 class="ph-title">What's on in Fort Myers</h4>
+        <p class="ph-sub">Markets to walk, deals from the shops around them.</p>
+        <div class="ph-card" style="color:#1b1d1f">
+          <img src="assets/market.jpg" alt="Clothes on wooden hangers at an outdoor market">
+          <div class="ph-card-text">
+            <p class="ph-kicker">Next market</p>
+            <b>Courtyard Saturday Market</b>
+            <span>Sat, Dec 12 · 9 am–1 pm<br>Courtyard Square</span>
+            <span class="ph-btn">See the market</span>
+          </div>
+        </div>
+        <p class="ph-kicker ph-sec">Deals near you</p>
+        <div class="ph-row">
+          <img src="assets/vendor.jpg" alt="">
+          <span><b>10% off brewed coffee</b><small>Corner Cup · 0.4 mi</small></span>
+          <em style="color:#1b1d1f">Save</em>
+        </div>
+        <div class="ph-row">
+          <img src="assets/vendor.jpg" alt="">
+          <span><b>Half-price glazing night</b><small>Calusa Clay Studio</small></span>
+          <em style="color:#1b1d1f">Pass</em>
+        </div>
+      </div>
+      <div class="ph-tabs"><span class="on">Discover</span><span>Market</span><span>Deals</span><span>Profile</span></div>
+    </div>
+    <div class="surface poster">
+      <div class="po-top">
+        <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local"><use href="#mark-daybreak" data-use/></svg>
+        <span>Fort Myers<br>edition</span>
+      </div>
+      <div class="po-mid">
+        <p class="po-kicker">Weekend market</p>
+        <h4 class="po-title">Courtyard<br>Saturday<br>Market</h4>
+        <p class="po-when">Sat, Dec 12 · 9 am–1 pm<br>Courtyard Square, Fort Myers</p>
+      </div>
+      <div class="po-photo"><img src="assets/vendor.jpg" alt="A vendor carrying brightly coloured textiles at a market"></div>
+      <div class="po-foot"><span>Free entry · 34 makers</span><span class="po-sun" aria-hidden="true"></span></div>
+    </div>
+  </div>
+</div>
+<div class="ip" style="--paper:#143A2C;--ink:#F7EFDF;--card:#FAFBF7;--sun:#D6C34F;--sun-hi:#E6DA92;--sun-mid:#AB9C3F;--sun-lo:#857931">
+  <div class="ip-head"><h3>Evergreen & Citrus</h3><span>Field · warm off-white type · citron used only in the sun</span></div>
+  <div class="ip-row">
+    <div class="surface phone">
+      <div class="ph-head">
+        <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local"><use href="#mark-daybreak" data-use/></svg>
+        <span class="ph-city">Fort Myers</span>
+      </div>
+      <div class="ph-body">
+        <p class="ph-kicker">This week</p>
+        <h4 class="ph-title">What's on in Fort Myers</h4>
+        <p class="ph-sub">Markets to walk, deals from the shops around them.</p>
+        <div class="ph-card" style="color:#1b1d1f">
+          <img src="assets/market.jpg" alt="Clothes on wooden hangers at an outdoor market">
+          <div class="ph-card-text">
+            <p class="ph-kicker">Next market</p>
+            <b>Courtyard Saturday Market</b>
+            <span>Sat, Dec 12 · 9 am–1 pm<br>Courtyard Square</span>
+            <span class="ph-btn">See the market</span>
+          </div>
+        </div>
+        <p class="ph-kicker ph-sec">Deals near you</p>
+        <div class="ph-row">
+          <img src="assets/vendor.jpg" alt="">
+          <span><b>10% off brewed coffee</b><small>Corner Cup · 0.4 mi</small></span>
+          <em style="color:#1b1d1f">Save</em>
+        </div>
+        <div class="ph-row">
+          <img src="assets/vendor.jpg" alt="">
+          <span><b>Half-price glazing night</b><small>Calusa Clay Studio</small></span>
+          <em style="color:#1b1d1f">Pass</em>
+        </div>
+      </div>
+      <div class="ph-tabs"><span class="on">Discover</span><span>Market</span><span>Deals</span><span>Profile</span></div>
+    </div>
+    <div class="surface poster">
+      <div class="po-top">
+        <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local"><use href="#mark-daybreak" data-use/></svg>
+        <span>Fort Myers<br>edition</span>
+      </div>
+      <div class="po-mid">
+        <p class="po-kicker">Weekend market</p>
+        <h4 class="po-title">Courtyard<br>Saturday<br>Market</h4>
+        <p class="po-when">Sat, Dec 12 · 9 am–1 pm<br>Courtyard Square, Fort Myers</p>
+      </div>
+      <div class="po-photo"><img src="assets/vendor.jpg" alt="A vendor carrying brightly coloured textiles at a market"></div>
+      <div class="po-foot"><span>Free entry · 34 makers</span><span class="po-sun" aria-hidden="true"></span></div>
+    </div>
+  </div>
+</div>
+<div class="ip" style="--paper:#16295C;--ink:#F3F4F1;--card:#FAFBF7;--sun:#D9A441;--sun-hi:#E7C789;--sun-mid:#AE8334;--sun-lo:#876628">
+  <div class="ip-head"><h3>Civic Cobalt</h3><span>Field · chalk type · amber used only in the sun</span></div>
+  <div class="ip-row">
+    <div class="surface phone">
+      <div class="ph-head">
+        <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local"><use href="#mark-daybreak" data-use/></svg>
+        <span class="ph-city">Fort Myers</span>
+      </div>
+      <div class="ph-body">
+        <p class="ph-kicker">This week</p>
+        <h4 class="ph-title">What's on in Fort Myers</h4>
+        <p class="ph-sub">Markets to walk, deals from the shops around them.</p>
+        <div class="ph-card" style="color:#1b1d1f">
+          <img src="assets/market.jpg" alt="Clothes on wooden hangers at an outdoor market">
+          <div class="ph-card-text">
+            <p class="ph-kicker">Next market</p>
+            <b>Courtyard Saturday Market</b>
+            <span>Sat, Dec 12 · 9 am–1 pm<br>Courtyard Square</span>
+            <span class="ph-btn">See the market</span>
+          </div>
+        </div>
+        <p class="ph-kicker ph-sec">Deals near you</p>
+        <div class="ph-row">
+          <img src="assets/vendor.jpg" alt="">
+          <span><b>10% off brewed coffee</b><small>Corner Cup · 0.4 mi</small></span>
+          <em style="color:#1b1d1f">Save</em>
+        </div>
+        <div class="ph-row">
+          <img src="assets/vendor.jpg" alt="">
+          <span><b>Half-price glazing night</b><small>Calusa Clay Studio</small></span>
+          <em style="color:#1b1d1f">Pass</em>
+        </div>
+      </div>
+      <div class="ph-tabs"><span class="on">Discover</span><span>Market</span><span>Deals</span><span>Profile</span></div>
+    </div>
+    <div class="surface poster">
+      <div class="po-top">
+        <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local"><use href="#mark-daybreak" data-use/></svg>
+        <span>Fort Myers<br>edition</span>
+      </div>
+      <div class="po-mid">
+        <p class="po-kicker">Weekend market</p>
+        <h4 class="po-title">Courtyard<br>Saturday<br>Market</h4>
+        <p class="po-when">Sat, Dec 12 · 9 am–1 pm<br>Courtyard Square, Fort Myers</p>
+      </div>
+      <div class="po-photo"><img src="assets/vendor.jpg" alt="A vendor carrying brightly coloured textiles at a market"></div>
+      <div class="po-foot"><span>Free entry · 34 makers</span><span class="po-sun" aria-hidden="true"></span></div>
+    </div>
+  </div>
+</div>
+<div class="ip" style="--paper:#141414;--ink:#F5F5F2;--card:#FAFBF7;--sun:#E9A13B;--sun-hi:#F1C585;--sun-mid:#BA812F;--sun-lo:#906425">
+  <div class="ip-head"><h3>Ink & Marigold</h3><span>Black field · chalk type · no brand hue</span></div>
+  <div class="ip-row">
+    <div class="surface phone">
+      <div class="ph-head">
+        <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local"><use href="#mark-daybreak" data-use/></svg>
+        <span class="ph-city">Fort Myers</span>
+      </div>
+      <div class="ph-body">
+        <p class="ph-kicker">This week</p>
+        <h4 class="ph-title">What's on in Fort Myers</h4>
+        <p class="ph-sub">Markets to walk, deals from the shops around them.</p>
+        <div class="ph-card" style="color:#1b1d1f">
+          <img src="assets/market.jpg" alt="Clothes on wooden hangers at an outdoor market">
+          <div class="ph-card-text">
+            <p class="ph-kicker">Next market</p>
+            <b>Courtyard Saturday Market</b>
+            <span>Sat, Dec 12 · 9 am–1 pm<br>Courtyard Square</span>
+            <span class="ph-btn">See the market</span>
+          </div>
+        </div>
+        <p class="ph-kicker ph-sec">Deals near you</p>
+        <div class="ph-row">
+          <img src="assets/vendor.jpg" alt="">
+          <span><b>10% off brewed coffee</b><small>Corner Cup · 0.4 mi</small></span>
+          <em style="color:#1b1d1f">Save</em>
+        </div>
+        <div class="ph-row">
+          <img src="assets/vendor.jpg" alt="">
+          <span><b>Half-price glazing night</b><small>Calusa Clay Studio</small></span>
+          <em style="color:#1b1d1f">Pass</em>
+        </div>
+      </div>
+      <div class="ph-tabs"><span class="on">Discover</span><span>Market</span><span>Deals</span><span>Profile</span></div>
+    </div>
+    <div class="surface poster">
+      <div class="po-top">
+        <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local"><use href="#mark-daybreak" data-use/></svg>
+        <span>Fort Myers<br>edition</span>
+      </div>
+      <div class="po-mid">
+        <p class="po-kicker">Weekend market</p>
+        <h4 class="po-title">Courtyard<br>Saturday<br>Market</h4>
+        <p class="po-when">Sat, Dec 12 · 9 am–1 pm<br>Courtyard Square, Fort Myers</p>
+      </div>
+      <div class="po-photo"><img src="assets/vendor.jpg" alt="A vendor carrying brightly coloured textiles at a market"></div>
+      <div class="po-foot"><span>Free entry · 34 makers</span><span class="po-sun" aria-hidden="true"></span></div>
+    </div>
+  </div>
+</div>
+  </section>
+
+  <section class="notes">
+    <h2>What this pass is testing</h2>
+    <ul>
+      <li><b>Green was not the problem; the wash was.</b> Card 0 is the shipped app on the same card as the rest — one mid-green on cream. Every field here gives green (or its replacement) a job it can hold: a surface to sit on, or lettering with weight. That is the difference Ashlee is feeling, in a form she can point at.</li>
+      <li><b>Cream is optional.</b> Six cool lights, one warm off-white (kept only because you picked it twice). If the picks still work on chalk, the cream can go entirely and the beige debate ends.</li>
+      <li><b>One accent, always.</b> Each palette has a single sun; the four tones in the mark are shades of it. Scattered accent colours are the other half of why the current look feels busy.</li>
+      <li><b>Contrast is printed, not asserted.</b> Every card shows its lettering-to-surface ratio and the chip's accent-to-text ratio. All of them clear 7:1 for text and 4.5:1 for the chip, so none of this is only a mood board.</li>
+    </ul>
+    <h2>Three questions for Ashlee</h2>
+    <ul>
+      <li><b>Dark or light?</b> When she pictures Rise Local in three years, is the page a field with light type, or paper with dark type? That single answer removes half this board.</li>
+      <li><b>What should the accent do?</b> Keep a warm sun (sand, brass, amber) or move to citrus, clay or rose? It is the one place a second colour is allowed.</li>
+      <li><b>If green goes, what replaces it?</b> Cobalt, mulberry, oxblood, black, or nothing at all — and does the answer still feel like a Southwest Florida market rather than a fintech app?</li>
+    </ul>
+  </section>
+
+  <footer class="review-foot">Fort Myers edition <span>Fictional listings · Dec 2, 2026 · Colour only; mark, type and layout unchanged from Draft 1 · 29 palettes</span></footer>
+</main>
+
+<script>
+const root = document.documentElement;
+
+function setMark(value) {
+  root.dataset.mark = value;
+  for (const b of document.querySelectorAll("[data-mark]")) b.setAttribute("aria-pressed", String(b.dataset.mark === value));
+  for (const use of document.querySelectorAll("use[data-use]")) use.setAttribute("href", "#mark-" + value);
+}
+
+function parseRGB(s) {
+  return s.match(/[\d.]+/g).map(Number).slice(0, 3);
+}
+
+function lum(rgb) {
+  const [r, g, b] = rgb.map((v) => {
+    v /= 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function ratio(a, b) {
+  const l1 = lum(a);
+  const l2 = lum(b);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+
+function label() {
+  for (const card of document.querySelectorAll(".palette")) {
+    const mark = card.querySelector(".p-mark");
+    const tag = card.querySelector(".p-tag");
+    const style = getComputedStyle(mark);
+    const text = ratio(parseRGB(style.backgroundColor), parseRGB(style.color));
+    const chip = ratio(parseRGB(getComputedStyle(tag).backgroundColor), parseRGB(getComputedStyle(tag).color));
+    card.querySelector("[data-ratio]").textContent = text.toFixed(1) + ":1 · chip " + chip.toFixed(1);
+  }
+}
+
+for (const b of document.querySelectorAll("[data-mark]")) b.addEventListener("click", () => setMark(b.dataset.mark));
+label();
+</script>
+</body>
+</html>

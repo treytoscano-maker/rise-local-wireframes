@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-type="neutral">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rise Local · Stylised maps, five ways</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,400&family=Public+Sans:ital,wght@0,300..700;1,400&family=Source+Sans+3:ital,wght@0,300..700;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="web.css?v=12">
+<style>
+  .map-board { max-width: 1320px; margin: 0 auto; padding: 34px 40px 46px }
+  .map-intro { padding-bottom: 24px }
+  .map-intro h1 { font-size: clamp(30px, 4vw, 46px); line-height: 1.03; letter-spacing: -0.045em; font-weight: 700; max-width: 18em }
+  .map-intro .premise { margin-top: 14px; max-width: 74ch; font-size: 15.5px; line-height: 1.55; color: var(--ink-2) }
+  .map-intro .hint { margin-top: 14px; font-size: 12.5px; color: var(--muted) }
+
+  .set { display: flex; flex-wrap: wrap; gap: 30px; padding-top: 26px; border-top: 1px solid var(--board-line) }
+  .panel { width: 350px; max-width: 100% }
+  .panel h2 { font-size: 16px; letter-spacing: -0.02em }
+  .panel h2 span { font: 600 11.5px/1 var(--mono); color: var(--muted); margin-right: 8px }
+  .panel .note { margin-top: 7px; font-size: 12.5px; line-height: 1.5; color: var(--muted); min-height: 3.6em }
+  .canvas { margin-top: 12px; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--paper) }
+  .canvas svg { display: block; width: 100%; height: auto }
+  .panel .use { margin-top: 9px; font-size: 11.5px; line-height: 1.45; color: var(--muted) }
+  .panel .use b { color: var(--ink-2); font-weight: 600 }
+
+  .close-note { margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--board-line) }
+  .close-note h2 { font-size: 22px; letter-spacing: -0.03em }
+  .close-note p { margin-top: 10px; max-width: 86ch; font-size: 13.5px; line-height: 1.6; color: var(--ink-2) }
+  .close-note b { color: var(--ink); font-weight: 600 }
+
+  @media (max-width: 900px) {
+    .map-board { padding: 26px 22px 36px }
+    .panel { width: 100% }
+  }
+</style>
+</head>
+<body>
+
+<header class="review-bar">
+  <span class="project">Rise Local <span>/</span> Web wireframes <span>/</span> Stylised map study</span>
+  <div class="switches">
+    <a class="link" href="index.html">Back to the website board</a>
+  </div>
+</header>
+
+<main class="map-board">
+  <div class="map-intro">
+    <p class="kicker">Study · not applied anywhere</p>
+    <h1>Stylised maps, five ways.</h1>
+    <p class="premise">Ashlee wants a map with some style to it. Today the boards draw a hatched block with numbered pins, which is honest but anonymous. These are five directions for the same fictional patch of Fort Myers — the Caloosahatchee, the grid around it and four markets — so the difference is the drawing and not the city. Each is drawn at the panel's real size, 350 × 300, which is what the markets page gives the map beside the 670px list.</p>
+    <p class="hint">Static SVG, no tile provider and no key. Whatever is picked would sit inside this same panel, so the market list, the rail and the search field would not move.</p>
+  </div>
+
+  <section class="set">
+    <div class="panel">
+      <h2><span>01</span>As it is</h2>
+      <p class="note">The placeholder on the board now: a hatched block with the numbered pins over it. Says “map goes here” and nothing else.</p>
+      <div class="canvas">
+        <svg viewBox="0 0 350 300" role="img" aria-label="Current placeholder: hatched block with four numbered pins">
+          <defs>
+            <pattern id="hatch-a" width="7" height="7" patternTransform="rotate(-45)" patternUnits="userSpaceOnUse">
+              <rect width="7" height="7" fill="#e6e8e7"/>
+              <line x1="0" y1="0" x2="0" y2="7" stroke="rgba(27,29,31,0.10)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="350" height="300" fill="url(#hatch-a)"/>
+          <g font-family="Source Sans 3, sans-serif" font-size="11" font-weight="600">
+            <g><circle cx="120" cy="74" r="12" fill="#1b1d1f" stroke="#fff" stroke-width="2"/><text x="120" y="78" text-anchor="middle" fill="#fff">1</text></g>
+            <g><circle cx="228" cy="126" r="12" fill="#fff" stroke="#1b1d1f" stroke-width="2"/><text x="228" y="130" text-anchor="middle" fill="#1b1d1f">2</text></g>
+            <g><circle cx="152" cy="196" r="12" fill="#1b1d1f" stroke="#fff" stroke-width="2"/><text x="152" y="200" text-anchor="middle" fill="#fff">3</text></g>
+            <g><circle cx="296" cy="248" r="12" fill="#1b1d1f" stroke="#fff" stroke-width="2"/><text x="296" y="252" text-anchor="middle" fill="#fff">4</text></g>
+          </g>
+        </svg>
+      </div>
+      <p class="use"><b>Cost:</b> zero. <b>Problem:</b> reads as a missing asset, not a design.</p>
+    </div>
+
+    <div class="panel">
+      <h2><span>02</span>Contour</h2>
+      <p class="note">Topographic hairlines over paper, the river as one soft shape, pins as ink dots with a paper ring. It picks up the Contour mark the project already owns.</p>
+      <div class="canvas">
+        <svg viewBox="0 0 350 300" role="img" aria-label="Contour map: topographic hairlines, soft river shape, numbered pins">
+          <rect width="350" height="300" fill="#fff"/>
+          <g fill="none" stroke="rgba(27,29,31,0.30)" stroke-width="0.8">
+            <path d="M96 118c18-30 62-42 96-24s44 62 18 84-72 18-96-10-36-20-18-50z"/>
+            <path d="M104 120c16-24 54-34 82-19s37 51 15 69-60 15-80-8-31-17-17-42z"/>
+            <path d="M113 123c13-18 45-26 68-14s30 39 12 53-49 11-65-6-25-13-15-33z"/>
+            <path d="M122 126c10-12 36-17 53-9s23 26 9 36-38 7-50-4-19-9-12-23z"/>
+            <path d="M262 208c14-22 46-30 70-16s33 46 14 62-53 14-70-6-26-18-14-40z"/>
+            <path d="M270 212c11-16 37-22 55-12s26 35 11 46-41 10-55-5-20-13-11-29z"/>
+            <path d="M24 246c12-18 38-25 58-14s27 38 12 51-45 12-59-5-22-15-11-32z"/>
+          </g>
+          <path d="M0 210c46-6 74 6 112 2s58-14 92-10 52-2 74 4 44-4 72 0v94H0z" fill="#eef0ef"/>
+          <path d="M0 210c46-6 74 6 112 2s58-14 92-10 52-2 74 4 44-4 72 0" fill="none" stroke="rgba(27,29,31,0.55)" stroke-width="1"/>
+          <g fill="none" stroke="rgba(27,29,31,0.16)" stroke-width="0.8">
+            <path d="M8 224c40-5 66 5 100 2s52-12 82-9 48-2 66 3 34-3 60 0"/>
+            <path d="M14 240c38-4 64 4 96 2s50-11 78-8 46-2 64 3 34-3 58 0"/>
+            <path d="M20 258c36-4 62 4 92 2s48-10 74-8 44-2 62 3 34-3 56 0"/>
+            <path d="M26 276c34-3 58 3 86 2s46-9 70-7 42-2 60 3 34-3 54 0"/>
+          </g>
+          <circle cx="196" cy="196" r="4" fill="none" stroke="rgba(27,29,31,0.5)" stroke-width="1"/>
+          <g font-family="Source Sans 3, sans-serif" font-size="11" font-weight="600">
+            <g><circle cx="120" cy="74" r="11" fill="#1b1d1f" stroke="#fff" stroke-width="3"/><text x="120" y="78" text-anchor="middle" fill="#fff">1</text></g>
+            <g><circle cx="228" cy="126" r="11" fill="#fff" stroke="#1b1d1f" stroke-width="2"/><text x="228" y="130" text-anchor="middle" fill="#1b1d1f">2</text></g>
+            <g><circle cx="152" cy="196" r="11" fill="#1b1d1f" stroke="#fff" stroke-width="3"/><text x="152" y="200" text-anchor="middle" fill="#fff">3</text></g>
+            <g><circle cx="296" cy="248" r="11" fill="#1b1d1f" stroke="#fff" stroke-width="3"/><text x="296" y="252" text-anchor="middle" fill="#fff">4</text></g>
+          </g>
+          <text x="336" y="214" text-anchor="end" font-family="Source Sans 3, sans-serif" font-size="8.5" letter-spacing="0.14em" fill="#72777a">CALOOSAHATCHEE</text>
+        </svg>
+      </div>
+      <p class="use"><b>Best behind:</b> a list. Quiet, recognisably a place, still costs nothing to draw.</p>
+    </div>
+
+    <div class="panel">
+      <h2><span>03</span>Plat</h2>
+      <p class="note">A city plate: blocks in wash, streets left as paper, street names set small, the river ruled. The most “Fort Myers” of the five.</p>
+      <div class="canvas">
+        <svg viewBox="0 0 350 300" role="img" aria-label="Plat map: blocks, street grid, named streets and a ruled river">
+          <rect width="350" height="300" fill="#fff"/>
+          <g fill="#f2f3f2" stroke="rgba(27,29,31,0.16)" stroke-width="0.8">
+            <rect x="92" y="14" width="48" height="36"/><rect x="150" y="14" width="48" height="36"/><rect x="208" y="14" width="48" height="36"/><rect x="266" y="14" width="66" height="36"/>
+            <rect x="92" y="60" width="48" height="38"/><rect x="150" y="60" width="48" height="38"/><rect x="208" y="60" width="48" height="38"/><rect x="266" y="60" width="66" height="38"/>
+            <rect x="92" y="108" width="48" height="38"/><rect x="150" y="108" width="48" height="38"/><rect x="208" y="108" width="48" height="38"/><rect x="266" y="108" width="66" height="38"/>
+            <rect x="92" y="156" width="48" height="26"/><rect x="150" y="156" width="48" height="26"/><rect x="208" y="156" width="48" height="26"/><rect x="266" y="156" width="66" height="26"/>
+            <rect x="92" y="232" width="48" height="46"/><rect x="150" y="232" width="48" height="46"/><rect x="208" y="232" width="48" height="46"/><rect x="266" y="232" width="66" height="46"/>
+          </g>
+          <rect x="208" y="60" width="48" height="38" fill="#e6e8e7"/>
+          <path d="M226 70h14v14h-14z" fill="none" stroke="rgba(27,29,31,0.35)" stroke-width="1"/>
+          <g fill="#dfe3e2">
+            <path d="M0 0h88v250H0z"/>
+            <path d="M0 188h350v34H0z"/>
+          </g>
+          <g fill="none" stroke="rgba(27,29,31,0.22)" stroke-width="0.8">
+            <path d="M0 196h350M0 206h350M0 216h350"/>
+            <path d="M14 12v228M36 12v228M58 12v228"/>
+            <path d="M12 30h78M12 76h78M12 124h78M12 172h78M12 228h78M12 276h78"/>
+          </g>
+          <path d="M88 0v250" stroke="rgba(27,29,31,0.45)" stroke-width="1"/>
+          <path d="M0 188h350M0 222h350" stroke="rgba(27,29,31,0.45)" stroke-width="1"/>
+          <g font-family="Source Sans 3, sans-serif" font-size="7" letter-spacing="0.12em" fill="#72777a">
+            <text x="96" y="10" transform="rotate(-90 96 10)">MCGREGOR BLVD</text>
+            <text x="240" y="204">CALOOSAHATCHEE RIVER</text>
+            <text x="6" y="270" transform="rotate(-90 6 270)">FIRST ST</text>
+          </g>
+          <g font-family="Source Sans 3, sans-serif" font-size="11" font-weight="600">
+            <g><circle cx="120" cy="74" r="11" fill="#1b1d1f" stroke="#fff" stroke-width="3"/><text x="120" y="78" text-anchor="middle" fill="#fff">1</text></g>
+            <g><circle cx="232" cy="79" r="11" fill="#fff" stroke="#1b1d1f" stroke-width="2"/><text x="232" y="83" text-anchor="middle" fill="#1b1d1f">2</text></g>
+            <g><circle cx="152" cy="196" r="11" fill="#1b1d1f" stroke="#fff" stroke-width="3"/><text x="152" y="200" text-anchor="middle" fill="#fff">3</text></g>
+            <g><circle cx="296" cy="248" r="11" fill="#1b1d1f" stroke="#fff" stroke-width="3"/><text x="296" y="252" text-anchor="middle" fill="#fff">4</text></g>
+          </g>
+        </svg>
+      </div>
+      <p class="use"><b>Best when:</b> the map is the thing being read, as on a market page — busiest beside a list.</p>
+    </div>
+
+    <div class="panel">
+      <h2><span>04</span>Ink field</h2>
+      <p class="note">The deep-green field with chalk hairlines and inverted pins. Same drawing as Contour, turned over, so it belongs with Night Sea and the Evergreen field palettes.</p>
+      <div class="canvas">
+        <svg viewBox="0 0 350 300" role="img" aria-label="Ink field map: dark green ground, chalk hairlines, light pins">
+          <rect width="350" height="300" fill="#143a2c"/>
+          <g fill="none" stroke="rgba(247,248,243,0.22)" stroke-width="0.8">
+            <path d="M96 118c18-30 62-42 96-24s44 62 18 84-72 18-96-10-36-20-18-50z"/>
+            <path d="M104 120c16-24 54-34 82-19s37 51 15 69-60 15-80-8-31-17-17-42z"/>
+            <path d="M113 123c13-18 45-26 68-14s30 39 12 53-49 11-65-6-25-13-15-33z"/>
+            <path d="M262 208c14-22 46-30 70-16s33 46 14 62-53 14-70-6-26-18-14-40z"/>
+            <path d="M270 212c11-16 37-22 55-12s26 35 11 46-41 10-55-5-20-13-11-29z"/>
+          </g>
+          <g fill="none" stroke="rgba(247,248,243,0.10)" stroke-width="0.8">
+            <path d="M92 14v268M150 14v268M208 14v268M266 14v268"/>
+            <path d="M92 50h240M92 98h240M92 146h240M92 182h240"/>
+          </g>
+          <path d="M0 206c46-6 74 6 112 2s58-14 92-10 52-2 74 4 44-4 72 0v98H0z" fill="#0f2b21"/>
+          <path d="M0 206c46-6 74 6 112 2s58-14 92-10 52-2 74 4 44-4 72 0" fill="none" stroke="rgba(247,248,243,0.38)" stroke-width="1"/>
+          <g fill="none" stroke="rgba(247,248,243,0.14)" stroke-width="0.8">
+            <path d="M8 222c40-5 66 5 100 2s52-12 82-9 48-2 66 3 34-3 60 0"/>
+            <path d="M14 240c38-4 64 4 96 2s50-11 78-8 46-2 64 3 34-3 58 0"/>
+            <path d="M20 260c36-4 62 4 92 2s48-10 74-8 44-2 62 3 34-3 56 0"/>
+            <path d="M26 278c34-3 58 3 86 2s46-9 70-7 42-2 60 3 34-3 54 0"/>
+          </g>
+          <g font-family="Source Sans 3, sans-serif" font-size="11" font-weight="600">
+            <g><circle cx="120" cy="74" r="11" fill="#f7f8f3" stroke="#143a2c" stroke-width="3"/><text x="120" y="78" text-anchor="middle" fill="#143a2c">1</text></g>
+            <g><circle cx="228" cy="126" r="11" fill="#143a2c" stroke="#f7f8f3" stroke-width="2"/><text x="228" y="130" text-anchor="middle" fill="#f7f8f3">2</text></g>
+            <g><circle cx="152" cy="196" r="11" fill="#f7f8f3" stroke="#143a2c" stroke-width="3"/><text x="152" y="200" text-anchor="middle" fill="#143a2c">3</text></g>
+            <g><circle cx="296" cy="248" r="11" fill="#f7f8f3" stroke="#143a2c" stroke-width="3"/><text x="296" y="252" text-anchor="middle" fill="#143a2c">4</text></g>
+          </g>
+        </svg>
+      </div>
+      <p class="use"><b>Best with:</b> a green field — the map becomes the darkest roomy shape on the page.</p>
+    </div>
+
+    <div class="panel">
+      <h2><span>05</span>Cut paper</h2>
+      <p class="note">Flat shapes only: ink water, wash blocks, no hairlines at all. Reads at a glance and survives a phone, where contour lines turn to grey mush.</p>
+      <div class="canvas">
+        <svg viewBox="0 0 350 300" role="img" aria-label="Cut-paper map: flat ink water and wash blocks, no hairlines">
+          <rect width="350" height="300" fill="#fff"/>
+          <g fill="#e6e8e7">
+            <rect x="92" y="14" width="48" height="36"/><rect x="150" y="14" width="48" height="36"/><rect x="208" y="14" width="48" height="36"/><rect x="266" y="14" width="66" height="36"/>
+            <rect x="92" y="60" width="48" height="38"/><rect x="208" y="60" width="48" height="38"/><rect x="266" y="60" width="66" height="38"/>
+            <rect x="92" y="108" width="48" height="38"/><rect x="150" y="108" width="48" height="38"/><rect x="208" y="108" width="48" height="38"/><rect x="266" y="108" width="66" height="38"/>
+            <rect x="92" y="156" width="48" height="26"/><rect x="150" y="156" width="48" height="26"/><rect x="208" y="156" width="48" height="26"/><rect x="266" y="156" width="66" height="26"/>
+            <rect x="92" y="232" width="48" height="46"/><rect x="150" y="232" width="48" height="46"/><rect x="208" y="232" width="48" height="46"/><rect x="266" y="232" width="66" height="46"/>
+          </g>
+          <rect x="150" y="60" width="48" height="38" fill="#1b1d1f"/>
+          <g fill="#1b1d1f">
+            <path d="M0 0h74c-8 36 10 66 4 98s14 58 8 88 12 62 6 114H0z" fill="#dfe3e2"/>
+            <path d="M0 188h350v34H0z"/>
+          </g>
+          <g font-family="Source Sans 3, sans-serif" font-size="11" font-weight="600">
+            <g><circle cx="120" cy="74" r="11" fill="#1b1d1f" stroke="#fff" stroke-width="3"/><text x="120" y="78" text-anchor="middle" fill="#fff">1</text></g>
+            <g><circle cx="174" cy="80" r="11" fill="#fff" stroke="#1b1d1f" stroke-width="2"/><text x="174" y="84" text-anchor="middle" fill="#1b1d1f">2</text></g>
+            <g><circle cx="152" cy="196" r="11" fill="#fff" stroke="#1b1d1f" stroke-width="2"/><text x="152" y="200" text-anchor="middle" fill="#1b1d1f">3</text></g>
+            <g><circle cx="296" cy="248" r="11" fill="#1b1d1f" stroke="#fff" stroke-width="3"/><text x="296" y="252" text-anchor="middle" fill="#fff">4</text></g>
+          </g>
+        </svg>
+      </div>
+      <p class="use"><b>Best on:</b> a phone. Least detail, so pair it with the list rather than replacing it.</p>
+    </div>
+  </section>
+
+  <section class="close-note">
+    <h2>What I would take to Ashlee</h2>
+    <p><b>Contour as the default.</b> It is the only direction that puts a mark the project already owns — the contour line — inside the page, it stays quiet behind a list of markets, and it holds up in both the light and the green palettes without new tokens. <b>Ink field</b> is the same drawing for the dark palettes, so picking Contour effectively buys two looks for one drawing; <b>Cut paper</b> is the phone fallback when the contour lines get too fine to read at 210px tall. <b>Plat</b> is worth keeping for the market page, where the map is looked at rather than glanced past, but I would not put it beside the deals list.</p>
+    <p class="fine">All five are static SVG with no tile provider, API key or network call, so nothing here decides the real map vendor. If the map later becomes interactive, the pins already carry the numbers that keep their meaning without colour, and the frame stays 350 × 300 beside a 670px list. Nothing is applied to either board.</p>
+  </section>
+</main>
+</body>
+</html>

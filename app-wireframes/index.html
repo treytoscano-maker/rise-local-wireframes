@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en" data-device="phone" data-view="breakdown" data-skin="photo" data-palette="structure" data-type="neutral">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rise Local · App wireframes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,400&family=Public+Sans:ital,wght@0,300..700;1,400&family=Source+Sans+3:ital,wght@0,300..700;1,400;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="wireframe.css?v=25">
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-discover" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/></symbol>
+  <symbol id="i-market" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="1.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+  <symbol id="i-deal" viewBox="0 0 24 24"><path d="M12.7 3.5H20V10.8l-8.6 8.6a1.8 1.8 0 0 1-2.5 0l-5.3-5.3a1.8 1.8 0 0 1 0-2.5z"/><circle cx="16.6" cy="7.4" r="1.2"/></symbol>
+  <symbol id="i-profile" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.9 20.2c.7-3.5 3.5-5.6 7.1-5.6s6.4 2.1 7.1 5.6"/></symbol>
+  <symbol id="i-pass" viewBox="0 0 24 24"><path d="m12 3.8 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 10l5.9-.9z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.5 5 6.5 7-6.5 7"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 4.8 4.8"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 20.5s6-5.9 6-10.1A6 6 0 0 0 6 10.4c0 4.2 6 10.1 6 10.1z"/><circle cx="12" cy="10.2" r="2.1"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10.5 13.5 19 5M14.5 5H19v4.5M17.5 13.5V19a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 19V8.5A1.5 1.5 0 0 1 5.5 7H11"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 3C19.5 15.4 12 20 12 20z"/></symbol>
+</svg>
+
+<header class="review-bar">
+  <div class="bar-left">
+    <span class="project">Rise Local <span>/</span> App wireframes <span>/</span> Skinned</span>
+    <span class="studies">
+      <a class="jump" href="layout-studies.html?palette=night-sea" title="Alternative layouts for the business, market and deal screens">Detail pages →</a>
+      <a class="jump" href="main-studies.html?palette=night-sea" title="Alternative layouts for Discover, Markets and Deals">Main views →</a>
+    </span>
+  </div>
+  <div class="switches">
+    <div class="switch" role="group" aria-label="View">
+      <button data-view="breakdown" aria-pressed="true">Breakdown</button>
+      <button data-view="mobile-test" aria-pressed="false">Mobile test</button>
+      <button data-view="web-test" aria-pressed="false">Web test</button>
+    </div>
+    <div class="switch device-switch" role="group" aria-label="Wireframe size">
+      <button data-device="phone" aria-pressed="true">Phone</button>
+      <button data-device="desktop" aria-pressed="false">Desktop</button>
+    </div>
+    <div class="switch palette-switch" role="group" aria-label="Colour">
+      <button data-palette="structure" aria-pressed="true"><i class="dot" style="--dot:#ffffff; box-shadow: inset 0 0 0 1px #1b1d1f"></i>Structure</button>
+      <button data-palette="evergreen" aria-pressed="false"><i class="dot" style="--dot:#143a2c"></i>Evergreen</button>
+      <button data-palette="sea-island" aria-pressed="false"><i class="dot" style="--dot:#eff2ee"></i>Sea Island</button>
+      <button data-palette="island-pine" aria-pressed="false"><i class="dot" style="--dot:linear-gradient(135deg, #f7faf9 45%, #143a2c 45%)"></i>Island Pine</button>
+      <button data-palette="night-sea" aria-pressed="false"><i class="dot" style="--dot:#10343a"></i>Night Sea</button>
+      <button data-palette="pelican-ink" aria-pressed="false"><i class="dot" style="--dot:#0b2f2e"></i>Pelican Ink</button>
+      <button data-palette="basil-brick" aria-pressed="false"><i class="dot" style="--dot:#f4f5f1"></i>Basil &amp; Brick</button>
+    </div>
+    <div class="switch type-switch" role="group" aria-label="Type — four test settings, none chosen">
+      <button data-type="neutral" aria-pressed="true" title="Source Sans 3 throughout, as the board ships">Sans only</button>
+      <button data-type="georgia" aria-pressed="false" title="Georgia Italic + Source Sans 3">Georgia</button>
+      <button data-type="charter" aria-pressed="false" title="Charter Bold Italic + Public Sans">Charter</button>
+      <button data-type="cinzel" aria-pressed="false" title="Cinzel Bold + Inter">Cinzel</button>
+    </div>
+  </div>
+</header>
+
+<main class="board">
+  <div class="intro">
+    <h1>One shopper, start to counter.</h1>
+    <p class="premise">Nine screens follow someone from “what's on this weekend” to “show this at the counter.” The base is <b>Structure</b>: black-and-white layout with Ashlee's own market photography as the skin, so layout and flow can be reviewed apart from the identity work. Colour is a switch, not a rebuild: the five palettes still in play repaint these same screens, so they can be compared on the real flow rather than on swatches.</p>
+    <ul class="legend">
+      <li><span class="key key-solid"></span>Black is the one primary action on a screen</li>
+      <li><span class="key key-photo"><img src="assets/market-street.jpg" alt=""></span>Real market photos stand in for every listing image</li>
+      <li><span class="key key-hatch"></span>Hatch is the one placeholder left: the map on a business profile</li>
+      <li><span class="key key-line"></span>Outlined shape is tappable</li>
+    </ul>
+    <p class="hint">Every frame is live. Tap a tab, a row or Back inside any phone. The Colour switch repaints all nine screens; the rest of the palettes are on the colourway sheets. <b>Type</b> is a bracket, not a decision: four settings — the neutral stand-in the board ships with, and the three pairings drawn on the type study — on these same nine screens. No face is chosen.</p>
+  </div>
+
+  <div class="journey">
+    <section class="study">
+      <header class="caption"><span class="num">01</span><div><h2>Discover</h2><p>What is this weekend, and what is near me?</p></div></header>
+      <div class="frame"><div class="screen" data-start="discover" aria-label="Discover wireframe"></div></div>
+    </section>
+
+    <section class="study">
+      <header class="caption"><span class="num">02</span><div><h2>Market</h2><p>Which markets can I plan around?</p></div></header>
+      <div class="frame"><div class="screen" data-start="markets" aria-label="Markets wireframe"></div></div>
+    </section>
+
+    <section class="study">
+      <header class="caption"><span class="num">03</span><div><h2>Market</h2><p>Is it worth going, and how do I get there?</p></div></header>
+      <div class="frame"><div class="screen" data-start="market" aria-label="Market detail wireframe"></div></div>
+    </section>
+
+    <section class="study">
+      <header class="caption"><span class="num">04</span><div><h2>Deals</h2><p>What can I save on from businesses nearby?</p></div></header>
+      <div class="frame"><div class="screen" data-start="deals" aria-label="Deals wireframe"></div></div>
+    </section>
+
+    <section class="study">
+      <header class="caption"><span class="num">05</span><div><h2>Deal</h2><p>What exactly am I getting, and does it need the Pass?</p></div></header>
+      <div class="frame"><div class="screen" data-start="deal" aria-label="Deal detail wireframe"></div></div>
+    </section>
+
+    <section class="study">
+      <header class="caption"><span class="num">06</span><div><h2>Business</h2><p>Reached from Discover. Who is this business, and what else do they offer?</p></div></header>
+      <div class="frame"><div class="screen" data-start="business" aria-label="Business profile wireframe"></div></div>
+    </section>
+
+    <section class="study">
+      <header class="caption"><span class="num">07</span><div><h2>Redeem</h2><p>Can I show this at the counter in one glance?</p></div></header>
+      <div class="frame"><div class="screen" data-start="redeem" aria-label="Redemption wireframe"></div></div>
+    </section>
+
+    <section class="study">
+      <header class="caption"><span class="num">08</span><div><h2>Profile</h2><p>My saves, my Pass, and who I've brought in?</p></div></header>
+      <div class="frame"><div class="screen" data-start="profile" aria-label="Profile wireframe"></div></div>
+    </section>
+
+    <section class="study">
+      <header class="caption"><span class="num">09</span><div><h2>Pass</h2><p>Is membership worth $4.99 a month? Reached from Profile, or a gated deal.</p></div></header>
+      <div class="frame"><div class="screen" data-start="pass" aria-label="Pass wireframe"></div></div>
+    </section>
+  </div>
+
+  <section class="notes" aria-labelledby="notes-heading">
+    <h2 id="notes-heading">What this draft assumes</h2>
+    <ol>
+      <li><b>Markets lead the home screen.</b> Deals keep a standing entry beside it, carried over from homepage wireframe B. Still yours and Ashlee's call.</li>
+      <li><b>Navigation is four tabs, exactly:</b> Discover, Market, Deals, Profile. Businesses are not a tab of their own — the local business list lives on Discover, and a business profile opens under Discover. Saved, the Pass and referrals all live under Profile, and the Pass is still reachable from a gated deal.</li>
+      <li><b>Markets stay free.</b> The Pass only ever gates deals, so the paywall appears once, on a deal, and the redeem screen is treated as a page of its own.</li>
+      <li><b>Detail pages are now composed, not repeated.</b> Business, market and deal use the three chosen studies — Storefront, Field guide and Ticket. The other three compositions stay on the layout-studies board.</li>
+    </ol>
+    <h2>Questions for Ashlee</h2>
+    <ul>
+      <li>From the home screen, is entering a market or a deal the easier action?</li>
+      <li>Does Saved belong inside Profile, or does it deserve its own tab?</li>
+      <li>Do markets read better grouped by weekend or sorted by distance?</li>
+    </ul>
+  </section>
+
+  <footer class="review-foot">Fort Myers edition <span>Fictional listings · Dec 2, 2026 · Not yet reviewed in a browser with Ashlee</span></footer>
+</main>
+
+<template id="tpl-top">
+  <header class="top">
+    <div class="top-l">
+      <span class="brand">Rise Local</span>
+      <span class="city">Fort Myers <svg class="i chev-sm" aria-hidden="true"><use href="#i-chev"/></svg></span>
+    </div>
+    <nav class="tabs" aria-label="Main">
+      <button data-go="discover" data-tab="discover" aria-current="page">Discover</button>
+      <button data-go="markets" data-tab="market">Market</button>
+      <button data-go="deals" data-tab="deals">Deals</button>
+      <button data-go="profile" data-tab="profile">Profile</button>
+    </nav>
+  </header>
+</template>
+
+<template id="tpl-tabs">
+  <nav class="tabbar" aria-label="Main">
+    <button data-go="discover" data-tab="discover"><svg class="i" aria-hidden="true"><use href="#i-discover"/></svg>Discover</button>
+    <button data-go="markets" data-tab="market"><svg class="i" aria-hidden="true"><use href="#i-market"/></svg>Market</button>
+    <button data-go="deals" data-tab="deals"><svg class="i" aria-hidden="true"><use href="#i-deal"/></svg>Deals</button>
+    <button data-go="profile" data-tab="profile"><svg class="i" aria-hidden="true"><use href="#i-profile"/></svg>Profile</button>
+  </nav>
+</template>
+
+<template id="tpl-discover">
+  <figure class="hp">
+    <img src="assets/market-crowd.jpg" alt="Shoppers and dogs among the stalls at the Saturday market">
+    <span class="datelock"><span>Sat</span><b>12</b><span>Dec</span></span>
+    <figcaption class="hp-t">
+      <p class="kicker">Next market</p>
+      <h1>Courtyard Saturday<br>Market</h1>
+      <p class="hp-meta">9 am–1 pm · Courtyard Square</p>
+    </figcaption>
+  </figure>
+  <div class="hp-foot">
+    <div class="facts">
+      <div><b>34</b><span>Stalls</span></div>
+      <div><b>9–1</b><span>Hours</span></div>
+      <div><b>Free</b><span>Entry</span></div>
+    </div>
+    <button class="btn btn-solid disc-cta" data-go="market">See the market</button>
+  </div>
+  <div class="page disc-body">
+    <div class="disc-a">
+      <div class="sec-head"><h2 class="statement">Deals from the businesses around it.</h2></div>
+      <button class="ledger card photo" data-go="deal">
+        <span class="ledger-photo"><img src="assets/cafe.jpg" alt=""></span>
+        <span class="ledger-t"><b>10% off any brewed coffee</b><small>Corner Cup · 0.4 mi</small><span class="ledger-tags"><span class="pill">Free</span></span></span>
+        <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+      </button>
+      <button class="ledger card photo" data-go="deal">
+        <span class="ledger-photo"><img src="assets/vendors.jpg" alt=""></span>
+        <span class="ledger-t"><b>Half-price glazing night</b><small>Calusa Clay Studio · 1.1 mi</small><span class="ledger-tags"><span class="pill" data-pass>Pass</span></span></span>
+        <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+      </button>
+    </div>
+    <div class="disc-b">
+      <div class="sec-head"><h2 class="sec">Also this weekend</h2><button class="link" data-go="markets">All markets</button></div>
+      <button class="ledger card photo" data-go="market">
+        <span class="ledger-photo"><img src="assets/market-street.jpg" alt=""></span>
+        <span class="ledger-t"><b>Cape Coral Sunset Market</b><small>Four Freedoms Park</small><span class="ledger-when">Fri, Dec 11 · 5–9 pm</span></span>
+        <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+      </button>
+      <button class="ledger card photo" data-go="market">
+        <span class="ledger-photo"><img src="assets/market-crowd.jpg" alt=""></span>
+        <span class="ledger-t"><b>River District Sunday Market</b><small>Centennial Park</small><span class="ledger-when">Sun, Dec 13 · 10 am–2 pm</span></span>
+        <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+      </button>
+    </div>
+    <div class="disc-c">
+      <div class="sec-head"><h2 class="sec">Local businesses</h2><button class="link" data-go="markets">At the market</button></div>
+      <div class="biz-list">
+        <button class="ledger card photo" data-go="business">
+          <span class="ledger-photo"><img src="assets/cafe.jpg" alt=""></span>
+          <span class="ledger-t"><b>Corner Cup</b><small>Coffee and bakery · 0.4 mi</small></span>
+          <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+        </button>
+        <button class="ledger card photo" data-go="business">
+          <span class="ledger-photo"><img src="assets/market-tents.jpg" alt=""></span>
+          <span class="ledger-t"><b>Gulf Coast Growers</b><small>Produce boxes · 1.4 mi</small></span>
+          <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+        </button>
+        <button class="ledger card photo" data-go="business">
+          <span class="ledger-photo"><img src="assets/vendors.jpg" alt=""></span>
+          <span class="ledger-t"><b>Calusa Clay Studio</b><small>Pottery · 1.1 mi</small></span>
+          <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-markets">
+  <div class="page">
+    <h1 class="lede">Markets in Fort Myers</h1>
+    <p class="sub">Free to attend, rain or shine.</p>
+    <div class="chips" role="group" aria-label="Filter markets">
+      <button class="chip on" aria-pressed="true">This weekend</button>
+      <button class="chip" aria-pressed="false">Next 30 days</button>
+      <button class="chip" aria-pressed="false">Saved</button>
+    </div>
+    <h2 class="group">This weekend</h2>
+    <button class="ledger card photo" data-go="market">
+      <span class="ledger-photo"><img src="assets/market-street.jpg" alt=""></span>
+      <span class="ledger-t"><b>Cape Coral Sunset Market</b><small>Four Freedoms Park, Cape Coral</small><span class="ledger-when">Fri, Dec 11 · 5–9 pm</span></span>
+      <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+    </button>
+    <button class="ledger card photo" data-go="market">
+      <span class="ledger-photo"><img src="assets/market-tents.jpg" alt=""></span>
+      <span class="ledger-t"><b>Courtyard Saturday Market</b><small>Courtyard Square, Fort Myers</small><span class="ledger-when">Sat, Dec 12 · 9 am–1 pm</span></span>
+      <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+    </button>
+    <button class="ledger card photo" data-go="market">
+      <span class="ledger-photo"><img src="assets/market-crowd.jpg" alt=""></span>
+      <span class="ledger-t"><b>River District Sunday Market</b><small>Centennial Park, Fort Myers</small><span class="ledger-when">Sun, Dec 13 · 10 am–2 pm</span></span>
+      <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+    </button>
+    <h2 class="group">Next weekend</h2>
+    <button class="ledger card photo" data-go="market">
+      <span class="ledger-photo"><img src="assets/market-tents.jpg" alt=""></span>
+      <span class="ledger-t"><b>Courtyard Saturday Market</b><small>Courtyard Square, Fort Myers</small><span class="ledger-when">Sat, Dec 19 · 9 am–1 pm</span></span>
+      <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+    </button>
+    <button class="ledger card photo" data-go="market">
+      <span class="ledger-photo"><img src="assets/vendors.jpg" alt=""></span>
+      <span class="ledger-t"><b>Sanibel Farmers Market</b><small>Sanibel City Hall grounds</small><span class="ledger-when">Sun, Dec 20 · 8 am–1 pm</span></span>
+      <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+    </button>
+    <p class="fine">Every market is free. Bring a bag.</p>
+  </div>
+</template>
+
+<template id="tpl-market">
+  <div class="page sf">
+    <figure class="cover">
+      <img src="assets/market-street.jpg" alt="Tents and food trucks down a paved market street beside apartment buildings">
+      <figcaption class="cover-t">
+        <p class="kicker">Saturday market · Fort Myers</p>
+        <h1 class="lede">Courtyard Saturday Market</h1>
+        <p class="cover-meta">Courtyard Square · 0.8 mi · free entry</p>
+      </figcaption>
+    </figure>
+    <div class="status-card chalk">
+      <div class="status-top">
+        <span class="live">Sat 12 Dec <span>· 9 am&ndash;1 pm</span></span>
+      </div>
+      <div class="status-tiles">
+        <button class="tile"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Directions</button>
+        <button class="tile"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Website</button>
+        <button class="tile"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>Save</button>
+      </div>
+    </div>
+    <div class="sf-grid">
+      <div class="sf-main">
+        <div class="sec-head"><h2>Who you'll find</h2><span class="count">34 stalls</span></div>
+        <button class="ledger card photo" data-go="business">
+          <span class="ledger-photo"><img src="assets/cafe.jpg" alt=""></span>
+          <span class="ledger-t"><b>Corner Cup</b><small>Coffee and bakery</small><span class="ledger-when">Stall 12</span></span>
+          <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+        </button>
+        <button class="ledger card photo" data-go="business">
+          <span class="ledger-photo"><img src="assets/market-tents.jpg" alt=""></span>
+          <span class="ledger-t"><b>Gulf Coast Growers</b><small>Produce boxes</small><span class="ledger-when">Stall 04</span></span>
+          <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+        </button>
+        <button class="ledger card photo" data-go="business">
+          <span class="ledger-photo"><img src="assets/vendors.jpg" alt=""></span>
+          <span class="ledger-t"><b>Calusa Clay Studio</b><small>Pottery and glazing</small><span class="ledger-when">Stall 21</span></span>
+          <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+        </button>
+        <h2 class="statement">34 growers and makers, on the paving.</h2>
+        <p class="copy">Produce, prepared food, flowers and crafts from around Lee County. Most stalls take cards; a few are cash only.</p>
+      </div>
+      <aside class="sf-side">
+        <div class="sec-head"><h2>Getting there</h2></div>
+        <div class="map hatch" role="img" aria-label="Map placeholder"></div>
+        <p class="copy">Between First and Second Street. Street parking on First; covered bike racks at both gates. The market runs through the courtyard, so strollers and wheelchairs stay on the paving.</p>
+        <div class="block">
+          <h2>Good to know</h2>
+          <p class="copy">Dogs on leash welcome. No market on Dec 26.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-deals">
+  <div class="page">
+    <h1 class="lede">Deals near Fort Myers</h1>
+    <p class="sub">From locally owned businesses within five miles.</p>
+    <div class="search" role="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>Coffee, bakery, repairs…</span></div>
+    <div class="chips" role="group" aria-label="Filter deals">
+      <button class="chip on" aria-pressed="true">All deals</button>
+      <button class="chip" aria-pressed="false">Free</button>
+      <button class="chip" aria-pressed="false">Pass only</button>
+      <button class="chip" aria-pressed="false">Food</button>
+      <button class="chip" aria-pressed="false">Home</button>
+      <button class="chip" aria-pressed="false">Services</button>
+    </div>
+    <div class="group-rule"><span>Nearest first</span><span>12 deals</span></div>
+    <button class="ledger card photo" data-go="deal">
+      <span class="ledger-photo"><img src="assets/cafe.jpg" alt=""></span>
+      <span class="ledger-t"><b>10% off any brewed coffee</b><small>Corner Cup · 0.4 mi</small><span class="ledger-tags"><span class="pill">Free</span></span></span>
+      <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+    </button>
+    <button class="ledger card photo" data-go="deal">
+      <span class="ledger-photo"><img src="assets/vendors.jpg" alt=""></span>
+      <span class="ledger-t"><b>Half-price glazing night</b><small>Calusa Clay Studio · 1.1 mi</small><span class="ledger-tags"><span class="pill" data-pass>Pass</span></span></span>
+      <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+    </button>
+    <button class="ledger card photo" data-go="deal">
+      <span class="ledger-photo"><img src="assets/market-tents.jpg" alt=""></span>
+      <span class="ledger-t"><b>$5 off a $25 produce box</b><small>Gulf Coast Growers · 1.4 mi</small><span class="ledger-tags"><span class="pill">Free</span></span></span>
+      <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+    </button>
+    <button class="ledger card photo" data-go="deal">
+      <span class="ledger-photo"><img src="assets/merch.jpg" alt=""></span>
+      <span class="ledger-t"><b>$8 off a first cut</b><small>River District Barber · 2.2 mi</small><span class="ledger-tags"><span class="pill" data-pass>Pass</span></span></span>
+      <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+    </button>
+    <p class="fine">Deals tagged Pass need a membership. Everything else is free to use.</p>
+  </div>
+</template>
+
+<template id="tpl-deal">
+  <div class="page tk dk">
+    <div class="tk-grid">
+      <div class="tk-main">
+        <figure class="dk-cover"><img src="assets/merch.jpg" alt="Pottery and glazed pieces laid out on a table at the studio"></figure>
+        <div class="ticket chalk">
+          <div class="ticket-main">
+            <p class="kicker">Pass deal · Pottery</p>
+            <h1 class="ticket-title">Half-price glazing night</h1>
+          </div>
+          <div class="perf" aria-hidden="true"></div>
+          <div class="ticket-stub">
+            <div><span class="kicker">When</span><b>Thu &amp; Sun<br>through Jan 31</b></div>
+            <div><span class="kicker">Limit</span><b>One per member<br>per month</b></div>
+          </div>
+        </div>
+        <div class="dk-biz">
+          <div class="dk-card chalk">
+            <button class="biz-line" data-go="business">
+              <img class="thumb" src="assets/merch.jpg" alt="">
+              <span class="row-t"><b>Calusa Clay Studio</b><small>1812 Fowler Street · 1.1 mi</small></span>
+              <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+            </button>
+            <div class="dk-tiles">
+              <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Directions</button>
+              <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Website</button>
+              <button class="dk-tile"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>Save</button>
+            </div>
+          </div>
+        </div>
+        <dl class="rows">
+          <div><dt>Includes</dt><dd>Clay and firing for a two-hour glazing session, at half price.</dd></div>
+          <div><dt>Where</dt><dd>1812 Fowler Street, Fort Myers</dd></div>
+          <div><dt>How</dt><dd>Show the code at the studio. Staff apply the discount and tap Done.</dd></div>
+        </dl>
+      </div>
+      <aside class="tk-side">
+        <div class="gate">
+          <p class="kicker">Membership</p>
+          <h2>The Pass is $4.99 a month.</h2>
+          <p class="copy">Member prices at 40+ local businesses. Markets stay free.</p>
+          <button class="btn btn-solid btn-block" data-go="pass">Start the Pass</button>
+          <button class="btn btn-block" data-go="redeem">I'm a member — show the code</button>
+        </div>
+      </aside>
+    </div>
+    <div class="tk-dock"><button class="btn btn-solid btn-block" data-go="redeem">Show the code</button></div>
+  </div>
+</template>
+
+<template id="tpl-business">
+  <div class="page sf">
+    <figure class="cover">
+      <img src="assets/cafe.jpg" alt="Inside a busy coffee bar, espresso machine on the counter and a line of customers">
+      <figcaption class="cover-t">
+        <p class="kicker">Coffee and bakery · Fort Myers</p>
+        <h1 class="lede">Corner Cup</h1>
+        <p class="cover-meta">2210 McGregor Blvd · 0.4 mi</p>
+      </figcaption>
+    </figure>
+    <div class="status-card chalk">
+      <div class="status-top">
+        <span class="live"><i></i>Open now <span>· until 4 pm</span></span>
+      </div>
+      <div class="status-tiles">
+        <button class="tile"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Directions</button>
+        <button class="tile"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Website</button>
+        <button class="tile"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>Save</button>
+      </div>
+    </div>
+    <div class="sf-grid">
+      <div class="sf-main">
+        <div class="sec-head"><h2>Two ways to save</h2><span class="count">2 offers</span></div>
+        <button class="ledger card photo" data-go="deal">
+          <span class="ledger-photo"><img src="assets/cafe.jpg" alt=""></span>
+          <span class="ledger-t"><b>10% off any brewed coffee</b><small>Show it at the counter</small><span class="ledger-tags"><span class="pill">Free</span></span></span>
+          <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+        </button>
+        <button class="ledger card photo" data-go="deal">
+          <span class="ledger-photo"><img src="assets/cafe.jpg" alt=""></span>
+          <span class="ledger-t"><b>Half-price pastry box</b><small>Member deal · $4.99 a month</small><span class="ledger-tags"><span class="pill" data-pass>Pass</span></span></span>
+          <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+        </button>
+        <h2 class="statement">Roasting in the back, brewed by the cup.</h2>
+        <p class="copy">A two-room coffee bar on McGregor, roasting in the back since 2019. Pastries come out of the case and the courtyard seats twelve.</p>
+      </div>
+      <aside class="sf-side">
+        <div class="sec-head"><h2>This week</h2></div>
+        <div class="week">
+          <div><span>M</span><b>7–4</b></div>
+          <div><span>T</span><b>7–4</b></div>
+          <div><span>W</span><b>7–4</b></div>
+          <div data-today><span>T</span><b>7–4</b></div>
+          <div><span>F</span><b>7–4</b></div>
+          <div><span>S</span><b>8–2</b></div>
+          <div><span>S</span><b>—</b></div>
+        </div>
+        <div class="sec-head"><h2>Find it</h2></div>
+        <div class="map hatch" role="img" aria-label="Map placeholder"></div>
+        <p class="copy">Off Clifford Street, behind the building. The courtyard entrance is the second door.</p>
+        <button class="ledger card photo" data-go="market">
+          <span class="ledger-photo"><img src="assets/market-tents.jpg" alt=""></span>
+          <span class="ledger-t"><b>At the market this Saturday</b><small>Stall 12 · Courtyard Saturday Market</small><span class="ledger-when">Sat, Dec 12</span></span>
+          <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+        </button>
+      </aside>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-redeem">
+  <div class="page redeem">
+    <p class="kicker">Ready to redeem</p>
+    <h1 class="lede">Show this at the counter</h1>
+    <div class="redeem-card">
+      <p class="redeem-deal">Half-price glazing night<br><span>Calusa Clay Studio</span></p>
+      <p class="code">7QF 4K2</p>
+      <p class="fine">Valid once, today. Staff apply the discount, then tap Done.</p>
+    </div>
+    <button class="btn btn-solid btn-block" data-go="deal">Done</button>
+    <button class="btn btn-block" data-go="back">Back to the deal</button>
+    <p class="fine redeem-fine">Keep this screen open until the discount is applied.</p>
+  </div>
+</template>
+
+<template id="tpl-profile">
+  <div class="page">
+    <h1 class="lede">Profile</h1>
+    <p class="sub">Your saves, membership and referrals.</p>
+    <div class="profile-head">
+      <span class="avatar" aria-hidden="true">TR</span>
+      <span class="row-t"><b>Trey</b><small>Fort Myers · trey@example.com</small></span>
+    </div>
+    <div class="member-card">
+      <p class="kicker">Rise Local Pass</p>
+      <p class="copy"><b>Not a member yet.</b> $4.99 a month opens every member deal. Markets stay free.</p>
+      <button class="btn btn-solid" data-go="pass">Start the Pass</button>
+    </div>
+    <section class="block">
+      <div class="sec-head"><h2>Saved</h2><button class="link" data-go="markets">Find a market</button></div>
+      <button class="ledger card photo" data-go="market">
+        <span class="ledger-photo"><img src="assets/market-street.jpg" alt=""></span>
+        <span class="ledger-t"><b>Courtyard Saturday Market</b><small>Courtyard Square</small><span class="ledger-when">Sat, Dec 12 · 9 am–1 pm</span></span>
+        <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+      </button>
+      <button class="ledger card photo" data-go="deal">
+        <span class="ledger-photo"><img src="assets/cafe.jpg" alt=""></span>
+        <span class="ledger-t"><b>10% off any brewed coffee</b><small>Corner Cup</small><span class="ledger-tags"><span class="pill">Free</span></span></span>
+        <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+      </button>
+      <button class="ledger card photo" data-go="deal">
+        <span class="ledger-photo"><img src="assets/vendors.jpg" alt=""></span>
+        <span class="ledger-t"><b>Half-price glazing night</b><small>Calusa Clay Studio</small><span class="ledger-tags"><span class="pill" data-pass>Pass</span></span></span>
+        <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+      </button>
+    </section>
+    <section class="block">
+      <h2>Referrals</h2>
+      <p class="copy">Twelve neighbors joined from your link. Each sign-up earns you a free month, applied automatically.</p>
+    </section>
+    <p class="fine">Signed in as trey@example.com · Sign out</p>
+  </div>
+</template>
+
+<template id="tpl-pass">
+  <div class="page">
+    <div class="pass-hero">
+      <p class="kicker">Rise Local Pass</p>
+      <h1 class="lede">Every member deal, one price.</h1>
+      <p class="sub">$4.99 a month, or $44.91 a year. Cancel any time.</p>
+      <button class="btn btn-solid btn-block">Start the Pass</button>
+    </div>
+    <section class="block">
+      <h2>What it covers</h2>
+      <ul class="bullets">
+        <li><b>Member prices at 40+ local businesses,</b> marked with a Pass tag in Deals.</li>
+        <li><b>Two new member deals a week,</b> from the same owners you meet at the markets.</li>
+        <li><b>Cancel from this screen.</b> Everything you saved stays saved.</li>
+      </ul>
+    </section>
+    <dl class="kv">
+      <div><dt>Monthly</dt><dd>$4.99, billed each month</dd></div>
+      <div><dt>Yearly</dt><dd>$44.91, two months free</dd></div>
+      <div><dt>Markets</dt><dd>Always free, member or not</dd></div>
+    </dl>
+    <p class="fine">Membership covers deals only. Markets cost nothing to attend.</p>
+    <p class="fine">Already a member? Sign in on this screen to see your renewal date and what you've saved.</p>
+  </div>
+</template>
+
+    <script src="wireframe.js?v=17"></script>
+</body>
+</html>

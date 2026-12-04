@@ -1,0 +1,915 @@
+:root {
+  --ink: #1b1d1f;
+  --ink-2: #4b4f52;
+  --muted: #72777a;
+  --line: #c6c9ca;
+  --line-soft: #e3e5e5;
+  --wash: #f2f3f2;
+  --wash-2: #e6e8e7;
+  --paper: #ffffff;
+  --board: #eaebe9;
+  --solid: var(--ink);
+  --solid-ink: var(--paper);
+  /* chalk card: the listing surface the detail pages sit on. Structure is the
+     white-on-white reading; the painter overrides these for every other palette. */
+  --card: #ffffff;
+  --card-ink: #1b1d1f;
+  --card-ink-2: #4b4f52;
+  --card-muted: #72777a;
+  --card-line: #c6c9ca;
+  --card-line-soft: #e3e5e5;
+  --card-wash: #f2f3f2;
+  --card-edge: #dfe1e0;
+  --r: 6px;
+  --sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--board);
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box }
+body { margin: 0; min-width: 300px }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0 }
+ul, ol { padding: 0; list-style: none }
+button { font: inherit; color: inherit; background: transparent; border: 0; padding: 0; cursor: pointer; text-align: left }
+svg.defs { position: absolute; width: 0; height: 0; overflow: hidden }
+.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px }
+.hatch {
+  background-color: var(--wash-2);
+  background-image: repeating-linear-gradient(-45deg, var(--hatch-line, rgba(27, 29, 31, 0.055)) 0 1px, transparent 1px 7px);
+}
+
+/* ---------- review chrome ---------- */
+
+.review-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  min-height: 60px;
+  padding: 8px max(4vw, 18px);
+  border-bottom: 1px solid var(--line);
+  background: #f6f7f5;
+}
+.bar-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0 }
+.studies { display: inline-flex; gap: 8px; flex-wrap: wrap }
+.project { font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap }
+.project span { color: #a4a8a6; margin: 0 6px }
+.switches { display: flex; flex-wrap: wrap; gap: 10px }
+.switch { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: var(--r); background: var(--wash) }
+.switch button { min-height: 34px; padding: 0 14px; border-radius: 4px; font-size: 13px; font-weight: 600 }
+.switch button[aria-pressed="true"] { background: var(--solid); color: var(--solid-ink) }
+.palette-switch button { display: inline-flex; align-items: center; gap: 7px; padding: 0 11px }
+.dot { width: 11px; height: 11px; border-radius: 999px; background: var(--dot); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3); flex: none }
+.jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--paper);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.jump:hover { border-color: var(--ink-2) }
+
+.board { max-width: 1220px; margin: 0 auto; padding: 34px 40px 24px }
+
+.intro { padding-bottom: 26px; border-bottom: 1px solid #a9adaa }
+.intro h1 { font-size: clamp(30px, 4.2vw, 50px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 700; max-width: 16em }
+.premise { margin-top: 14px; max-width: 62ch; font-size: 15.5px; line-height: 1.55; color: var(--ink-2) }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 20px; font-size: 12.5px; color: var(--muted) }
+.legend li { display: flex; align-items: center; gap: 9px }
+.key { width: 18px; height: 18px; border: 1px solid var(--line); flex: none }
+.key-solid { background: var(--ink); border-color: var(--ink) }
+.key-hatch { background-image: repeating-linear-gradient(-45deg, rgba(27, 29, 31, 0.16) 0 1px, transparent 1px 4px) }
+.key-photo { overflow: hidden }
+.key-photo img { width: 100%; height: 100%; object-fit: cover; display: block }
+.hint { margin-top: 18px; font-size: 12.5px; color: var(--muted) }
+
+.journey { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 22px; padding: 28px 0 34px }
+.study { min-width: 0 }
+.caption { display: flex; align-items: start; gap: 11px; margin-bottom: 12px }
+.num { font: 600 11.5px/18px var(--mono); min-width: 22px; height: 18px; display: grid; place-items: center; border: 1px solid #b3b7b4; border-radius: 3px; color: var(--ink-2) }
+.caption h2 { font-size: 15px; line-height: 1.3; letter-spacing: -0.01em }
+.caption p { font-size: 12.5px; line-height: 1.4; color: var(--muted); margin-top: 2px }
+
+.frame {
+  height: 844px;
+  border: 1px solid #9a9e9b;
+  border-radius: 16px;
+  background: var(--paper);
+  overflow: hidden;
+  box-shadow: 0 1px 0 #d2d5d2;
+}
+
+/* ---------- screen shell ---------- */
+
+.screen { container-type: inline-size; display: flex; flex-direction: column; height: 100%; background: var(--paper); color: var(--ink) }
+.screen .body { flex: 1; overflow: auto; overscroll-behavior: contain }
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--paper);
+  flex: none;
+}
+.top-l { display: flex; align-items: baseline; gap: 10px; min-width: 0 }
+.brand { font-size: 18px; font-weight: 700; letter-spacing: -0.045em; white-space: nowrap }
+.city { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; color: var(--muted); white-space: nowrap }
+.chev-sm { width: 12px; height: 12px; transform: rotate(90deg) }
+.tabs { display: none }
+.tabbar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line-soft);
+  padding-bottom: 4px;
+  flex: none;
+}
+.tabbar button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  min-height: 52px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.tabbar button[aria-current="page"] { color: var(--ink); font-weight: 700 }
+.tabbar button[aria-current="page"] .i { stroke-width: 2.1 }
+
+/* ---------- page primitives ---------- */
+
+.page { padding: 18px 16px 28px }
+.back { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 16px 0; font-size: 13px; font-weight: 600; color: var(--ink-2) }
+.back .i { width: 15px; height: 15px }
+
+.lede { font-size: 25px; line-height: 1.12; letter-spacing: -0.035em; font-weight: 700; max-width: 18em }
+.sub { margin-top: 7px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); max-width: 34em }
+.meta { font-size: 12.5px; line-height: 1.5; color: var(--ink-2) }
+.meta.big { margin: 8px 0 16px; font-size: 13.5px }
+.kicker { font-size: 11.5px; font-weight: 600; color: var(--muted) }
+.fine { font-size: 11.5px; line-height: 1.5; color: var(--muted); margin-top: 14px }
+.copy { font-size: 13.5px; line-height: 1.55; color: var(--ink-2); max-width: 46ch }
+.group { margin: 22px 0 0; font-size: 13px; font-weight: 700; letter-spacing: -0.005em }
+.count { margin: 12px 0 2px; font-size: 11.5px; color: var(--muted) }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  font-size: 13.5px; font-weight: 600;
+  color: var(--ink);
+  background: var(--paper);
+}
+.btn-solid { background: var(--solid); border-color: var(--solid); color: var(--solid-ink) }
+.btn-block { display: flex; width: 100%; margin-top: 8px }
+.btn:hover { border-color: var(--ink-2) }
+.btn-solid:hover { background: var(--solid-hover, #33383b); border-color: var(--solid-hover, #33383b) }
+.link { font-size: 12.5px; font-weight: 600; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; min-height: 32px }
+
+.sec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px }
+.sec-head h2 { font-size: 15px; letter-spacing: -0.015em }
+.block { margin-top: 26px }
+.block h2 { font-size: 15.5px; letter-spacing: -0.015em; margin-bottom: 8px }
+.bullets { display: grid; gap: 10px; margin-top: 4px }
+.bullets li { font-size: 13.5px; line-height: 1.5; color: var(--ink-2); padding-left: 16px; position: relative }
+.bullets li::before { content: ""; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; background: var(--ink); border-radius: 50% }
+.bullets b { color: var(--ink); font-weight: 600 }
+
+/* list rows: only the text and thumb parts survive the ledger sweep, for the
+   deal page's inline business line and the profile head */
+.thumb { width: 58px; height: 58px; border-radius: 3px; display: block }
+img.thumb, .thumb img { object-fit: cover; object-position: center 45%; border: 1px solid var(--line-soft) }
+.row-t { display: block; min-width: 0 }
+.row-t b { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.35; letter-spacing: -0.005em }
+.row-t small { display: block; font-size: 12px; line-height: 1.4; color: var(--muted); margin-top: 2px }
+.chev { width: 15px; height: 15px; color: var(--muted) }
+
+/* chips + search */
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 14px 0 4px; scrollbar-width: none }
+.chips::-webkit-scrollbar { display: none }
+.chip {
+  flex: none;
+  min-height: 36px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 999px;
+  font-size: 12.5px; font-weight: 500; color: var(--ink-2);
+  background: var(--paper);
+}
+.chip.on { background: var(--solid); border-color: var(--solid); color: var(--solid-ink); font-weight: 600 }
+.search {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 44px; margin-top: 16px; padding: 0 13px;
+  border: 1px solid var(--line); border-radius: var(--r);
+  font-size: 13px; color: var(--muted);
+}
+.search .i { width: 16px; height: 16px }
+
+/* ---------- deals + markets: the ledger card (locked composition) ---------- */
+/* Screen 04 takes the card from Markets A / C: the 72px photo stands where the
+   date block sits, the offer holds the title line, business and distance the
+   second, then a Free or Pass pill. Screen 02 wears the same card with the place
+   on the second line and the date beside the time frame on the third, so Deals,
+   Markets and Discover carry one card. */
+
+.screen[data-page="deals"] .group-rule {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--line);
+}
+.screen[data-page="deals"] .group-rule span:first-child { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase }
+.screen[data-page="deals"] .group-rule span:last-child { font-size: 11px; color: var(--muted) }
+
+.ledger {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px;
+  margin-top: 9px;
+  border-radius: 10px;
+  text-align: left;
+}
+.ledger:hover { border-color: var(--ink-2) }
+.ledger-photo { display: block; width: 72px; height: 72px; overflow: hidden; border-radius: 8px; background: var(--wash-2) }
+.ledger-photo img { display: block; width: 100%; height: 100%; object-fit: cover }
+.ledger-t { display: block; min-width: 0 }
+.ledger-t b { display: block; font-size: 14px; font-weight: 600; letter-spacing: -0.012em; line-height: 1.3 }
+.ledger-t small { display: block; font-size: 11.5px; color: var(--card-muted); margin-top: 3px }
+.ledger-tags { display: flex; gap: 5px; margin-top: 7px; flex-wrap: wrap }
+/* the date rides beside the time frame on the card's bottom line, where Deals
+   carries its pill, so the when reads first and the place stays above it */
+.ledger-when { display: block; margin-top: 6px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.005em; color: var(--card-ink) }
+.pill { font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--card-line); color: var(--card-ink) }
+.pill[data-pass] { background: var(--card-ink); border-color: var(--card-ink); color: var(--card) }
+
+/* ---------- discover: the front page (locked) ---------- */
+/* The composition is the main-view study A, brought over whole: full-bleed
+   poster, the date lockup on it, a facts strip, one action, then deals, the
+   weekend and the businesses. All four listing surfaces — here, Markets,
+   Deals and the inner lists — use the one ledger card. */
+
+.card {
+  background: var(--card);
+  color: var(--card-ink);
+  border: 1px solid var(--card-edge);
+  border-radius: 10px;
+  /* every token inside a chalk card reads from the card, not the field */
+  --ink: var(--card-ink);
+  --ink-2: var(--card-ink-2);
+  --muted: var(--card-muted);
+  --line: var(--card-line);
+  --line-soft: var(--card-line-soft);
+  --wash: var(--card-wash);
+  --solid: var(--card-ink);
+  --solid-ink: var(--card);
+}
+
+.screen[data-page="discover"] .hp { position: relative; height: 300px; margin: 0; background: var(--wash-2) }
+.screen[data-page="discover"] .hp > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; display: block }
+.screen[data-page="discover"] .hp::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 14, 14, 0.86) 0%, rgba(8, 14, 14, 0.52) 42%, rgba(8, 14, 14, 0.08) 74%, rgba(8, 14, 14, 0.34) 100%);
+}
+.screen[data-page="discover"] .hp-t { position: absolute; left: 16px; right: 16px; bottom: 22px; z-index: 2 }
+.screen[data-page="discover"] .hp-t .kicker { color: rgba(255, 255, 255, 0.82) }
+.screen[data-page="discover"] .hp-t h1 { font-size: 30px; line-height: 1.06; letter-spacing: -0.04em; margin-top: 5px; color: #fff }
+.screen[data-page="discover"] .hp-meta { font-size: 12.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.88); margin-top: 7px }
+.screen[data-page="discover"] .datelock {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  padding: 7px 12px 8px;
+  background: var(--card);
+  color: var(--card-ink);
+  border: 1px solid var(--card-edge);
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+.screen[data-page="discover"] .datelock span { font-size: 8.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--card-muted); line-height: 1.3 }
+.screen[data-page="discover"] .datelock b { font-size: 32px; line-height: 0.95; letter-spacing: -0.05em }
+
+.screen[data-page="discover"] .hp-foot { padding: 0 16px }
+.screen[data-page="discover"] .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: 16px }
+.screen[data-page="discover"] .facts div { padding: 0 10px; border-left: 1px solid var(--line) }
+.screen[data-page="discover"] .facts div:first-child { padding-left: 0; border-left: 0 }
+.screen[data-page="discover"] .facts b { display: block; font-size: 22px; line-height: 1.05; letter-spacing: -0.045em }
+.screen[data-page="discover"] .facts span { display: block; font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 5px }
+.screen[data-page="discover"] .disc-cta { display: flex; width: 100%; margin-top: 22px }
+
+.screen[data-page="discover"] .disc-body { padding-top: 0 }
+.screen[data-page="discover"] .sec-head { align-items: baseline; margin: 26px 0 8px }
+.screen[data-page="discover"] .statement { font-size: 20px; line-height: 1.2; letter-spacing: -0.03em; max-width: 15em }
+.screen[data-page="discover"] .sec { font-size: 15px; letter-spacing: -0.015em; font-weight: 700 }
+
+.screen[data-page="discover"] .biz-list { margin-top: 6px }
+
+/* the desk reading of the same page: the poster widens, the facts strip and its
+   action share a row, and the page below splits into deals | the weekend */
+
+@container (min-width: 720px) {
+  .screen[data-page="discover"] .hp { height: 420px }
+  /* the poster is full-bleed, but its caption and date lockup line up with the
+     capped column below rather than with the frame edge */
+  .screen[data-page="discover"] .hp-t {
+    left: 0;
+    right: 0;
+    bottom: 28px;
+    padding-left: max(30px, calc((100% - 1040px) / 2 + 30px));
+    padding-right: max(30px, calc((100% - 1040px) / 2 + 30px));
+  }
+  .screen[data-page="discover"] .hp-t h1 { font-size: 38px; max-width: 13em }
+  .screen[data-page="discover"] .hp-meta { font-size: 13.5px }
+  .screen[data-page="discover"] .datelock { left: max(30px, calc((100% - 1040px) / 2 + 30px)); top: 30px }
+  .screen[data-page="discover"] .hp-foot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 30px;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 20px 30px 0;
+  }
+  .screen[data-page="discover"] .facts { padding-top: 0; max-width: 560px }
+  .screen[data-page="discover"] .facts b { font-size: 26px }
+  .screen[data-page="discover"] .disc-cta { display: inline-flex; width: auto; min-width: 210px; margin-top: 0 }
+  .screen[data-page="discover"] .disc-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 0 34px;
+    align-items: start;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 30px 30px 44px;
+  }
+  .screen[data-page="discover"] .disc-a,
+  .screen[data-page="discover"] .disc-b { min-width: 0 }
+  .screen[data-page="discover"] .disc-a .sec-head:first-child,
+  .screen[data-page="discover"] .disc-b .sec-head:first-child { margin-top: 0 }
+  /* the businesses close the page as one band of three rather than trailing the
+     deals column and leaving a dead corner */
+  .screen[data-page="discover"] .disc-c { grid-column: 1 / -1; margin-top: 32px }
+  .screen[data-page="discover"] .disc-c .sec-head { margin-top: 0 }
+  .screen[data-page="discover"] .disc-c .biz-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 34px }
+  .screen[data-page="discover"] .statement { font-size: 24px; max-width: 18em }
+}
+
+/* key-value list */
+.kv { border-top: 1px solid var(--line); margin-top: 16px }
+.kv > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line-soft) }
+.kv dt { font-size: 12px; color: var(--muted); padding-top: 2px }
+.kv dd { font-size: 13px; line-height: 1.45; color: var(--ink) }
+
+.biz-line {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 0;
+  margin: 12px 0 4px;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+.biz-line .thumb { width: 44px; height: 44px }
+.biz-line:hover { background: var(--wash) }
+
+.gate { border: 1px solid var(--ink); border-radius: 4px; padding: 16px; margin-top: 22px }
+.gate h2 { font-size: 16px; letter-spacing: -0.02em; margin-bottom: 6px }
+.gate .btn { margin-top: 10px }
+
+.map { height: 132px; border-radius: 4px; margin-bottom: 10px }
+
+/* redeem */
+.page.redeem { max-width: 540px; margin: 0 auto }
+.redeem .lede { margin-top: 4px }
+.redeem-card { border: 1px solid var(--ink); border-radius: 4px; padding: 20px 16px; margin: 18px 0 12px; text-align: center }
+.redeem-deal { font-size: 13.5px; line-height: 1.45; font-weight: 600 }
+.redeem-deal span { font-weight: 400; color: var(--ink-2) }
+.code {
+  font-family: var(--mono);
+  font-size: 27px; font-weight: 600; letter-spacing: 0.14em;
+  padding: 14px 8px;
+  margin: 16px 0 4px;
+  border-top: 1px dashed var(--ink-2);
+  border-bottom: 1px dashed var(--ink-2);
+}
+.redeem-card .fine { margin-top: 12px }
+.redeem-fine { text-align: center }
+
+/* pass */
+.pass-hero { border: 1px solid var(--ink); border-radius: 4px; padding: 18px 16px; margin-bottom: 6px }
+.pass-hero .lede { margin: 6px 0 8px; font-size: 23px }
+.pass-hero .btn { margin-top: 14px }
+
+/* profile */
+.profile-head { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--line-soft) }
+.avatar { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--ink-2); flex: none }
+.member-card { border: 1px solid var(--ink); border-radius: 4px; padding: 16px; margin-top: 18px }
+.member-card .copy { margin-top: 5px }
+.member-card .btn { margin-top: 13px }
+
+/* ---------- board notes + foot ---------- */
+
+.notes { display: grid; gap: 8px; padding: 26px 0 8px; border-top: 1px solid #a9adaa }
+.notes h2 { font-size: 15px; letter-spacing: -0.015em; margin-top: 12px }
+.notes h2:first-child { margin-top: 0 }
+.notes ol { counter-reset: note; display: grid; gap: 10px; max-width: 78ch }
+.notes ol li { counter-increment: note; position: relative; padding-left: 26px; font-size: 13.5px; line-height: 1.55; color: var(--ink-2) }
+.notes ol li::before { content: counter(note, decimal-leading-zero); position: absolute; left: 0; top: 1px; font: 600 11px/1.5 var(--mono); color: var(--muted) }
+.notes ul { display: grid; gap: 7px; max-width: 78ch }
+.notes ul li { font-size: 13.5px; line-height: 1.5; color: var(--ink-2); padding-left: 16px; position: relative }
+.notes ul li::before { content: ""; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; border: 1px solid var(--ink-2); border-radius: 50% }
+.notes b { color: var(--ink); font-weight: 600 }
+
+.review-foot { display: flex; justify-content: space-between; gap: 10px; font-size: 11.5px; color: var(--muted); padding: 16px 0 4px; border-top: 1px solid var(--line); margin-top: 18px }
+
+/* ---------- desktop rendering of the app ---------- */
+
+html[data-device="desktop"] .journey { grid-template-columns: minmax(0, 1fr) }
+html[data-device="desktop"] .frame { height: 760px; border-radius: 9px; overflow-x: auto }
+html[data-device="desktop"] .screen { min-width: 780px }
+html[data-device="desktop"] .caption { max-width: none }
+
+@container (min-width: 720px) {
+  .top { min-height: 64px; padding: 0 30px; gap: 26px }
+  .brand { font-size: 21px }
+  .city { font-size: 13px }
+  .tabs { display: flex; gap: 24px; margin-left: auto }
+  .tabs button { font-size: 13.5px; min-height: 62px; color: var(--ink-2); border-bottom: 2px solid transparent; padding: 0 1px }
+  .tabs button[aria-current="page"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--ink) }
+  .tabbar { display: none }
+
+  .page { padding: 24px 30px 36px; max-width: 1040px; margin: 0 auto }
+  .back { padding-left: 30px }
+  .lede { font-size: 34px; max-width: 22em }
+  .sub { font-size: 14.5px; max-width: 44em }
+  .row-t b { font-size: 14.5px }
+
+  .block { margin-top: 30px }
+  .copy { max-width: 58ch }
+  .gate { padding: 20px; }
+  .gate .btn { display: inline-flex; width: auto; min-width: 190px; margin-right: 8px }
+  .gate .btn-block { display: inline-flex }
+  .page.redeem { padding-top: 40px }
+  .page.redeem .code { font-size: 32px }
+}
+
+/* ---------- board responsiveness ---------- */
+
+@media (max-width: 1120px) {
+  .journey { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 760px) {
+  .board { padding: 22px 14px 14px }
+  .review-bar { min-height: 52px }
+  .project { font-size: 12px }
+  .project span { margin: 0 4px }
+  .journey { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 20px 0 26px }
+  .intro h1 { font-size: 30px }
+  .premise { font-size: 14.5px }
+  .legend { gap: 8px 16px }
+  .frame { height: 844px }
+  html[data-device="desktop"] .frame::before {
+    content: "Scroll sideways to see the desktop layout";
+    display: block;
+    padding: 7px 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line-soft);
+    background: var(--wash);
+  }
+  .review-foot { flex-direction: column; gap: 4px }
+  /* The palette switch carries seven colours; let the row wrap instead of running off a phone. */
+  .switch { flex-wrap: wrap }
+  .switch button { padding: 0 11px }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important }
+}
+
+/* ---------- colour: one base only ---------- */
+
+:root { --accent: var(--ink) }
+
+/* ---------- photography + phone rhythm: the same pass as the website board ---------- */
+
+html[data-skin="photo"] .hatch {
+  background-image: none;
+  background-color: var(--wash-2);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+html[data-skin="photo"] .map.hatch {
+  background-image: repeating-linear-gradient(-45deg, var(--hatch-line) 0 1px, transparent 1px 7px);
+  background-size: auto;
+  background-repeat: repeat;
+}
+
+html[data-skin="photo"] .screen[data-page="deal"] .biz-line .thumb { background-image: url("assets/merch.jpg"); background-position: center 35% }
+
+@container (max-width: 480px) {
+  .kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase }
+  .lede { font-size: 26px; line-height: 1.1; letter-spacing: -0.028em }
+  .sub { font-size: 14px; line-height: 1.55; margin-top: 8px; max-width: 32ch }
+  .meta { line-height: 1.5 }
+  .copy { line-height: 1.6 }
+  .page { padding: 20px 16px 26px }
+  .block { margin-top: 24px }
+}
+
+@container (max-width: 480px) {
+  /* filters are one peer row on a phone: wrapping pushed the last two chips onto a
+     second line, where they read as a lesser group under the first four. A single
+     scrolling row keeps every filter equal, and the filled chip is the only selected one. */
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-right: -16px;
+    padding-right: 30px;
+    padding-top: 12px;
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 26px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 26px), transparent 100%);
+  }
+  /* the wordmark dot reads as a bullet between brand and city when it trails; lead with it */
+  .brand::before { margin-right: 6px }
+}
+
+/* phone sweep, second pass: thumb crops and the tab bar edge */
+
+html[data-skin="photo"] .thumb {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+html[data-skin="photo"] .screen[data-page="deal"] .biz-line .thumb { background-position: 68% 52% }
+
+@container (max-width: 480px) {
+  .tabbar { border-top: 1px solid var(--line-soft); box-shadow: 0 -6px 14px rgba(0, 0, 0, 0.18) }
+  .page { padding-bottom: 34px }
+}
+
+/* ---------- skins: one structure, two readings ---------- */
+/* "photo" is the design under review: Ashlee's photography is the skin.
+   "wire" drops the photography so section hierarchy can be read on its own. */
+
+html[data-skin="wire"] .screen img { visibility: hidden }
+html[data-skin="wire"] .hatch {
+  background-image: repeating-linear-gradient(-45deg, var(--hatch-line, rgba(27, 29, 31, 0.055)) 0 1px, transparent 1px 7px);
+  background-size: auto;
+}
+html[data-skin="wire"] .screen .thumb { background-color: var(--wash-2) }
+
+/* ---------- test views: one screen at a time, phone or desk width ---------- */
+
+body.no-chrome .review-bar { display: none }
+body.no-chrome .board { padding-top: 14px }
+
+body.test-mode .intro,
+body.test-mode .notes,
+body.test-mode .review-foot { display: none }
+body.test-mode .board { max-width: 720px; padding: 14px 16px 0 }
+body.test-mode .journey { display: block; padding: 0 0 92px }
+body.test-mode .study { display: none }
+body.test-mode .study.is-current { display: block }
+body.test-mode .caption { margin-bottom: 10px }
+body.test-mode .frame {
+  width: min(390px, 100%);
+  height: min(720px, calc(100dvh - 168px));
+  margin: 0 auto;
+}
+
+.pager { display: none }
+body.test-mode .pager {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+body.test-mode .pager-step {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 17px;
+  line-height: 1;
+}
+body.test-mode .pager-dots { display: flex; gap: 6px; overflow-x: auto; min-width: 0; scrollbar-width: none }
+body.test-mode .pager-dots::-webkit-scrollbar { display: none }
+body.test-mode .pager-dots button {
+  flex: none;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+body.test-mode .pager-dots button[aria-pressed="true"] {
+  background: var(--solid);
+  color: var(--solid-ink);
+  border-color: var(--solid);
+}
+
+/* the width belongs to the tab in a test view */
+html:not([data-view="breakdown"]) .device-switch { display: none }
+
+/* web test is the same nine screens at desk width */
+html[data-view="web-test"] body.test-mode .board { max-width: 1320px }
+html[data-view="web-test"] body.test-mode .frame {
+  width: 100%;
+  height: min(820px, calc(100dvh - 168px));
+}
+
+
+
+/* ---------- detail pages: Storefront, Field guide, Ticket ---------- */
+/* The three compositions picked from layout-studies.html: photo-led business
+and market, and the ticket object for a deal. Chalk cards are the one new
+surface; type, spacing and tokens are the board's own. */
+
+.chalk {
+  background: var(--card);
+  color: var(--card-ink);
+  border: 1px solid var(--card-edge);
+  --ink: var(--card-ink);
+  --ink-2: var(--card-ink-2);
+  --muted: var(--card-muted);
+  --line: var(--card-line);
+  --line-soft: var(--card-line-soft);
+  --wash: var(--card-wash);
+}
+
+.page.sf,
+.page.fg { padding-top: 0 }
+
+/* storefront: the business page */
+.sf .cover { position: relative; height: 296px; margin: 0 -16px; background: var(--wash-2); overflow: hidden }
+.sf .cover > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; display: block }
+.sf .cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 14, 14, 0.86) 0%, rgba(8, 14, 14, 0.52) 42%, rgba(8, 14, 14, 0.1) 74%, rgba(8, 14, 14, 0.34) 100%);
+}
+.sf .cover-t { position: absolute; left: 16px; right: 16px; bottom: 30px; z-index: 2 }
+.sf .cover-t .kicker { color: rgba(255, 255, 255, 0.82) }
+.sf .cover-t .lede { color: #fff; font-size: 33px; letter-spacing: -0.04em; margin-top: 4px }
+.sf .cover-meta { font-size: 12.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.88); margin-top: 6px }
+.sf .status-card { position: relative; z-index: 3; margin-top: -22px; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18) }
+.sf .status-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px }
+.sf .live { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600 }
+.sf .live i { width: 7px; height: 7px; border-radius: 50%; background: #3f9c6a; flex: none }
+.sf .live span { font-weight: 400; color: var(--card-muted) }
+.sf .status-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--card-line) }
+.sf .tile { display: grid; justify-items: center; gap: 5px; padding: 9px 4px 10px; font-size: 11px; font-weight: 600; border-right: 1px solid var(--card-line) }
+.sf .tile:last-child { border-right: 0 }
+.sf .tile .i { width: 17px; height: 17px; color: var(--card-ink-2) }
+.sf .sf-grid { margin-top: 24px }
+.sf .sec-head { margin-bottom: 8px }
+.sf .sec-head .count { margin: 0 }
+.sf .statement { font-size: 23px; line-height: 1.14; letter-spacing: -0.035em; margin-top: 28px; max-width: 15em }
+.sf .sf-main .copy { margin-top: 10px }
+.sf .sf-side { margin-top: 26px }
+.sf .sf-side .sec-head { margin-top: 26px }
+.sf .sf-side .sec-head:first-child { margin-top: 0 }
+.sf .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px }
+.sf .week div { display: grid; justify-items: center; gap: 1px; padding: 6px 0 5px; border: 1px solid var(--line); border-radius: 6px }
+.sf .week span { font-size: 8.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted) }
+.sf .week b { font-size: 10.5px; line-height: 1.2; letter-spacing: -0.02em }
+.sf .week div[data-today] { background: var(--solid); border-color: var(--solid); color: var(--solid-ink) }
+.sf .week div[data-today] span { color: var(--solid-ink); opacity: 0.75 }
+.sf .map { height: 148px; margin: 4px 0 10px }
+/* field guide: the market page */
+.fg .fg-poster { position: relative; height: 236px; margin: 0 -16px; background: var(--wash-2); overflow: visible }
+.fg .fg-poster > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; display: block }
+.fg .fg-poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 14, 14, 0.5), rgba(8, 14, 14, 0) 55%, rgba(8, 14, 14, 0.28));
+}
+.fg .datelock {
+  position: absolute;
+  left: 16px;
+  bottom: -18px;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  padding: 7px 12px 8px;
+  background: var(--card);
+  color: var(--card-ink);
+  border: 1px solid var(--card-edge);
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+.fg .datelock span { font-size: 8.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--card-muted); line-height: 1.3 }
+.fg .datelock b { font-size: 34px; line-height: 0.95; letter-spacing: -0.05em }
+.fg .fg-kicker { margin-top: 30px }
+.fg .lede { max-width: 12em }
+.fg .fg-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 20px }
+.fg .fg-facts div { padding: 0 10px; border-left: 1px solid var(--line) }
+.fg .fg-facts div:first-child { padding-left: 0; border-left: 0 }
+.fg .fg-facts b { display: block; font-size: 22px; line-height: 1.05; letter-spacing: -0.045em }
+.fg .fg-facts span { display: block; font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 5px }
+.fg .fg-go { display: flex; width: 100%; gap: 4px; margin-top: 18px }
+.fg .fg-go .i { width: 15px; height: 15px }
+.fg .fg-grid { margin-top: 26px }
+.fg .fg-main .block h2 { font-size: 19px; line-height: 1.2; letter-spacing: -0.03em; max-width: 16em; margin-bottom: 9px }
+.fg .fg-side { margin-top: 26px }
+.fg .fg-side .kicker { margin-bottom: 8px }
+.fg .fg-side .map { height: 150px; margin-bottom: 10px }
+.fg .fg-note { margin-top: 20px; padding: 13px 15px; border-radius: 10px }
+.fg .fg-note .kicker { margin-bottom: 6px }
+
+/* ticket: the deal page */
+.tk .ticket { position: relative; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16) }
+.tk .ticket-main { padding: 16px 17px 17px }
+.tk .ticket-title { font-size: 29px; line-height: 1.02; letter-spacing: -0.042em; margin-top: 7px; max-width: 9em }
+.tk .ticket .biz-line { width: auto; margin: 15px -17px -17px; padding: 12px 17px; border-top: 1px solid var(--card-line-soft); border-bottom: 0 }
+.tk .ticket .biz-line .thumb { width: 34px; height: 34px; border-radius: 50%; border-color: var(--card-line) }
+.tk .perf { position: relative; border-top: 1px dashed var(--card-line) }
+.tk .perf::before,
+.tk .perf::after { content: ""; position: absolute; top: -10px; width: 20px; height: 20px; border-radius: 50%; background: var(--paper); border: 1px solid var(--card-edge) }
+.tk .perf::before { left: -11px }
+.tk .perf::after { right: -11px }
+.tk .ticket-stub { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 17px 16px }
+.tk .ticket-stub b { display: block; font-size: 13px; line-height: 1.35; font-weight: 600; margin-top: 4px }
+.tk .rows { margin-top: 22px; border-top: 1px solid var(--line-soft) }
+.tk .rows > div { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line-soft) }
+.tk .rows dt { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-top: 2px }
+.tk .rows dd { font-size: 13px; line-height: 1.5; color: var(--ink-2) }
+.tk .tk-side { margin-top: 22px }
+.tk .gate { margin-top: 0; border-radius: 10px; padding: 15px }
+.tk .gate h2 { font-size: 17px; letter-spacing: -0.025em; margin: 5px 0 0 }
+.tk .gate .copy { margin-top: 7px }
+.tk .gate .btn { margin-top: 9px }
+.tk .tk-dock { position: sticky; bottom: 0; z-index: 2; margin: 22px -16px 0; padding: 10px 16px 12px; background: linear-gradient(to bottom, transparent, var(--paper) 34%) }
+
+/* deal page: a short photo band with the ticket lifted over it (screen 05) */
+.tk .dk-cover { position: relative; margin: 0 -16px; height: 76px; background: var(--wash-2); overflow: hidden }
+.tk .dk-cover img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block }
+.tk .dk-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.24), rgba(0, 0, 0, 0) 70%) }
+.tk.dk .ticket { margin-top: -22px; z-index: 2 }
+.tk .dk-biz { margin-top: 12px }
+.tk .dk-card { border-radius: 12px; overflow: hidden; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16) }
+.tk .dk-card .biz-line { width: 100%; margin: 0; padding: 7px 12px; border: 0; border-bottom: 1px solid var(--card-line-soft); text-align: left }
+.tk .dk-card .biz-line .thumb { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--card-line) }
+.tk .dk-card .biz-line .row-t b { font-size: 13.5px }
+.tk .dk-card .biz-line .row-t small { color: var(--card-muted) }
+.tk .dk-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.tk .dk-tile { display: grid; justify-items: center; gap: 3px; padding: 5px 4px 6px; font-size: 10.5px; font-weight: 600; border-right: 1px solid var(--card-line); color: var(--card-ink) }
+.tk .dk-tile:last-child { border-right: 0 }
+.tk .dk-tile .i { width: 15px; height: 15px; color: var(--card-ink-2) }
+
+/* the wire skin drops photography, so the covers become plain blocks */
+html[data-skin="wire"] .sf .cover::after,
+html[data-skin="wire"] .fg .fg-poster::after { display: none }
+html[data-skin="wire"] .sf .cover-t .kicker,
+html[data-skin="wire"] .sf .cover-t .lede,
+html[data-skin="wire"] .sf .cover-meta { color: var(--ink) }
+
+@container (min-width: 720px) {
+  .page.sf,
+  .page.fg { padding-top: 24px }
+
+  .sf .cover { margin: 0; height: 360px; border-radius: 10px }
+  .tk .dk-cover { margin: 0; height: 210px; border-radius: 10px }
+  .sf .cover-t { left: 30px; right: 30px; bottom: 38px }
+  .sf .cover-t .lede { font-size: 40px; max-width: 12em }
+  .sf .cover-meta { font-size: 13.5px }
+  .sf .status-card { max-width: 620px; margin-top: -32px }
+  .sf .sf-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 36px; align-items: start; margin-top: 28px }
+  .sf .statement { font-size: 30px; max-width: 16em }
+  .sf .sf-side { position: sticky; top: 8px; margin-top: 0 }
+  .sf .sf-side .sec-head:first-child { margin-top: 0 }
+  .sf .map { height: 180px }
+
+  .fg .fg-poster { margin: 0; height: 300px; border-radius: 10px }
+  .fg .datelock { left: 26px; bottom: -20px; padding: 9px 14px 10px }
+  .fg .fg-kicker { margin-top: 34px }
+  .fg .lede { font-size: 38px; max-width: 20em }
+  .fg .fg-facts { max-width: 520px }
+  .fg .fg-go { display: inline-flex; width: auto; min-width: 220px; margin-top: 20px }
+  .fg .fg-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 36px; align-items: start }
+  .fg .fg-side { position: sticky; top: 8px; margin-top: 0 }
+  .fg .fg-side .map { height: 200px }
+
+  .tk .tk-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 36px; align-items: start }
+  .tk .ticket,
+  .tk .rows { max-width: 560px }
+  .tk .tk-side { margin-top: 0; position: sticky; top: 8px }
+  .tk .tk-dock { display: none }
+}
+
+/* ---------- print: one screen per page, for the handoff ---------- */
+/* Screens are scroll windows on the board; on paper each one is a full page,
+   so nothing is clipped at the frame's fixed height. */
+
+@media print {
+  @page { size: 8.5in 11in; margin: 12mm }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  html, body { background: #fff }
+  .board { max-width: none; padding: 0 }
+  .intro, .notes, .review-foot { display: none }
+  .journey { display: block; padding: 0 }
+  .study { display: block; break-after: page; page-break-after: always }
+  .study:last-child { break-after: auto; page-break-after: auto }
+  .caption { margin: 0 0 4mm }
+  .caption p { display: block }
+  .frame {
+    width: 390px;
+    height: 780px;
+    margin: 0 auto;
+    border: 1px solid #c6c9ca;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  .screen { height: 100% }
+  .screen .body { overflow: hidden }
+  .top, .tabbar { position: static }
+  html[data-device="desktop"] .frame { width: 100%; min-width: 0; height: 660px }
+  html[data-device="desktop"] .frame::before { content: none }
+  html[data-device="desktop"] .screen { min-width: 0 }
+}
+
+/* ---------- type: a switch, not a decision ---------- */
+/* Four settings compared on the same nine screens: the neutral stand-in the board
+   already ships, plus the three pairings drawn on the type study. None is a
+   direction — the list is a bracket to compare, replaced when Trey names faces.
+   Display type only: micro-labels, rows, meta, buttons and numerals stay in the
+   sans, so what changes is the pairing and not the layout. The review chrome is
+   untouched; only the screens are set. */
+
+html[data-type="georgia"] .screen :is(h1, h2, .brand),
+html[data-type="georgia"] .screen .hp-t h1,
+html[data-type="georgia"] .screen .cover-t .lede,
+html[data-type="georgia"] .screen .ticket-title,
+html[data-type="georgia"] .screen .statement {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+html[data-type="charter"] .screen { font-family: "Public Sans", var(--sans) }
+html[data-type="charter"] .screen :is(h1, h2, .brand),
+html[data-type="charter"] .screen .hp-t h1,
+html[data-type="charter"] .screen .cover-t .lede,
+html[data-type="charter"] .screen .ticket-title,
+html[data-type="charter"] .screen .statement {
+  font-family: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+html[data-type="cinzel"] .screen { font-family: "Inter", var(--sans) }
+html[data-type="cinzel"] .screen :is(h1, h2, .brand),
+html[data-type="cinzel"] .screen .hp-t h1,
+html[data-type="cinzel"] .screen .cover-t .lede,
+html[data-type="cinzel"] .screen .ticket-title,
+html[data-type="cinzel"] .screen .statement {
+  font-family: Cinzel, "Trajan Pro", Georgia, serif;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.12;
+}

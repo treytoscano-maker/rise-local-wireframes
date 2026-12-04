@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en" data-palette="night-sea">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rise Local · Detail layout studies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300..700;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="layout-studies.css?v=1">
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.5 5 6.5 7-6.5 7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 20.5s6-5.9 6-10.1A6 6 0 0 0 6 10.4c0 4.2 6 10.1 6 10.1z"/><circle cx="12" cy="10.2" r="2.1"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3.6h3l1.4 3.4-2 1.3a11.2 11.2 0 0 0 5.3 5.3l1.3-2 3.4 1.4v3a2 2 0 0 1-2.2 2A15.6 15.6 0 0 1 4.6 5.8 2 2 0 0 1 6.6 3.6z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 3C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3.2 2"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7.5h16v2.8a2.2 2.2 0 0 0 0 4.4v2.8H4v-2.8a2.2 2.2 0 0 0 0-4.4z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="1.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3.5v11M8.5 7 12 3.5 15.5 7M6 12v7.5h12V12"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10.5 13.5 19 5M14.5 5H19v4.5M17.5 13.5V19a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 19V8.5A1.5 1.5 0 0 1 5.5 7H11"/></symbol>
+  <symbol id="i-discover" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/></symbol>
+  <symbol id="i-market" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="1.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+  <symbol id="i-deal" viewBox="0 0 24 24"><path d="M12.7 3.5H20V10.8l-8.6 8.6a1.8 1.8 0 0 1-2.5 0l-5.3-5.3a1.8 1.8 0 0 1 0-2.5z"/><circle cx="16.6" cy="7.4" r="1.2"/></symbol>
+  <symbol id="i-profile" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.9 20.2c.7-3.5 3.5-5.6 7.1-5.6s6.4 2.1 7.1 5.6"/></symbol>
+</svg>
+
+<header class="bar">
+  <div class="bar-l">
+    <a href="index.html"><svg class="i" aria-hidden="true" style="width:14px;height:14px"><use href="#i-back"/></svg>App board</a>
+    <a href="main-studies.html?palette=night-sea">Main views →</a>
+    <span class="bar-title">Rise Local <span>/</span> Detail layout studies</span>
+  </div>
+  <div class="pal-switch" role="group" aria-label="Colour">
+    <button data-palette="structure" aria-pressed="false"><i class="dot" style="--dot:#ffffff; box-shadow: inset 0 0 0 1px #1b1d1f"></i>Structure</button>
+    <button data-palette="evergreen" aria-pressed="false"><i class="dot" style="--dot:#143a2c"></i>Evergreen</button>
+    <button data-palette="sea-island" aria-pressed="false"><i class="dot" style="--dot:#eff2ee"></i>Sea Island</button>
+    <button data-palette="island-pine" aria-pressed="false"><i class="dot" style="--dot:linear-gradient(135deg, #eff2ee 45%, #143a2c 45%)"></i>Island Pine</button>
+    <button data-palette="night-sea" aria-pressed="true"><i class="dot" style="--dot:#10343a"></i>Night Sea</button>
+    <button data-palette="pelican-ink" aria-pressed="false"><i class="dot" style="--dot:#0b2f2e"></i>Pelican Ink</button>
+    <button data-palette="civic-cobalt" aria-pressed="false"><i class="dot" style="--dot:#16295c"></i>Civic Cobalt</button>
+  </div>
+</header>
+
+<main class="board">
+  <div class="intro">
+    <p class="eyebrow">App · the three pages behind the tabs</p>
+    <h1>Six ways to open a page.</h1>
+    <p class="premise">The business, market and deal screens currently share one skeleton: photo, kicker, title, three buttons, then stacked blocks with label headings. That is why they read as repetitive even though the content differs. Each page below is shown three ways — <b>as it is today</b>, then two compositions that open differently, list differently and close differently. Copy, photography and colour are identical across all three, so only the layout is being judged. Nothing here has replaced the app board yet.</p>
+    <ul class="legend">
+      <li><span class="key key-chalk"></span>Chalk card is the listing surface on the field</li>
+      <li><span class="key key-line"></span>Hairline is structure, not decoration</li>
+      <li><span class="key key-accent"></span>Accent is membership, not emphasis</li>
+      <li><span class="key key-field"></span>Field is the palette's own surface</li>
+    </ul>
+  </div>
+
+  <!-- ======================= BUSINESS ======================= -->
+  <section class="set">
+    <header class="set-head">
+      <span class="num">06</span>
+      <div>
+        <h2>Business profile</h2>
+        <p>What stays true in every version: name, whether it is open, the two deals, the address, directions and the market stall. What changes is what the eye lands on first, how a deal is listed, and whether hours are a table or a strip.</p>
+      </div>
+    </header>
+    <div class="row3">
+
+      <figure class="study">
+        <figcaption><b>Today <em>· the shared skeleton</em></b><span>Photo, name, three buttons, then blocks stacked in the same order as the market and deal pages.</span></figcaption>
+        <div class="phone p-today">
+          <div class="t-brandbar"><span class="t-brand">Rise Local</span><span class="t-city">Fort Myers</span></div>
+          <div class="scroll">
+            <div class="t-body">
+              <button class="t-back"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Back</button>
+              <div class="hero"><img src="assets/cafe.jpg" alt="Inside a busy coffee bar"></div>
+              <p class="k">Coffee and bakery</p>
+              <h1>Corner Cup</h1>
+              <p class="t-meta">2210 McGregor Blvd, Fort Myers · 0.4 mi<br>Open until 4 pm</p>
+              <div class="t-actions"><button class="btn btn-solid">Get directions</button><button class="btn">Save</button></div>
+              <h2>Deals here</h2>
+              <div class="t-list">
+                <button class="t-row"><img src="assets/cafe.jpg" alt=""><span><b>10% off any brewed coffee</b><small>Through Dec 31</small></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+                <button class="t-row"><img src="assets/founder.jpg" alt=""><span><b>Half-price pastry box</b><small>Weekends only</small></span><span class="tag">Pass</span></button>
+              </div>
+              <h2>About</h2>
+              <p class="copy">A two-room coffee bar on McGregor, roasting in the back since 2019. Pastries come out of the case, coffee is brewed by the cup, and the courtyard seats twelve.</p>
+              <h2>Find it</h2>
+              <div class="map"></div>
+              <p class="copy">2210 McGregor Blvd, Fort Myers. Parking behind the building, off Clifford Street.</p>
+            </div>
+          </div>
+          <nav class="tabbar" aria-label="Main">
+            <span data-on><svg class="i" aria-hidden="true"><use href="#i-discover"/></svg>Discover</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-market"/></svg>Market</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-deal"/></svg>Deals</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-profile"/></svg>Profile</span>
+          </nav>
+        </div>
+      </figure>
+
+      <figure class="study">
+        <figcaption><b>A · Storefront</b><span>The photo becomes the page. Name sits on the image, a status card overlaps it with a three-tile action row, deals become offers rather than rows, and hours become a week strip.</span></figcaption>
+        <div class="phone p-a1">
+          <div class="scroll">
+            <figure class="cover">
+              <img src="assets/cafe.jpg" alt="Inside a busy coffee bar">
+              <div class="glass-top">
+                <button class="orb" aria-label="Back"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button>
+                <button class="orb" aria-label="Save"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></button>
+              </div>
+              <div class="cover-t">
+                <p class="k">Coffee and bakery · Fort Myers</p>
+                <h1>Corner Cup</h1>
+                <p class="cover-meta">2210 McGregor Blvd · 0.4 mi</p>
+              </div>
+            </figure>
+
+            <div class="status card">
+              <div class="status-top">
+                <span class="live"><i></i>Open now <span>· until 4 pm</span></span>
+                <span class="fine" style="margin:0;color:var(--card-muted)">0.4 mi</span>
+              </div>
+              <div class="tiles">
+                <button class="tile"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Directions</button>
+                <button class="tile"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Website</button>
+                <button class="tile"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>Save</button>
+              </div>
+            </div>
+
+            <div class="body">
+              <div class="head"><h2>Two ways to save</h2><span class="count">2 offers</span></div>
+              <button class="offer card">
+                <div class="offer-top"><span class="pill">Free</span><span class="offer-when">Through Dec 31</span></div>
+                <p class="offer-t">10% off any brewed coffee</p>
+                <p class="offer-meta">Show it at the counter</p>
+              </button>
+              <button class="offer card">
+                <div class="offer-top"><span class="pill" data-pass>Pass</span><span class="offer-when">Weekends only</span></div>
+                <p class="offer-t">Half-price pastry box</p>
+                <p class="offer-meta">Member deal · $4.99 a month</p>
+              </button>
+
+              <h2 class="statement">Roasting in the back, brewed by the cup.</h2>
+              <p class="copy">A two-room coffee bar on McGregor, roasting in the back since 2019. Pastries come out of the case and the courtyard seats twelve.</p>
+
+              <div class="head"><h2>This week</h2><span class="count">Open now</span></div>
+              <div class="week">
+                <div><span>M</span><b>7–4</b></div>
+                <div><span>T</span><b>7–4</b></div>
+                <div><span>W</span><b>7–4</b></div>
+                <div data-today><span>T</span><b>7–4</b></div>
+                <div><span>F</span><b>7–4</b></div>
+                <div><span>S</span><b>8–2</b></div>
+                <div><span>S</span><b>—</b></div>
+              </div>
+
+              <div class="head"><h2>Find it</h2></div>
+              <div class="map"></div>
+              <p class="copy">Off Clifford Street, behind the building. The courtyard entrance is the second door.</p>
+
+              <button class="stall card">
+                <span class="datebox"><span>Dec</span><b>12</b></span>
+                <span><b>At the market this Saturday</b><small>Stall 12 · Courtyard Saturday Market</small></span>
+                <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+              </button>
+            </div>
+          </div>
+          <nav class="tabbar" aria-label="Main">
+            <span data-on><svg class="i" aria-hidden="true"><use href="#i-discover"/></svg>Discover</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-market"/></svg>Market</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-deal"/></svg>Deals</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-profile"/></svg>Profile</span>
+          </nav>
+        </div>
+      </figure>
+
+      <figure class="study">
+        <figcaption><b>B · Trade card</b><span>No hero photo. A card carries the name, address and distance like a shopfront sign, deals read as a menu with dot leaders, and the two photos sit together as a pair.</span></figcaption>
+        <div class="phone p-b1">
+          <div class="titlebar">
+            <button><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Back</button>
+            <button class="save">Save</button>
+          </div>
+          <div class="scroll">
+            <div class="trade card">
+              <div class="trade-head">
+                <p class="k">Coffee · Bakery</p>
+                <span class="stamp">Locally owned</span>
+              </div>
+              <h1>Corner Cup</h1>
+              <div class="trade-foot">
+                <span>2210 McGregor Blvd<br>Fort Myers, FL</span>
+                <span class="dist"><b>0.4</b> mi</span>
+              </div>
+            </div>
+
+            <div class="cta2">
+              <button class="btn btn-solid">Directions</button>
+              <button class="btn" aria-label="Website"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></button>
+            </div>
+
+            <div class="pair">
+              <img src="assets/cafe.jpg" alt="Inside the coffee bar">
+              <img src="assets/merch.jpg" alt="Makers' goods on a table">
+            </div>
+
+            <div class="menu">
+              <p class="k">On the menu</p>
+              <button class="menu-line">
+                <span>10% off any brewed coffee</span>
+                <span class="leaders"></span>
+                <span class="menu-token">Free</span>
+              </button>
+              <p class="menu-meta">Through Dec 31 · show it at the counter</p>
+              <button class="menu-line">
+                <span>Half-price pastry box</span>
+                <span class="leaders"></span>
+                <span class="menu-token">Pass</span>
+              </button>
+              <p class="menu-meta">Weekends only · member deal</p>
+            </div>
+
+            <div class="hours card">
+              <div class="hour-row" data-today><span>Mon–Fri</span><b>7 am–4 pm</b></div>
+              <div class="hour-row"><span>Sat</span><b>8 am–2 pm</b></div>
+              <div class="hour-row"><span>Sun</span><b>Closed</b></div>
+            </div>
+
+            <div class="find">
+              <p class="k">Find it</p>
+              <div class="map"></div>
+              <p class="copy" style="margin-top:9px">Parking behind the building, off Clifford Street. Stall 12 at Courtyard Saturday Market.</p>
+            </div>
+          </div>
+          <nav class="tabbar" aria-label="Main">
+            <span data-on><svg class="i" aria-hidden="true"><use href="#i-discover"/></svg>Discover</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-market"/></svg>Market</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-deal"/></svg>Deals</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-profile"/></svg>Profile</span>
+          </nav>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ======================= MARKET ======================= -->
+  <section class="set">
+    <header class="set-head">
+      <span class="num">03</span>
+      <div>
+        <h2>Market detail</h2>
+        <p>Same facts in every version: Saturday, 9–1, Courtyard Square, 34 stalls, free, three named vendors with stall numbers. What changes is whether the page is a poster to read, a directory to scan, or a map to navigate from.</p>
+      </div>
+    </header>
+    <div class="row3">
+
+      <figure class="study">
+        <figcaption><b>Today <em>· the shared skeleton</em></b><span>Hero with a date chip, kicker, title, three buttons, then prose blocks and thumbnail rows — the business page with market copy.</span></figcaption>
+        <div class="phone p-today">
+          <div class="t-brandbar"><span class="t-brand">Rise Local</span><span class="t-city">Fort Myers</span></div>
+          <div class="scroll">
+            <div class="t-body">
+              <button class="t-back"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Back</button>
+              <div class="hero">
+                <img src="assets/market-street.jpg" alt="Tents along a paved market street">
+                <span class="datechip"><span>Dec</span><b>12</b></span>
+              </div>
+              <p class="k">Saturday market</p>
+              <h1>Courtyard Saturday Market</h1>
+              <p class="t-meta">Sat, Dec 12 · 9 am–1 pm<br>Courtyard Square, Fort Myers</p>
+              <div class="t-actions"><button class="btn btn-solid">Get directions</button><button class="btn">Add to calendar</button><button class="btn">Save</button></div>
+              <h2>What's there</h2>
+              <p class="copy">Produce, prepared food, flowers and crafts from 34 growers and makers around Lee County. Most stalls take cards; a few are cash only.</p>
+              <h2>Who you'll find</h2>
+              <div class="t-list">
+                <button class="t-row"><img src="assets/cafe.jpg" alt=""><span><b>Corner Cup</b><small>Coffee and bakery · stall 12</small></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+                <button class="t-row"><img src="assets/market-tents.jpg" alt=""><span><b>Gulf Coast Growers</b><small>Produce boxes · stall 4</small></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+                <button class="t-row"><img src="assets/vendors.jpg" alt=""><span><b>Calusa Clay Studio</b><small>Pottery · stall 21</small></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+              </div>
+              <h2>Getting there</h2>
+              <p class="copy">Courtyard Square, between First and Second Street. Street parking on First; covered bike racks at both gates.</p>
+            </div>
+          </div>
+          <nav class="tabbar" aria-label="Main">
+            <span><svg class="i" aria-hidden="true"><use href="#i-discover"/></svg>Discover</span>
+            <span data-on><svg class="i" aria-hidden="true"><use href="#i-market"/></svg>Market</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-deal"/></svg>Deals</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-profile"/></svg>Profile</span>
+          </nav>
+        </div>
+      </figure>
+
+      <figure class="study">
+        <figcaption><b>A · Field guide</b><span>The photo becomes a dated poster with an oversized date lockup, a three-column facts strip replaces the button row, and vendors are listed by stall number instead of thumbnail.</span></figcaption>
+        <div class="phone p-a2">
+          <div class="scroll">
+            <figure class="poster">
+              <img src="assets/market-street.jpg" alt="Tents along a paved market street">
+              <div class="glass-top">
+                <button class="orb" aria-label="Back"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button>
+                <button class="orb" aria-label="Save"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></button>
+              </div>
+              <div class="datelock"><span>Sat</span><b>12</b><span>Dec</span></div>
+            </figure>
+
+            <div class="head pad">
+              <p class="k">Saturday market · Fort Myers</p>
+              <h1>Courtyard Saturday Market</h1>
+              <p class="sub">9 am–1 pm · Courtyard Square</p>
+            </div>
+
+            <div class="facts pad">
+              <div><b>34</b><span>Stalls</span></div>
+              <div><b>9–1</b><span>Hours</span></div>
+              <div><b>Free</b><span>Entry</span></div>
+            </div>
+
+            <div class="go"><button class="btn btn-solid btn-wide">Get directions<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></button></div>
+
+            <div class="dir">
+              <p class="k">Who you'll find</p>
+              <button class="vend"><span class="stall-no">12</span><span><b>Corner Cup</b><small>Coffee and bakery</small></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+              <button class="vend"><span class="stall-no">04</span><span><b>Gulf Coast Growers</b><small>Produce boxes</small></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+              <button class="vend"><span class="stall-no">21</span><span><b>Calusa Clay Studio</b><small>Pottery and glazing</small></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+            </div>
+
+            <div class="about">
+              <h2>34 growers and makers, on the paving.</h2>
+              <p class="copy">Produce, prepared food, flowers and crafts from around Lee County. Most stalls take cards; a few are cash only.</p>
+            </div>
+
+            <div class="there">
+              <p class="k">Getting there</p>
+              <div class="map"></div>
+              <p class="copy">Between First and Second Street. Street parking on First; covered bike racks at both gates. The market runs through the courtyard, so strollers and wheelchairs stay on the paving.</p>
+            </div>
+
+            <div class="note card">
+              <p class="k">Good to know</p>
+              <p>Dogs on leash welcome. No market on Dec 26.</p>
+            </div>
+          </div>
+          <nav class="tabbar" aria-label="Main">
+            <span><svg class="i" aria-hidden="true"><use href="#i-discover"/></svg>Discover</span>
+            <span data-on><svg class="i" aria-hidden="true"><use href="#i-market"/></svg>Market</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-deal"/></svg>Deals</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-profile"/></svg>Profile</span>
+          </nav>
+        </div>
+      </figure>
+
+      <figure class="study">
+        <figcaption><b>B · Plan it</b><span>The map is the page: the address card is pinned to it, then a two-row plan with calendar and share, then photo tiles for what's actually there.</span></figcaption>
+        <div class="phone p-b2">
+          <div class="titlebar">
+            <button><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Back</button>
+            <button class="save">Save</button>
+          </div>
+          <div class="scroll">
+            <div class="planhead pad">
+              <p class="k">Saturday market · Fort Myers</p>
+              <h1>Courtyard Saturday Market</h1>
+            </div>
+            <div class="planmap">
+              <div class="map"></div>
+              <span class="pin" aria-hidden="true"></span>
+            </div>
+            <div class="place card">
+              <p class="k">Courtyard Square · Fort Myers</p>
+              <p class="place-addr">Between First and Second Street. Street parking on First.</p>
+              <button class="btn btn-solid btn-wide">Get directions</button>
+            </div>
+
+            <div class="quick">
+              <div class="qrow">
+                <span class="qi"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg></span>
+                <span><b>Sat, Dec 12</b><small>9 am–1 pm · rain or shine</small></span>
+                <button class="mini-btn">Calendar</button>
+              </div>
+              <div class="qrow">
+                <span class="qi"><svg class="i" aria-hidden="true"><use href="#i-ticket"/></svg></span>
+                <span><b>Free entry</b><small>34 stalls · dogs on leash</small></span>
+                <button class="mini-btn">Save</button>
+              </div>
+            </div>
+
+            <div class="kinds" role="group" aria-label="What's there">
+              <span data-on>Everything</span><span>Produce</span><span>Food</span><span>Makers</span><span>Flowers</span>
+            </div>
+
+            <div class="stalls">
+              <div class="stall"><img src="assets/market-tents.jpg" alt=""><span>Produce</span></div>
+              <div class="stall"><img src="assets/cafe.jpg" alt=""><span>Coffee</span></div>
+              <div class="stall"><img src="assets/vendors.jpg" alt=""><span>Pottery</span></div>
+              <div class="stall"><img src="assets/market-crowd.jpg" alt=""><span>Flowers</span></div>
+            </div>
+
+            <div class="note card">
+              <p class="k">Good to know</p>
+              <p>No market on Dec 26. Strollers and wheelchairs stay on the paving.</p>
+            </div>
+            <p class="fine pad" style="padding-bottom:26px">34 growers and makers around Lee County. Most stalls take cards; a few are cash only.</p>
+          </div>
+          <nav class="tabbar" aria-label="Main">
+            <span><svg class="i" aria-hidden="true"><use href="#i-discover"/></svg>Discover</span>
+            <span data-on><svg class="i" aria-hidden="true"><use href="#i-market"/></svg>Market</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-deal"/></svg>Deals</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-profile"/></svg>Profile</span>
+          </nav>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ======================= DEAL ======================= -->
+  <section class="set">
+    <header class="set-head">
+      <span class="num">05</span>
+      <div>
+        <h2>Deal detail</h2>
+        <p>Every version has to answer three things in one glance: what the offer is, whether it needs the Pass, and how it is redeemed. Today those sit under a photo. These two versions make the offer itself the object.</p>
+      </div>
+    </header>
+    <div class="row3">
+
+      <figure class="study">
+        <figcaption><b>Today <em>· the shared skeleton</em></b><span>Hero, kicker, title, business row, four-row spec table, gate box — the same order as the business page.</span></figcaption>
+        <div class="phone p-today">
+          <div class="t-brandbar"><span class="t-brand">Rise Local</span><span class="t-city">Fort Myers</span></div>
+          <div class="scroll">
+            <div class="t-body">
+              <button class="t-back"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Back</button>
+              <div class="hero"><img src="assets/vendors.jpg" alt="Makers behind a long table"></div>
+              <p class="k">Pass deal</p>
+              <h1>Half-price glazing night</h1>
+              <button class="biz-line">
+                <img src="assets/merch.jpg" alt="">
+                <span><b>Calusa Clay Studio</b><small>Pottery · Fort Myers · 1.1 mi</small></span>
+                <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+              </button>
+              <dl class="kv">
+                <div><dt>Offer</dt><dd>Any two-hour glazing session for half price, clay and firing included.</dd></div>
+                <div><dt>When</dt><dd>Thursdays and Sundays through January 31.</dd></div>
+                <div><dt>Limit</dt><dd>One per member, per month.</dd></div>
+                <div><dt>Where</dt><dd>1812 Fowler Street, Fort Myers</dd></div>
+              </dl>
+              <div class="gate">
+                <h2>Pass members save here</h2>
+                <p class="copy">This offer is for Rise Local Pass members. $4.99 a month, cancel any time.</p>
+                <button class="btn btn-solid btn-wide">Start the Pass</button>
+                <button class="btn btn-wide">I'm a member — show the code</button>
+              </div>
+            </div>
+          </div>
+          <nav class="tabbar" aria-label="Main">
+            <span><svg class="i" aria-hidden="true"><use href="#i-discover"/></svg>Discover</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-market"/></svg>Market</span>
+            <span data-on><svg class="i" aria-hidden="true"><use href="#i-deal"/></svg>Deals</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-profile"/></svg>Profile</span>
+          </nav>
+        </div>
+      </figure>
+
+      <figure class="study">
+        <figcaption><b>A · Ticket</b><span>The offer is a ticket you tear: notched edges, a perforated divider, when and limit on the stub. Show the code is docked where the thumb already is.</span></figcaption>
+        <div class="phone p-a3">
+          <div class="titlebar">
+            <button><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Back</button>
+            <button class="save">Save</button>
+          </div>
+          <div class="scroll">
+            <div class="ticket card">
+              <div class="ticket-main">
+                <p class="k">Pass deal · Pottery</p>
+                <h1>Half-price glazing night</h1>
+                <div class="biz">
+                  <img src="assets/merch.jpg" alt="">
+                  <span><b>Calusa Clay Studio</b><small>Fort Myers · 1.1 mi</small></span>
+                </div>
+              </div>
+              <div class="perf" aria-hidden="true"></div>
+              <div class="stub">
+                <div><span class="k">When</span><b>Thu &amp; Sun<br>through Jan 31</b></div>
+                <div><span class="k">Limit</span><b>One per member<br>per month</b></div>
+              </div>
+            </div>
+
+            <div class="body">
+              <div class="rows">
+                <div><span>Includes</span><p>Clay and firing for a two-hour glazing session, at half price.</p></div>
+                <div><span>Where</span><p>1812 Fowler Street, Fort Myers</p></div>
+                <div><span>How</span><p>Show the code at the studio. Staff apply the discount and tap Done.</p></div>
+              </div>
+
+              <div class="gate card">
+                <p class="k">Membership</p>
+                <p class="gate-t">The Pass is $4.99 a month.</p>
+                <button class="btn btn-solid btn-wide">Start the Pass</button>
+                <button class="btn btn-wide">I'm a member</button>
+              </div>
+            </div>
+
+            <div class="dock"><button class="btn btn-solid btn-wide">Show the code</button></div>
+          </div>
+          <nav class="tabbar" aria-label="Main">
+            <span><svg class="i" aria-hidden="true"><use href="#i-discover"/></svg>Discover</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-market"/></svg>Market</span>
+            <span data-on><svg class="i" aria-hidden="true"><use href="#i-deal"/></svg>Deals</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-profile"/></svg>Profile</span>
+          </nav>
+        </div>
+      </figure>
+
+      <figure class="study">
+        <figcaption><b>B · Offer first</b><span>No photo above the fold. The saving is set as a sentence at display size, the four facts become a grid, and the photo is a band between proof and terms.</span></figcaption>
+        <div class="phone p-b3">
+          <div class="titlebar">
+            <button><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Back</button>
+            <button class="save">Save</button>
+          </div>
+          <div class="scroll">
+            <div class="lead pad">
+              <p class="k">Pass deal · Pottery</p>
+              <h1>Half the price of a glazing night.</h1>
+              <button class="bizrow">
+                <img src="assets/merch.jpg" alt="">
+                <span><b>Calusa Clay Studio</b><small>Fort Myers · 1.1 mi</small></span>
+                <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+              </button>
+            </div>
+
+            <img class="band" src="assets/vendors.jpg" alt="Makers behind a long table of goods">
+
+            <div class="specs pad">
+              <div><span>When</span><b>Thu &amp; Sun<br>through Jan 31</b></div>
+              <div><span>Limit</span><b>One per member<br>per month</b></div>
+              <div><span>Includes</span><b>Clay &amp; firing</b></div>
+              <div><span>Where</span><b>1812 Fowler St</b></div>
+            </div>
+
+            <div class="about pad">
+              <p class="copy">Two hours at the glaze table, clay and firing included. Thursdays and Sundays, walk-ins welcome.</p>
+            </div>
+
+            <div class="gate card">
+              <p class="k">For Pass members</p>
+              <p class="gate-t">$4.99 a month. Cancel any time.</p>
+              <button class="btn btn-solid btn-wide">Start the Pass</button>
+              <button class="btn btn-wide">I'm a member — show the code</button>
+            </div>
+          </div>
+          <nav class="tabbar" aria-label="Main">
+            <span><svg class="i" aria-hidden="true"><use href="#i-discover"/></svg>Discover</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-market"/></svg>Market</span>
+            <span data-on><svg class="i" aria-hidden="true"><use href="#i-deal"/></svg>Deals</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-profile"/></svg>Profile</span>
+          </nav>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="notes" aria-labelledby="notes-heading">
+    <div class="notes-grid">
+      <div>
+        <h2 id="notes-heading">What all six keep</h2>
+        <ul>
+          <li><b>One solid action per screen.</b> Everything else is outline, text or a tile — so the primary tap never has to compete.</li>
+          <li><b>A chalk card on the field.</b> Listing surfaces stay light so the palette carries the frame; this is the handoff's rule and these pages follow it.</li>
+          <li><b>Content-led headings.</b> “Roasting in the back, brewed by the cup.” replaces “About”; the words do the labelling.</li>
+          <li><b>Hairlines, not boxes.</b> Nothing is fenced twice: a card is a surface, a rule is a divider.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>The choice each pair is really making</h2>
+        <ul>
+          <li><b>Business:</b> photo-first with an action strip (A) versus sign-first with a menu of offers (B). A sells the place; B answers “what can I get here” in one screen.</li>
+          <li><b>Market:</b> a poster you read and a directory you scan (A) versus a map you navigate from and photo tiles you browse (B). A suits planning ahead; B suits “I'm nearby, what is this”.</li>
+          <li><b>Deal:</b> a ticket object with the code docked (A) versus a statement with the saving as the headline (B). A feels like something you hold; B reads fastest on a shared link.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>What is not decided here</h2>
+        <p>These are compositions, not a direction. <b>Storefront (A), Field guide (A) and Ticket (A) are now built into screens 06, 03 and 05 on the app board</b> — open the board's Mobile test to see them in the flow. The three alternatives below stay here for comparison; the four-tab shell, copy, prices and photos were not changed by the build.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="review-foot">Fort Myers edition <span>Fictional listings · Dec 2, 2026 · Layout only, not yet reviewed with Ashlee</span></footer>
+</main>
+
+<script src="layout-studies.js?v=2"></script>
+</body>
+</html>

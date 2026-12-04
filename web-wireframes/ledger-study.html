@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en" data-type="neutral">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rise Local · The ledger card on the website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,400&family=Public+Sans:ital,wght@0,300..700;1,400&family=Source+Sans+3:ital,wght@0,300..700;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="web.css?v=12">
+<style>
+  .study-board { max-width: 1320px; margin: 0 auto; padding: 34px 40px 44px }
+  .study-intro { padding-bottom: 24px }
+  .study-intro h1 { font-size: clamp(30px, 4vw, 46px); line-height: 1.03; letter-spacing: -0.045em; font-weight: 700; max-width: 18em }
+  .study-intro .premise { margin-top: 14px; max-width: 74ch; font-size: 15.5px; line-height: 1.55; color: var(--ink-2) }
+  .study-intro .hint { margin-top: 14px; font-size: 12.5px; color: var(--muted) }
+
+  .pair { padding: 28px 0 10px; border-top: 1px solid var(--board-line) }
+  .pair-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap }
+  .pair-head h2 { font-size: 22px; letter-spacing: -0.03em }
+  .pair-head p { font-size: 12.5px; line-height: 1.5; color: var(--muted); max-width: 78ch }
+  .figure { margin-top: 20px }
+  .figcap { display: flex; align-items: baseline; gap: 10px; margin-bottom: 9px; flex-wrap: wrap }
+  .figcap b { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase }
+  .figcap span { font-size: 12.5px; color: var(--muted) }
+  .figcap .dim { font: 600 11.5px/1 var(--mono); color: var(--ink-2); padding: 4px 7px; border: 1px solid var(--line); border-radius: 3px }
+  .sample { border: 1px solid var(--frame-edge); border-radius: 10px; overflow: hidden; background: var(--paper); box-shadow: 0 1px 0 #d2d5d2 }
+  .sample .site { height: auto; overflow: visible }
+  .sample .shell { padding-block: 22px 30px }
+
+  /* the app's ledger card, in the site's own tokens and type scale */
+  .ledger-list { display: grid; gap: 9px; padding-block: 2px 0 }
+  .ledger { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 14px; width: 100%; padding: 11px; border: 1px solid var(--line-soft); border-radius: 4px; background: var(--paper); text-align: left }
+  .ledger:hover { border-color: var(--ink-2) }
+  .ledger-photo { display: block; width: 72px; height: 72px; overflow: hidden; border-radius: 3px; background: var(--wash-2) }
+  .ledger-photo img { display: block; width: 100%; height: 100%; object-fit: cover }
+  .ledger-t { display: block; min-width: 0 }
+  .ledger-t b { display: block; font-size: 15px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 600 }
+  .ledger-t small { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted) }
+  .ledger-when { display: block; margin-top: 6px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.005em }
+  .ledger-tag { display: inline-block; margin-top: 7px; font-size: 10px; font-weight: 700; letter-spacing: 0.02em; padding: 3px 7px; border-radius: 3px; border: 1px solid var(--ink); color: var(--ink); background: var(--paper) }
+  .ledger-tag[data-pass] { background: var(--solid); border-color: var(--solid); color: var(--solid-ink) }
+  .ledger .chev { width: 15px; height: 15px; color: var(--muted) }
+
+  @media (max-width: 900px) {
+    .study-board { padding: 26px 22px 36px }
+  }
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.5 5 6.5 7-6.5 7"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7"/></symbol>
+</svg>
+
+<header class="review-bar">
+  <span class="project">Rise Local <span>/</span> Web wireframes <span>/</span> Same card study</span>
+  <div class="switches">
+    <a class="link" href="index.html">Back to the website board</a>
+  </div>
+</header>
+
+<main class="study-board">
+  <div class="study-intro">
+    <p class="kicker">Website · market and deal listings</p>
+    <h1>The ledger card, on the website.</h1>
+    <p class="premise">The same card the app now uses, dropped onto the website's two listing pages — and shown here inside the page furniture it would really sit in, so the width is the width. On Deals the list gets 810px beside the 210px filter rail; on Markets it gets 670px beside the 350px map. Copy, photography, type and palette are the site's own. Only the card changes: a 72px photo, the title, one line of place or business, then the date beside the time or the Free / Pass tag.</p>
+    <p class="hint">Nothing on the website board has changed. Below 900px the site stacks the rail and the map above the list, and these samples follow it, so the true-width comparison is the desktop one.</p>
+  </div>
+
+  <section class="pair">
+    <div class="pair-head">
+      <h2>Deals</h2>
+      <p>The first six of the twelve deals on <b>/fort-myers/deals</b>, inside the real 210px rail and 810px list. Same copy, same photos, same furniture in both figures.</p>
+    </div>
+
+    <figure class="figure">
+      <div class="figcap"><b>Now</b><span class="dim">list 810 · card 255×256</span><span>Three-up image-top cards: the photo recognises the business, the offer sits under it, the action in a foot.</span></div>
+      <div class="sample">
+        <div class="site" data-page="deals">
+          <div class="shell deals-layout">
+            <aside class="rail" aria-label="Filters">
+              <div>
+                <h3>Category</h3>
+                <ul>
+                  <li><button class="on" aria-pressed="true">All deals <span>12</span></button></li>
+                  <li><button aria-pressed="false">Food &amp; drink <span>6</span></button></li>
+                  <li><button aria-pressed="false">Home &amp; garden <span>3</span></button></li>
+                  <li><button aria-pressed="false">Services <span>3</span></button></li>
+                </ul>
+              </div>
+              <div>
+                <h3>Distance</h3>
+                <ul>
+                  <li><button class="on" aria-pressed="true">Within 1 mile <span>4</span></button></li>
+                  <li><button aria-pressed="false">Within 3 miles <span>9</span></button></li>
+                  <li><button aria-pressed="false">Any distance <span>12</span></button></li>
+                </ul>
+              </div>
+              <div>
+                <h3>Access</h3>
+                <button class="toggle" aria-pressed="false"><span class="box" aria-hidden="true"></span>Pass deals only</button>
+              </div>
+            </aside>
+            <div>
+              <p class="count">12 deals · nearest first</p>
+              <div class="deal-grid">
+                <button class="dcard">
+                  <span class="dcard-media hatch"></span>
+                  <span class="dcard-body"><b>10% off any brewed coffee</b><small>Corner Cup · 0.4 mi</small></span>
+                  <span class="dcard-foot"><span>Show the code</span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></span>
+                </button>
+                <button class="dcard">
+                  <span class="dcard-media hatch"><span class="tag">Pass</span></span>
+                  <span class="dcard-body"><b>Half-price glazing night</b><small>Calusa Clay Studio · 1.1 mi</small></span>
+                  <span class="dcard-foot"><span>Members only</span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></span>
+                </button>
+                <button class="dcard">
+                  <span class="dcard-media hatch"></span>
+                  <span class="dcard-body"><b>$5 off a $25 produce box</b><small>Gulf Coast Growers · 1.4 mi</small></span>
+                  <span class="dcard-foot"><span>Show the code</span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></span>
+                </button>
+                <button class="dcard">
+                  <span class="dcard-media hatch"><span class="tag">Pass</span></span>
+                  <span class="dcard-body"><b>$8 off a first cut</b><small>River District Barber · 2.2 mi</small></span>
+                  <span class="dcard-foot"><span>Members only</span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></span>
+                </button>
+                <button class="dcard">
+                  <span class="dcard-media hatch"></span>
+                  <span class="dcard-body"><b>Two-for-one bakery box</b><small>Corner Cup · 0.4 mi</small></span>
+                  <span class="dcard-foot"><span>Show the code</span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></span>
+                </button>
+                <button class="dcard">
+                  <span class="dcard-media hatch"><span class="tag">Pass</span></span>
+                  <span class="dcard-body"><b>Free plant repotting</b><small>Gulf Coast Growers · 1.4 mi</small></span>
+                  <span class="dcard-foot"><span>Members only</span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="figure">
+      <div class="figcap"><b>On the ledger card</b><span class="dim">list 810 · card 810×96</span><span>One card per row at the same 810px: 72px photo, the offer on the title line, the Free / Pass tag where the app carries its pill.</span></div>
+      <div class="sample">
+        <div class="site" data-page="deals">
+          <div class="shell deals-layout">
+            <aside class="rail" aria-label="Filters">
+              <div>
+                <h3>Category</h3>
+                <ul>
+                  <li><button class="on" aria-pressed="true">All deals <span>12</span></button></li>
+                  <li><button aria-pressed="false">Food &amp; drink <span>6</span></button></li>
+                  <li><button aria-pressed="false">Home &amp; garden <span>3</span></button></li>
+                  <li><button aria-pressed="false">Services <span>3</span></button></li>
+                </ul>
+              </div>
+              <div>
+                <h3>Distance</h3>
+                <ul>
+                  <li><button class="on" aria-pressed="true">Within 1 mile <span>4</span></button></li>
+                  <li><button aria-pressed="false">Within 3 miles <span>9</span></button></li>
+                  <li><button aria-pressed="false">Any distance <span>12</span></button></li>
+                </ul>
+              </div>
+              <div>
+                <h3>Access</h3>
+                <button class="toggle" aria-pressed="false"><span class="box" aria-hidden="true"></span>Pass deals only</button>
+              </div>
+            </aside>
+            <div>
+              <p class="count">12 deals · nearest first</p>
+              <div class="ledger-list">
+                <button class="ledger">
+                  <span class="ledger-photo"><img src="assets/cafe.jpg" alt=""></span>
+                  <span class="ledger-t"><b>10% off any brewed coffee</b><small>Corner Cup · 0.4 mi</small><span class="ledger-tag">Free</span></span>
+                  <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+                </button>
+                <button class="ledger">
+                  <span class="ledger-photo"><img src="assets/market-tents.jpg" alt=""></span>
+                  <span class="ledger-t"><b>Half-price glazing night</b><small>Calusa Clay Studio · 1.1 mi</small><span class="ledger-tag" data-pass>Pass</span></span>
+                  <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+                </button>
+                <button class="ledger">
+                  <span class="ledger-photo"><img src="assets/vendors.jpg" alt=""></span>
+                  <span class="ledger-t"><b>$5 off a $25 produce box</b><small>Gulf Coast Growers · 1.4 mi</small><span class="ledger-tag">Free</span></span>
+                  <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+                </button>
+                <button class="ledger">
+                  <span class="ledger-photo"><img src="assets/market-street.jpg" alt=""></span>
+                  <span class="ledger-t"><b>$8 off a first cut</b><small>River District Barber · 2.2 mi</small><span class="ledger-tag" data-pass>Pass</span></span>
+                  <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+                </button>
+                <button class="ledger">
+                  <span class="ledger-photo"><img src="assets/merch.jpg" alt=""></span>
+                  <span class="ledger-t"><b>Two-for-one bakery box</b><small>Corner Cup · 0.4 mi</small><span class="ledger-tag">Free</span></span>
+                  <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+                </button>
+                <button class="ledger">
+                  <span class="ledger-photo"><img src="assets/cafe.jpg" alt=""></span>
+                  <span class="ledger-t"><b>Free plant repotting</b><small>Gulf Coast Growers · 1.4 mi</small><span class="ledger-tag" data-pass>Pass</span></span>
+                  <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </figure>
+  </section>
+
+  <section class="pair">
+    <div class="pair-head">
+      <h2>Markets</h2>
+      <p>The first four markets on <b>/fort-myers/markets</b>, inside the real 670px list and 350px map.</p>
+    </div>
+
+    <figure class="figure">
+      <div class="figcap"><b>Now</b><span class="dim">list 670 · card 327×96</span><span>Two-up card with a 92 × 74 thumb: the date and time on the second line, the place on the third.</span></div>
+      <div class="sample">
+        <div class="site" data-page="markets">
+          <div class="shell map-layout">
+            <div>
+              <h2 class="group">This weekend</h2>
+              <div class="mcard-grid">
+                <button class="mcard">
+                  <span class="mcard-thumb hatch" aria-hidden="true"></span>
+                  <span class="row-t"><b>Cape Coral Sunset Market</b><small>Fri, Dec 11 · 5–9 pm</small><small>Four Freedoms Park</small></span>
+                </button>
+                <button class="mcard">
+                  <span class="mcard-thumb hatch" aria-hidden="true"></span>
+                  <span class="row-t"><b>Courtyard Saturday Market</b><small>Sat, Dec 12 · 9 am–1 pm</small><small>Courtyard Square</small></span>
+                </button>
+                <button class="mcard">
+                  <span class="mcard-thumb hatch" aria-hidden="true"></span>
+                  <span class="row-t"><b>River District Sunday Market</b><small>Sun, Dec 13 · 10 am–2 pm</small><small>Centennial Park</small></span>
+                </button>
+                <button class="mcard">
+                  <span class="mcard-thumb hatch" aria-hidden="true"></span>
+                  <span class="row-t"><b>Sanibel Farmers Market</b><small>Sun, Dec 13 · 8 am–1 pm</small><small>City Hall grounds</small></span>
+                </button>
+              </div>
+              <p class="fine">Every market is free. Dogs on leash welcome; none run on Dec 26.</p>
+            </div>
+            <aside class="map-panel" aria-label="Map of upcoming markets">
+              <div class="map-canvas hatch">
+                <span class="pin" style="left: 28%; top: 32%">1</span>
+                <span class="pin on" style="left: 54%; top: 46%">2</span>
+                <span class="pin" style="left: 34%; top: 64%">3</span>
+                <span class="pin" style="left: 70%; top: 26%">4</span>
+              </div>
+              <p class="map-note">Map of the next four markets. Click a pin to open the market.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="figure">
+      <div class="figcap"><b>On the ledger card</b><span class="dim">list 670 · card 670×96</span><span>One card per row at the same 670px, the place on the second line and the date beside the time on the bottom line, exactly as on the app's Markets tab.</span></div>
+      <div class="sample">
+        <div class="site" data-page="markets">
+          <div class="shell map-layout">
+            <div>
+              <h2 class="group">This weekend</h2>
+              <div class="ledger-list">
+                <button class="ledger">
+                  <span class="ledger-photo"><img src="assets/market-tents.jpg" alt=""></span>
+                  <span class="ledger-t"><b>Cape Coral Sunset Market</b><small>Four Freedoms Park</small><span class="ledger-when">Fri, Dec 11 · 5–9 pm</span></span>
+                  <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+                </button>
+                <button class="ledger">
+                  <span class="ledger-photo"><img src="assets/market-crowd.jpg" alt=""></span>
+                  <span class="ledger-t"><b>Courtyard Saturday Market</b><small>Courtyard Square</small><span class="ledger-when">Sat, Dec 12 · 9 am–1 pm</span></span>
+                  <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+                </button>
+                <button class="ledger">
+                  <span class="ledger-photo"><img src="assets/market-street.jpg" alt=""></span>
+                  <span class="ledger-t"><b>River District Sunday Market</b><small>Centennial Park</small><span class="ledger-when">Sun, Dec 13 · 10 am–2 pm</span></span>
+                  <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+                </button>
+                <button class="ledger">
+                  <span class="ledger-photo"><img src="assets/cafe.jpg" alt=""></span>
+                  <span class="ledger-t"><b>Sanibel Farmers Market</b><small>City Hall grounds</small><span class="ledger-when">Sun, Dec 13 · 8 am–1 pm</span></span>
+                  <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+                </button>
+              </div>
+              <p class="fine">Every market is free. Dogs on leash welcome; none run on Dec 26.</p>
+            </div>
+            <aside class="map-panel" aria-label="Map of upcoming markets">
+              <div class="map-canvas hatch">
+                <span class="pin" style="left: 28%; top: 32%">1</span>
+                <span class="pin on" style="left: 54%; top: 46%">2</span>
+                <span class="pin" style="left: 34%; top: 64%">3</span>
+                <span class="pin" style="left: 70%; top: 26%">4</span>
+              </div>
+              <p class="map-note">Map of the next four markets. Click a pin to open the market.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </figure>
+  </section>
+
+  <section class="pair">
+    <div class="pair-head">
+      <h2>What it costs</h2>
+      <p>At true width the arithmetic changes. On Deals the image-top card is 255 × 256 in a three-up row, so six deals take 534px of column height; the ledger card is 96 a row, so the same six take 621px. The grid therefore fits about 16% more deals in the same height — the ledger gives up the large photograph and buys the offer on one readable line, business and distance on the next, and the Free / Pass tag where the foot sits. On Markets both cards are 96 tall, but the mcard is 327 wide two-up and the ledger is 670 wide one per row, so the same four markets go from 208px of column to 411px beside the map. Nothing else on either page moves: rail, map, toolbar and search stay where they are.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

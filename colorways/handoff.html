@@ -1,0 +1,1342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rise Local · Colourway handoff</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink-c:#1b1d1f;--ink-2:#4b4f52;--muted-c:#72777a;--line:#c6c9c4;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--serif:"Times New Roman",Times,serif}
+html,body{margin:0;background:#fff;color:var(--ink-c);font-family:var(--sans);font-size:9pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.sheet{break-after:page;page-break-after:always;padding-top:14px}
+.sheet:last-child{break-after:auto;page-break-after:auto}
+.eyebrow{font:600 7pt/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted-c)}
+h1{font:italic 400 31pt/1.02 var(--serif);letter-spacing:-.02em;margin-top:8px}
+h2{font:italic 400 17pt/1.08 var(--serif);letter-spacing:-.015em}
+h2 span{font-style:normal;font-family:var(--mono);font-size:7pt;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-c)}
+.lead{margin-top:14px;font-size:9.5pt;line-height:1.6;color:var(--ink-2);max-width:64ch}
+.lead b{color:var(--ink-c);font-weight:600}
+.rule{height:1px;background:var(--line);margin:20px 0}
+.footnote{font:400 7pt/1.5 var(--mono);color:var(--muted-c);letter-spacing:.02em}
+
+/* cover */
+.cover-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink-c);padding-bottom:6px}
+.cover-top span:last-child{font:600 7pt/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.step{border-top:2px solid var(--ink-c);padding-top:7px}
+.step b{display:block;font:600 7pt/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted-c)}
+.step h4{font-size:9pt;margin-top:4px;letter-spacing:-.01em}
+.step p{font-size:8pt;line-height:1.45;color:var(--ink-2);margin-top:3px}
+.runners{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.runner{border:1px solid var(--line);border-radius:4px;padding:9px}
+.runner-top{display:flex;align-items:baseline;gap:7px}
+.runner-top .num{font:600 7pt/16px var(--mono);border:1px solid var(--line);border-radius:3px;min-width:18px;height:16px;display:grid;place-items:center;color:var(--ink-2)}
+.runner-top b{font-size:9.5pt;letter-spacing:-.01em}
+.runner-field{background:var(--paper);border-radius:3px;padding:9px 8px;margin-top:7px;display:flex;align-items:center;gap:10px}
+.runner-field .lockup{width:52%}
+.runner-field .contour{width:40%}
+.runner-sw{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:7px}
+.runner-sw li{height:15px;border-radius:2px;background:var(--c);border:1px solid #00000018}
+.runner-hex{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:3px;font:400 5.4pt/1.3 var(--mono);color:var(--muted-c);text-transform:uppercase}
+.runner-hex span{overflow:hidden}
+
+/* system page */
+.cols{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:start}
+table.tokens{width:100%;border-collapse:collapse;font-size:7.6pt}
+table.tokens th{text-align:left;font:600 6.6pt/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted-c);border-bottom:1px solid var(--ink-c);padding:0 6px 4px 0}
+table.tokens td{vertical-align:top;padding:5px 6px 5px 0;border-bottom:1px solid #e2e4e0;color:var(--ink-2);line-height:1.4}
+table.tokens td:first-child{font:600 7.4pt/1.4 var(--mono);color:var(--ink-c);white-space:nowrap}
+table.tokens td em{font-style:normal;color:var(--muted-c);font-family:var(--mono);font-size:6.6pt;display:block}
+.rules{display:grid;gap:7px;margin-top:12px}
+.rules li{font-size:8pt;line-height:1.45;color:var(--ink-2);padding-left:12px;position:relative}
+.rules li::before{content:"";position:absolute;left:0;top:5px;width:4px;height:4px;border:1px solid var(--ink-2);border-radius:50%}
+.rules b{color:var(--ink-c);font-weight:600}
+pre.code{font:400 6.8pt/1.55 var(--mono);background:#f6f7f4;border:1px solid var(--line);border-radius:4px;padding:9px 10px;white-space:pre;overflow:hidden;color:var(--ink-c);margin-top:10px}
+pre.code i{font-style:normal;color:var(--muted-c)}
+.markband{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.mk b{font:600 6.8pt/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:5px}
+.mk b span{color:var(--muted-c);letter-spacing:.02em;text-transform:none;font-weight:400;font-family:var(--sans);font-size:7.2pt}
+.mk-panel{background:var(--paper);color:var(--ink);border-radius:4px;padding:20px 18px;display:grid;place-items:center}
+.mk-panel .lockup{width:100%}
+.mk p{font-size:7.4pt;line-height:1.4;color:var(--ink-2);margin-top:5px}
+
+/* reference + lights */
+.context-top{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.refcard{border:1px solid var(--ink-c);border-radius:4px;overflow:hidden;margin-top:4px}
+.refcard .inner{background:#F7EEDC;padding:14px}
+.refcard .sample{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.refcard .h{font:700 12pt/1.2 var(--sans);color:#1C4A4A}
+.refcard .pill{background:#3C8A5C;color:#fff;font-size:7pt;font-weight:700;border-radius:3px;padding:2px 5px}
+.refcard .btn2{background:#3C8A5C;color:#fff;font-size:7.6pt;font-weight:600;border-radius:3px;padding:5px 9px}
+.refcard .inner small{font-size:7pt;color:#7A6B5A;display:block;margin-top:6px}
+.refcard .shelf{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:10px;border-top:1px solid var(--line);background:#fbfbf9}
+.refcard .shelf i{display:block;height:20px;border-radius:2px;border:1px solid #00000014}
+.refcard .shelf b{display:block;font-size:6.6pt;margin-top:3px;font-weight:600}
+.refcard .shelf small{display:block;font:400 5.6pt/1.3 var(--mono);color:var(--muted-c);text-transform:uppercase}
+.lights{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-top:9px}
+.light{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fbfbf9}
+.light i{display:block;height:44px;background:var(--tone);border-bottom:1px solid #00000014}
+.light b{display:block;font-size:8pt;padding:5px 7px 0}
+.light small{display:block;font:400 6pt/1.4 var(--mono);color:var(--muted-c);padding:0 7px;text-transform:uppercase}
+.light em{display:block;font-style:normal;font-size:6.9pt;line-height:1.38;color:var(--ink-2);padding:3px 7px 7px}
+
+/* group sheets */
+.group-head h2{line-height:1.18}
+.group-head{border-bottom:1px solid var(--ink-c);padding-bottom:8px;margin-bottom:14px}
+.group-head p{font-size:8.4pt;line-height:1.5;color:var(--ink-2);margin-top:6px;max-width:86ch}
+.group-head.cont{border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pal{border:1px solid var(--line);border-radius:4px;padding:10px;background:#fff;break-inside:avoid;display:flex;flex-direction:column}
+.pal-top{display:flex;gap:7px;align-items:flex-start;min-height:38px}
+.num{font:600 6.8pt/15px var(--mono);border:1px solid var(--line);border-radius:3px;min-width:17px;height:15px;display:grid;place-items:center;color:var(--ink-2);flex:none}
+.pal-id h3{font-size:9.4pt;line-height:1.2;letter-spacing:-.01em;display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.pick{font-size:5.6pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#dfe2dc;color:#3e4a40;border-radius:2px;padding:1px 4px}
+.pal-id p{font-size:7pt;line-height:1.4;color:var(--muted-c);margin-top:2px}
+.field{background:var(--paper);color:var(--ink);border:1px solid #00000014;border-radius:3px;padding:9px 10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px}
+.field .lockup{width:74%;max-width:230px}
+.field .chip{background:var(--sun);color:var(--tag);font-size:6.2pt;font-weight:700;padding:2px 4px;border-radius:2px;white-space:nowrap;flex:none}
+.field.second-mark{padding:7px 10px 9px;margin-top:5px}
+.field.second-mark .lockup{width:60%;max-width:180px}
+.mlabel{font:600 5.8pt/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.62}
+.applied{display:flex;align-items:center;gap:5px;margin-top:5px;background:var(--paper);border:1px solid #00000014;border-radius:3px;padding:6px 8px}
+.btn{background:var(--ink);color:var(--paper);border-radius:3px;font-size:7pt;font-weight:600;padding:4px 7px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);opacity:.75}
+.link{font-size:7pt;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:2px;margin-left:2px}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:8px}
+.sw i{display:block;height:20px;border-radius:2px;border:1px solid #00000014}
+.sw b{display:block;font-size:6.2pt;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw small{display:block;font:400 5.6pt/1.3 var(--mono);color:var(--muted-c);text-transform:uppercase}
+.pal-foot{display:flex;align-items:center;gap:4px;margin-top:6px;padding-top:4px;border-top:1px solid #eceded;font:400 6.2pt/1.3 var(--mono);color:var(--ink-2);text-transform:uppercase;letter-spacing:.02em}
+.pal-foot .dot{color:var(--line)}
+.pal-foot .ok{margin-left:auto;color:#3e6b4a;font-weight:600}
+
+/* appendix */
+table.index{width:100%;border-collapse:collapse;font:400 6.4pt/1.45 var(--mono)}
+table.index th{text-align:left;font:600 6pt/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted-c);border-bottom:1px solid var(--ink-c);padding:0 4px 3px 0}
+table.index td{padding:2.4px 4px 2.4px 0;border-bottom:1px solid #eceded;white-space:nowrap}
+table.index td.name{font-family:var(--sans);font-size:7pt;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+table.index tr.pickrow td.name{font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.idxhead{margin-bottom:9px;border-bottom:1px solid var(--ink-c);padding-bottom:6px}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="mark-daybreak" viewBox="-15 -15 490 125"><defs><clipPath id="db-inside-o" clipPathUnits="userSpaceOnUse"><path d="M829 654Q829 796 778.5 867.0Q728 938 633 938Q550 938 476.5 887.0Q403 836 350 721Q309 634 290.0 527.5Q271 421 271 331Q271 188 320.5 114.5Q370 41 470 41Q559 41 628.0 97.0Q697 153 740 239Q783 323 806.0 431.5Q829 540 829 654Z" /></clipPath><clipPath id="db-inside-sun" clipPathUnits="userSpaceOnUse"><path d="M135 -150 V-12 C135 150 281 284 464 284 C647 284 793 156 793 -12 V-150 Z" /></clipPath></defs><g style="fill:var(--ink)" transform="translate(9 9)"><g transform="translate(1.2695 75.5859) scale(1)"><path transform="translate(0 0) scale(0.0488 -0.0488)" d="M1370 66 1354 0H995Q910 202 834.5 345.5Q759 489 675 646H527L421 188Q419 180 417.5 169.0Q416 158 416 153Q416 130 424.5 113.0Q433 96 455 86Q469 80 514.5 73.5Q560 67 590 66L574 0H-26L-10 66Q15 68 61.0 73.0Q107 78 127 86Q163 100 182.0 126.5Q201 153 208 188L447 1224Q449 1234 450.5 1244.5Q452 1255 452 1265Q452 1286 444.0 1302.0Q436 1318 414 1327Q393 1335 353.0 1343.0Q313 1351 287 1353L302 1419H940Q1026 1419 1097.0 1402.0Q1168 1385 1216 1355Q1269 1323 1299.5 1271.0Q1330 1219 1330 1148Q1330 1054 1295.0 976.5Q1260 899 1200 844Q1137 787 1057.0 749.5Q977 712 881 690Q959 539 1008.0 451.0Q1057 363 1123 234Q1157 169 1184.0 140.5Q1211 112 1241 95Q1266 81 1306.0 74.0Q1346 67 1370 66ZM1084 1127Q1084 1229 1021.5 1286.0Q959 1343 846 1343H687L546 727H688Q852 727 968.0 841.5Q1084 956 1084 1127Z" /><path transform="translate(67.766 0) scale(0.0488 -0.0488)" d="M551 109 536 45Q444 8 389.0 -6.5Q334 -21 295 -21Q215 -21 175.0 20.5Q135 62 135 123Q135 146 139.0 171.0Q143 196 152 234L258 659Q266 694 273.5 734.0Q281 774 281 802Q281 858 262.5 876.5Q244 895 187 895Q165 895 128.5 888.0Q92 881 73 876L88 940Q166 975 228.0 992.0Q290 1009 326 1009Q408 1009 445.0 970.0Q482 931 482 865Q482 847 478.0 816.0Q474 785 466 754L359 329Q349 290 341.5 252.5Q334 215 334 191Q334 134 359.5 113.0Q385 92 442 92Q461 92 496.5 97.0Q532 102 551 109ZM622 1387Q622 1330 585.0 1287.5Q548 1245 493 1245Q442 1245 405.0 1285.5Q368 1326 368 1378Q368 1433 405.0 1474.0Q442 1515 493 1515Q550 1515 586.0 1476.5Q622 1438 622 1387Z" /><path transform="translate(95.1023 0) scale(0.0488 -0.0488)" d="M362 -29Q214 -29 115.5 23.5Q17 76 17 161Q17 201 46.0 236.0Q75 271 117 271Q157 271 181.5 252.5Q206 234 220 209Q235 183 246.5 147.0Q258 111 266 88Q281 71 307.5 56.5Q334 42 384 42Q492 42 547.5 96.0Q603 150 603 242Q603 310 551.0 350.5Q499 391 396 425Q359 437 309.0 461.5Q259 486 229 514Q193 546 171.0 590.0Q149 634 149 694Q149 822 263.5 915.5Q378 1009 545 1009Q584 1009 629.0 1005.0Q674 1001 728 983Q775 967 808.0 935.5Q841 904 841 854Q841 813 813.5 779.5Q786 746 741 746Q704 746 680.0 762.0Q656 778 640 805Q624 832 614.0 863.0Q604 894 592 924Q573 932 558.0 935.0Q543 938 518 938Q420 938 369.5 885.5Q319 833 319 761Q319 691 364.5 655.5Q410 620 515 582Q651 533 712.5 470.0Q774 407 774 314Q774 162 657.0 66.5Q540 -29 362 -29Z" /><path transform="translate(135.8176 0) scale(0.0488 -0.0488)" d="M926 801Q926 695 859.5 619.0Q793 543 666 498Q573 464 478.0 443.0Q383 422 268 408Q268 250 326.5 166.5Q385 83 498 83Q598 83 674.5 133.0Q751 183 825 282L882 240Q802 118 682.0 45.0Q562 -28 433 -28Q256 -28 162.5 71.0Q69 170 69 352Q69 478 108.5 592.5Q148 707 224 802Q298 895 405.5 952.0Q513 1009 643 1009Q787 1009 856.5 950.5Q926 892 926 801ZM742 826Q742 865 731.0 887.5Q720 910 703 921Q685 933 665.0 936.0Q645 939 624 939Q504 939 402.5 807.0Q301 675 274 478Q344 488 432.0 506.5Q520 525 578 555Q661 598 701.5 665.5Q742 733 742 826Z" /><g transform="translate(204.2531 0) scale(1)"><path transform="translate(0 0) scale(0.0488 -0.0488)" d="M1211 422 1084 0H-25L-10 66Q15 68 61.0 73.0Q107 78 128 86Q164 100 182.5 126.5Q201 153 208 188L445 1214Q447 1223 448.5 1232.5Q450 1242 450 1251Q450 1271 441.5 1287.5Q433 1304 411 1316Q391 1328 352.5 1339.0Q314 1350 287 1353L302 1419H901L886 1353Q863 1352 819.5 1344.5Q776 1337 743 1327Q704 1314 686.0 1285.0Q668 1256 660 1224L438 261Q430 226 425.5 199.5Q421 173 421 156Q421 101 465.5 87.0Q510 73 628 73Q694 73 778.5 84.5Q863 96 896 126Q947 171 1024.5 265.5Q1102 360 1140 422Z" /><path transform="translate(57.9516 0) scale(0.0488 -0.0488)" d="M1033 616Q1033 498 993.0 380.0Q953 262 877 173Q800 81 691.5 25.5Q583 -30 440 -30Q274 -30 170.5 77.0Q67 184 67 365Q67 498 111.0 613.0Q155 728 229 815Q304 902 414.5 955.5Q525 1009 654 1009Q832 1009 932.5 900.5Q1033 792 1033 616ZM829 654Q829 796 778.5 867.0Q728 938 633 938Q550 938 476.5 887.0Q403 836 350 721Q309 634 290.0 527.5Q271 421 271 331Q271 188 320.5 114.5Q370 41 470 41Q559 41 628.0 97.0Q697 153 740 239Q783 323 806.0 431.5Q829 540 829 654Z" /><path transform="translate(109.2625 0) scale(0.0488 -0.0488)" d="M445 -28Q270 -28 168.5 74.0Q67 176 67 364Q67 489 105.5 603.5Q144 718 213 807Q282 896 387.5 952.5Q493 1009 622 1009Q765 1009 839.5 948.5Q914 888 914 796Q914 727 881.5 675.0Q849 623 784 623Q730 623 703.0 650.0Q676 677 676 710Q676 742 698.0 797.5Q720 853 733 887Q722 914 684.0 926.5Q646 939 605 939Q469 939 370.5 780.5Q272 622 272 392Q272 250 335.5 166.5Q399 83 507 83Q604 83 679.5 135.0Q755 187 824 282L881 240Q812 131 693.5 51.5Q575 -28 445 -28Z" /><path transform="translate(152.2238 0) scale(0.0488 -0.0488)" d="M696 132H689Q667 114 636.5 86.5Q606 59 565 34Q526 9 480.0 -9.5Q434 -28 380 -28Q235 -28 152.5 76.0Q70 180 70 360Q70 484 116.0 601.0Q162 718 243 811Q320 900 426.0 954.5Q532 1009 644 1009Q715 1009 779.5 990.0Q844 971 881 947L1064 994L1076 979L924 334Q916 303 907.5 258.5Q899 214 899 193Q899 136 923.0 116.0Q947 96 1004 96Q1023 96 1058.0 102.0Q1093 108 1112 115L1097 51Q1007 15 963.0 -1.0Q919 -17 856 -17Q784 -17 742.0 25.0Q700 67 696 132ZM839 764Q839 797 832.0 827.0Q825 857 803 883Q783 908 748.0 923.0Q713 938 660 938Q587 938 518.0 890.0Q449 842 394 761Q342 685 309.0 577.0Q276 469 276 358Q276 297 283.0 250.0Q290 203 310 164Q329 126 365.0 105.0Q401 84 456 84Q512 84 573.5 115.5Q635 147 712 226Z" /><path transform="translate(207.0992 0) scale(0.0488 -0.0488)" d="M600 1533 321 329Q312 291 304.0 253.0Q296 215 296 191Q296 134 321.5 113.0Q347 92 404 92Q424 92 463.5 97.0Q503 102 523 109L508 45Q418 9 369.5 -6.0Q321 -21 260 -21Q180 -21 138.5 20.5Q97 62 97 123Q97 146 101.5 171.0Q106 196 114 234L357 1287Q364 1318 366.5 1330.0Q369 1342 369 1360Q369 1396 357.0 1415.5Q345 1435 323 1445Q302 1454 270.0 1457.0Q238 1460 205 1464L219 1525L590 1548Z" /><g transform="translate(57.9516 0) scale(0.0488 -0.0488)" id="db-sun-in-o"><g clip-path="url(#db-inside-o)"><path id="db-sun" style="fill:var(--sun)" d="M135 -150 V-12 C135 150 281 284 464 284 C647 284 793 156 793 -12 V-150 Z" /><g clip-path="url(#db-inside-sun)"><path id="db-dawn-light" style="fill:var(--sun-hi)" d="M303 62 Q328 179 366 277 Q389 281 408 283 Q352 181 303 62 Z" /><path id="db-long-ray" style="fill:var(--sun-hi)" d="M303 62 Q423 210 506 283 L543 278 Q441 215 303 62 Z" /><path id="db-wide-shadow" style="fill:var(--sun-mid)" d="M303 62 Q532 121 685 210 C750 169 791 100 805 43 Q577 86 303 62 Z" /><path id="db-lower-shadow" style="fill:var(--sun-lo)" d="M303 62 Q519 85 785 80 L814 -85 L412 -100 Q502 5 617 40 Q461 56 303 62 Z" /></g></g></g></g></g></g></symbol><symbol id="mark-contour" viewBox="-15 -15 490 125"><defs><clipPath id="ct-inside-o" clipPathUnits="userSpaceOnUse"><path d="M829 654Q829 796 778.5 867.0Q728 938 633 938Q550 938 476.5 887.0Q403 836 350 721Q309 634 290.0 527.5Q271 421 271 331Q271 188 320.5 114.5Q370 41 470 41Q559 41 628.0 97.0Q697 153 740 239Q783 323 806.0 431.5Q829 540 829 654Z" /></clipPath><clipPath id="ct-inside-sun" clipPathUnits="userSpaceOnUse"><path d="M135 -150 V-12 C135 150 281 284 464 284 C647 284 793 156 793 -12 V-150 Z" /></clipPath></defs><g style="fill:var(--ink)" transform="translate(9 9)"><g transform="translate(1.2695 75.5859) scale(1)"><path transform="translate(0 0) scale(0.0488 -0.0488)" d="M1370 66 1354 0H995Q910 202 834.5 345.5Q759 489 675 646H527L421 188Q419 180 417.5 169.0Q416 158 416 153Q416 130 424.5 113.0Q433 96 455 86Q469 80 514.5 73.5Q560 67 590 66L574 0H-26L-10 66Q15 68 61.0 73.0Q107 78 127 86Q163 100 182.0 126.5Q201 153 208 188L447 1224Q449 1234 450.5 1244.5Q452 1255 452 1265Q452 1286 444.0 1302.0Q436 1318 414 1327Q393 1335 353.0 1343.0Q313 1351 287 1353L302 1419H940Q1026 1419 1097.0 1402.0Q1168 1385 1216 1355Q1269 1323 1299.5 1271.0Q1330 1219 1330 1148Q1330 1054 1295.0 976.5Q1260 899 1200 844Q1137 787 1057.0 749.5Q977 712 881 690Q959 539 1008.0 451.0Q1057 363 1123 234Q1157 169 1184.0 140.5Q1211 112 1241 95Q1266 81 1306.0 74.0Q1346 67 1370 66ZM1084 1127Q1084 1229 1021.5 1286.0Q959 1343 846 1343H687L546 727H688Q852 727 968.0 841.5Q1084 956 1084 1127Z" /><path transform="translate(67.766 0) scale(0.0488 -0.0488)" d="M551 109 536 45Q444 8 389.0 -6.5Q334 -21 295 -21Q215 -21 175.0 20.5Q135 62 135 123Q135 146 139.0 171.0Q143 196 152 234L258 659Q266 694 273.5 734.0Q281 774 281 802Q281 858 262.5 876.5Q244 895 187 895Q165 895 128.5 888.0Q92 881 73 876L88 940Q166 975 228.0 992.0Q290 1009 326 1009Q408 1009 445.0 970.0Q482 931 482 865Q482 847 478.0 816.0Q474 785 466 754L359 329Q349 290 341.5 252.5Q334 215 334 191Q334 134 359.5 113.0Q385 92 442 92Q461 92 496.5 97.0Q532 102 551 109ZM622 1387Q622 1330 585.0 1287.5Q548 1245 493 1245Q442 1245 405.0 1285.5Q368 1326 368 1378Q368 1433 405.0 1474.0Q442 1515 493 1515Q550 1515 586.0 1476.5Q622 1438 622 1387Z" /><path transform="translate(95.1023 0) scale(0.0488 -0.0488)" d="M362 -29Q214 -29 115.5 23.5Q17 76 17 161Q17 201 46.0 236.0Q75 271 117 271Q157 271 181.5 252.5Q206 234 220 209Q235 183 246.5 147.0Q258 111 266 88Q281 71 307.5 56.5Q334 42 384 42Q492 42 547.5 96.0Q603 150 603 242Q603 310 551.0 350.5Q499 391 396 425Q359 437 309.0 461.5Q259 486 229 514Q193 546 171.0 590.0Q149 634 149 694Q149 822 263.5 915.5Q378 1009 545 1009Q584 1009 629.0 1005.0Q674 1001 728 983Q775 967 808.0 935.5Q841 904 841 854Q841 813 813.5 779.5Q786 746 741 746Q704 746 680.0 762.0Q656 778 640 805Q624 832 614.0 863.0Q604 894 592 924Q573 932 558.0 935.0Q543 938 518 938Q420 938 369.5 885.5Q319 833 319 761Q319 691 364.5 655.5Q410 620 515 582Q651 533 712.5 470.0Q774 407 774 314Q774 162 657.0 66.5Q540 -29 362 -29Z" /><path transform="translate(135.8176 0) scale(0.0488 -0.0488)" d="M926 801Q926 695 859.5 619.0Q793 543 666 498Q573 464 478.0 443.0Q383 422 268 408Q268 250 326.5 166.5Q385 83 498 83Q598 83 674.5 133.0Q751 183 825 282L882 240Q802 118 682.0 45.0Q562 -28 433 -28Q256 -28 162.5 71.0Q69 170 69 352Q69 478 108.5 592.5Q148 707 224 802Q298 895 405.5 952.0Q513 1009 643 1009Q787 1009 856.5 950.5Q926 892 926 801ZM742 826Q742 865 731.0 887.5Q720 910 703 921Q685 933 665.0 936.0Q645 939 624 939Q504 939 402.5 807.0Q301 675 274 478Q344 488 432.0 506.5Q520 525 578 555Q661 598 701.5 665.5Q742 733 742 826Z" /><g transform="translate(204.2531 0) scale(1)"><path transform="translate(0 0) scale(0.0488 -0.0488)" d="M1211 422 1084 0H-25L-10 66Q15 68 61.0 73.0Q107 78 128 86Q164 100 182.5 126.5Q201 153 208 188L445 1214Q447 1223 448.5 1232.5Q450 1242 450 1251Q450 1271 441.5 1287.5Q433 1304 411 1316Q391 1328 352.5 1339.0Q314 1350 287 1353L302 1419H901L886 1353Q863 1352 819.5 1344.5Q776 1337 743 1327Q704 1314 686.0 1285.0Q668 1256 660 1224L438 261Q430 226 425.5 199.5Q421 173 421 156Q421 101 465.5 87.0Q510 73 628 73Q694 73 778.5 84.5Q863 96 896 126Q947 171 1024.5 265.5Q1102 360 1140 422Z" /><path transform="translate(57.9516 0) scale(0.0488 -0.0488)" d="M1033 616Q1033 498 993.0 380.0Q953 262 877 173Q800 81 691.5 25.5Q583 -30 440 -30Q274 -30 170.5 77.0Q67 184 67 365Q67 498 111.0 613.0Q155 728 229 815Q304 902 414.5 955.5Q525 1009 654 1009Q832 1009 932.5 900.5Q1033 792 1033 616ZM829 654Q829 796 778.5 867.0Q728 938 633 938Q550 938 476.5 887.0Q403 836 350 721Q309 634 290.0 527.5Q271 421 271 331Q271 188 320.5 114.5Q370 41 470 41Q559 41 628.0 97.0Q697 153 740 239Q783 323 806.0 431.5Q829 540 829 654Z" /><path transform="translate(109.2625 0) scale(0.0488 -0.0488)" d="M445 -28Q270 -28 168.5 74.0Q67 176 67 364Q67 489 105.5 603.5Q144 718 213 807Q282 896 387.5 952.5Q493 1009 622 1009Q765 1009 839.5 948.5Q914 888 914 796Q914 727 881.5 675.0Q849 623 784 623Q730 623 703.0 650.0Q676 677 676 710Q676 742 698.0 797.5Q720 853 733 887Q722 914 684.0 926.5Q646 939 605 939Q469 939 370.5 780.5Q272 622 272 392Q272 250 335.5 166.5Q399 83 507 83Q604 83 679.5 135.0Q755 187 824 282L881 240Q812 131 693.5 51.5Q575 -28 445 -28Z" /><path transform="translate(152.2238 0) scale(0.0488 -0.0488)" d="M696 132H689Q667 114 636.5 86.5Q606 59 565 34Q526 9 480.0 -9.5Q434 -28 380 -28Q235 -28 152.5 76.0Q70 180 70 360Q70 484 116.0 601.0Q162 718 243 811Q320 900 426.0 954.5Q532 1009 644 1009Q715 1009 779.5 990.0Q844 971 881 947L1064 994L1076 979L924 334Q916 303 907.5 258.5Q899 214 899 193Q899 136 923.0 116.0Q947 96 1004 96Q1023 96 1058.0 102.0Q1093 108 1112 115L1097 51Q1007 15 963.0 -1.0Q919 -17 856 -17Q784 -17 742.0 25.0Q700 67 696 132ZM839 764Q839 797 832.0 827.0Q825 857 803 883Q783 908 748.0 923.0Q713 938 660 938Q587 938 518.0 890.0Q449 842 394 761Q342 685 309.0 577.0Q276 469 276 358Q276 297 283.0 250.0Q290 203 310 164Q329 126 365.0 105.0Q401 84 456 84Q512 84 573.5 115.5Q635 147 712 226Z" /><path transform="translate(207.0992 0) scale(0.0488 -0.0488)" d="M600 1533 321 329Q312 291 304.0 253.0Q296 215 296 191Q296 134 321.5 113.0Q347 92 404 92Q424 92 463.5 97.0Q503 102 523 109L508 45Q418 9 369.5 -6.0Q321 -21 260 -21Q180 -21 138.5 20.5Q97 62 97 123Q97 146 101.5 171.0Q106 196 114 234L357 1287Q364 1318 366.5 1330.0Q369 1342 369 1360Q369 1396 357.0 1415.5Q345 1435 323 1445Q302 1454 270.0 1457.0Q238 1460 205 1464L219 1525L590 1548Z" /><g transform="translate(57.9516 0) scale(0.0488 -0.0488)" id="ct-sun-in-o"><g clip-path="url(#ct-inside-o)"><path id="ct-sun" style="fill:var(--sun)" d="M135 -150 V-12 C135 150 281 284 464 284 C647 284 793 156 793 -12 V-150 Z" /><g clip-path="url(#ct-inside-sun)"><path id="ct-reflected-light" style="fill:var(--sun-hi)" d="M153 100 C265 249 398 296 568 271 C451 287 324 243 235 159 C191 117 166 95 153 100 Z" /><path id="ct-rounded-shadow" style="fill:var(--sun-mid)" d="M351 -30 C492 46 590 143 611 254 C686 233 768 154 818 73 L832 -90 Z" /><path id="ct-cut-one" style="fill:var(--sun-lo)" d="M441 39 C535 83 603 158 626 230 C619 163 572 95 498 54 C475 42 453 36 441 39 Z" /><path id="ct-cut-two" style="fill:var(--sun-lo)" d="M490 37 C582 81 649 148 665 210 C661 154 611 90 547 51 C524 38 503 33 490 37 Z" /></g></g></g></g></g></g></symbol></svg>
+
+<section class="sheet">
+  <div class="cover-top">
+    <span class="eyebrow">Rise Local</span>
+    <span>Colourway handoff · 2 Dec 2026</span>
+  </div>
+  <h1>Twenty-nine colourways,<br>specified for skinning.</h1>
+  <p class="lead">This is the colour layer only. The marks, the type and the layout are the ones already on the wireframe boards, so every palette below is the same page in different clothes and any of them can be dropped onto a wireframe without redesigning it. Two are <b>Trey's picks</b> (Night Sea, Evergreen &amp; Citrus). One group tests whether green was ever the problem. One group leaves green entirely. <b>Every card carries both lockups</b> — Daybreak and Contour — because they are the same lettering with a different sun and the palette has to work for both.</p>
+
+  <div class="rule"></div>
+
+  <p class="eyebrow">How to use it</p>
+  <div class="steps">
+    <div class="step"><b>01</b><h4>Pick a palette</h4><p>Every card lists the five tokens a wireframe needs. Ratios are printed, not estimated.</p></div>
+    <div class="step"><b>02</b><h4>Set the tokens</h4><p>Paste the CSS block on page 2, swap five hexes. Nothing else in the layout changes.</p></div>
+    <div class="step"><b>03</b><h4>Give the accent one job</h4><p>The sun in the lockup and the deal chip. Never a button fill, never a heading.</p></div>
+    <div class="step"><b>04</b><h4>Keep cards chalk</h4><p>On every field palette, cards and images sit on #FAFBF7, not on the type colour.</p></div>
+  </div>
+
+  <div class="rule"></div>
+
+  <p class="eyebrow">The four front-runners · two picks, two ways out of green</p>
+  <div class="runners">
+<div class="runner" style="--ink:#EFE7D6;--paper:#10343A;--sun:#D8A25C;--sun-hi:#E7C59A;--second:#2E6B6B;--muted:#A9B0A9">
+  <div class="runner-top"><span class="num">02</span><b>Night Sea</b></div>
+  <div class="runner-field">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak"/></svg>
+    <svg class="lockup contour" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-contour"/></svg>
+  </div>
+  <ul class="runner-sw">
+    <li style="--c:#EFE7D6"></li><li style="--c:#2E6B6B"></li><li style="--c:#D8A25C"></li><li style="--c:#10343A"></li><li style="--c:#A9B0A9"></li>
+  </ul>
+  <p class="runner-hex"><span>#EFE7D6</span><span>#2E6B6B</span><span>#D8A25C</span><span>#10343A</span><span>#A9B0A9</span></p>
+</div>
+<div class="runner" style="--ink:#F7EFDF;--paper:#143A2C;--sun:#D6C34F;--sun-hi:#E6DA92;--second:#3F6B4E;--muted:#9FAF9E">
+  <div class="runner-top"><span class="num">03</span><b>Evergreen & Citrus</b></div>
+  <div class="runner-field">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak"/></svg>
+    <svg class="lockup contour" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-contour"/></svg>
+  </div>
+  <ul class="runner-sw">
+    <li style="--c:#F7EFDF"></li><li style="--c:#3F6B4E"></li><li style="--c:#D6C34F"></li><li style="--c:#143A2C"></li><li style="--c:#9FAF9E"></li>
+  </ul>
+  <p class="runner-hex"><span>#F7EFDF</span><span>#3F6B4E</span><span>#D6C34F</span><span>#143A2C</span><span>#9FAF9E</span></p>
+</div>
+<div class="runner" style="--ink:#F3F4F1;--paper:#16295C;--sun:#D9A441;--sun-hi:#E7C789;--second:#3A5AA8;--muted:#9FA8BC">
+  <div class="runner-top"><span class="num">19</span><b>Civic Cobalt</b></div>
+  <div class="runner-field">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak"/></svg>
+    <svg class="lockup contour" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-contour"/></svg>
+  </div>
+  <ul class="runner-sw">
+    <li style="--c:#F3F4F1"></li><li style="--c:#3A5AA8"></li><li style="--c:#D9A441"></li><li style="--c:#16295C"></li><li style="--c:#9FA8BC"></li>
+  </ul>
+  <p class="runner-hex"><span>#F3F4F1</span><span>#3A5AA8</span><span>#D9A441</span><span>#16295C</span><span>#9FA8BC</span></p>
+</div>
+<div class="runner" style="--ink:#F5F5F2;--paper:#141414;--sun:#E9A13B;--sun-hi:#F1C585;--second:#3A3A38;--muted:#A6A6A1">
+  <div class="runner-top"><span class="num">22</span><b>Ink & Marigold</b></div>
+  <div class="runner-field">
+    <svg class="lockup" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-daybreak"/></svg>
+    <svg class="lockup contour" viewBox="-15 -15 490 125" aria-hidden="true"><use href="#mark-contour"/></svg>
+  </div>
+  <ul class="runner-sw">
+    <li style="--c:#F5F5F2"></li><li style="--c:#3A3A38"></li><li style="--c:#E9A13B"></li><li style="--c:#141414"></li><li style="--c:#A6A6A1"></li>
+  </ul>
+  <p class="runner-hex"><span>#F5F5F2</span><span>#3A3A38</span><span>#E9A13B</span><span>#141414</span><span>#A6A6A1</span></p>
+</div>
+  </div>
+</section>
+<section class="sheet">
+  <div class="group-head">
+    <h2>Five tokens, two marks.</h2>
+    <p>Whole system. A palette is five hexes; the marks take their sun from three of them. Name the variables however a wireframe already does — only the five values change, never the layout.</p>
+  </div>
+
+  <div class="cols">
+    <div>
+      <table class="tokens">
+        <tr><th>Token</th><th>What it is</th><th>Where it lands</th></tr>
+        <tr><td>--paper<em>Surface</em></td><td>The page. On a field palette it is the big colour; on a light palette it is the page itself.</td><td>Screen background, poster ground, section bands.</td></tr>
+        <tr><td>--ink<em>Ink</em></td><td>All lettering and the primary action. On a field it is the light type; on a light palette it is the dark type.</td><td>Headings, body, the one filled button, active tab.</td></tr>
+        <tr><td>--second<em>Brand</em></td><td>The mid-tone of the brand hue. Never the star, always the support.</td><td>Secondary fills, chart bars, icon marks, hover.</td></tr>
+        <tr><td>--sun<em>Accent</em></td><td>One accent per palette. Three derived tones come from it, listed on page 2 right.</td><td>The sun in both lockups, the deal chip. Nothing else.</td></tr>
+        <tr><td>--muted<em>Muted</em></td><td>Quiet text and hairlines. Tuned to clear 4.5:1 at small sizes.</td><td>Meta, dates, distances, dividers, placeholders.</td></tr>
+        <tr><td>--card<em>Card</em></td><td>Not part of the palette: chalk #FAFBF7 on every field, so photos and chips have a neutral to sit on.</td><td>Listing cards, market cards, image wells.</td></tr>
+      </table>
+      <ul class="rules">
+        <li><b>One accent, one job.</b> Buttons are ink-on-paper (or paper-on-ink when the page is dark). The accent only ever appears in the sun and the deal chip; that is what stops the current look reading as busy.</li>
+        <li><b>Cream is retired.</b> Chalk (#F7F8F3) replaces label paper everywhere except 02 Night Sea and 03 Evergreen &amp; Citrus, which keep a warm off-white because you picked them with it.</li>
+        <li><b>Contrast floors.</b> Lettering on surface ≥ 7:1; chip text on the accent ≥ 4.5:1. Every card in this document clears both, and each card prints its numbers.</li>
+        <li><b>Both marks, always.</b> Daybreak and Contour share lettering and tokens; only the sun's internal shapes differ. If a palette works for one, it works for the other.</li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="eyebrow">Copy-paste · Night Sea, the default candidate</p>
+      <pre class="code"><i>/* Night Sea — text 10.8:1, chip 7.4:1 */</i>
+:root {
+  --paper:   #10343A;  <i>/* surface */</i>
+  --ink:     #EFE7D6;  <i>/* lettering */</i>
+  --second:  #2E6B6B;  <i>/* brand */</i>
+  --sun:     #D8A25C;  <i>/* accent */</i>
+  --sun-hi:  #E7C59A;
+  --sun-mid: #AD824A;
+  --sun-lo:  #866439;
+  --muted:   #A9B0A9;
+  --card:    #FAFBF7;
+}</pre>
+
+    </div>
+  </div>
+
+  <div class="markband">
+    <div class="mk" style="--ink:#EFE7D6;--paper:#10343A;--sun:#D8A25C;--sun-hi:#E7C59A;--sun-mid:#AD824A;--sun-lo:#866439">
+      <b>Daybreak <span>dawn rays inside the sun — the warmer cut</span></b>
+      <div class="mk-panel">
+        <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak"><use href="#mark-daybreak"/></svg>
+      </div>
+      <p>Sun fills with four tones — light, mid and deep shadow off the accent.</p>
+    </div>
+    <div class="mk" style="--ink:#EFE7D6;--paper:#10343A;--sun:#D8A25C;--sun-hi:#E7C59A;--sun-mid:#AD824A;--sun-lo:#866439">
+      <b>Contour <span>topographic lines inside the sun — same lettering</span></b>
+      <div class="mk-panel">
+        <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour"><use href="#mark-contour"/></svg>
+      </div>
+      <p>Same three accent tokens; only the shapes inside the sun change.</p>
+    </div>
+  </div>
+  <p class="footnote" style="margin-top:9px">Both symbols take --ink for lettering and --sun / --sun-hi / --sun-mid / --sun-lo for the sun, so swapping five hexes moves both marks at once. Shown here on 02 Night Sea.</p>
+</section>
+<section class="sheet">
+  <div class="group-head">
+    <h2>The starting point, and a light that isn't cream.</h2>
+    <p>01 is the app as it renders today, on the same card as everything else, so it can be pointed at. Below it are the six replacements for label paper.</p>
+  </div>
+  <div class="context-top">
+    <article class="pal" style="--ink:#1C4A4A;--paper:#F7EEDC;--second:#3C8A5C;--sun:#C9924A;--sun-hi:#DEBB8F;--sun-mid:#A1753B;--sun-lo:#7D5B2E;--muted:#7A6B5A;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">01</span>
+    <div class="pal-id">
+      <h3>Grove, as shipped</h3>
+      <p>What the app renders today: Grove green on label paper, amber sun, cream everywhere. The picture Ashlee is reacting to.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Grove Ink</b><small>#1C4A4A</small></li>
+    <li><i style="background:var(--second)"></i><b>Grove Green</b><small>#3C8A5C</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#C9924A</small></li>
+    <li><i style="background:var(--paper)"></i><b>Label Paper</b><small>#F7EEDC</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#7A6B5A</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 8.6:1</span><span class="dot">·</span><span>chip 6.2:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+    <div>
+      <p class="eyebrow">The diagnosis, in one line</p>
+      <p class="lead" style="margin-top:6px;font-size:8.8pt">Warm cream page, deep teal headings, and one mid-green #3C8A5C on every action, with no dark surface anywhere. The cream carries the whole brand and the green sits on top of it as a wash — that is the thing to leave, whether or not green survives.</p>
+      <p class="eyebrow" style="margin-top:14px">What every palette in here changes</p>
+      <ul class="rules" style="margin-top:8px">
+        <li><b>Cream becomes chalk</b> #F7F8F3, except on 02 and 03, which you picked with a warm off-white.</li>
+        <li><b>Green stops being the button.</b> The action is ink; the accent is the sun and the deal chip only.</li>
+        <li><b>The page holds the brand,</b> either as a committed field or as clean paper — not as a tint over beige.</li>
+        <li><b>Cards stay chalk</b> on every field palette, so photos and chips never fight the type colour.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <p class="eyebrow">Light without cream — six replacements for label paper</p>
+  <p class="lead" style="margin-top:5px;font-size:8.2pt;max-width:92ch">Chalk is the default; salt and stone are the neutral fallbacks; sea glass and celadon keep a little green; white is what cards and store listings will be anyway. Pick one light and a field palette can run the whole app off it.</p>
+  <div class="lights">
+<div class="light" style="--tone:#F7F8F3">
+      <i></i><b>Chalk</b><small>#F7F8F3</small><em>The default. Clean, a touch warm.</em>
+    </div>
+<div class="light" style="--tone:#F2F4EE">
+      <i></i><b>Salt</b><small>#F2F4EE</small><em>A hair cooler and greyer than chalk.</em>
+    </div>
+<div class="light" style="--tone:#E8E8E3">
+      <i></i><b>Stone</b><small>#E8E8E3</small><em>Neutral fallback if white feels clinical.</em>
+    </div>
+<div class="light" style="--tone:#DDE8DF">
+      <i></i><b>Sea Glass</b><small>#DDE8DF</small><em>Keeps a little green in the page.</em>
+    </div>
+<div class="light" style="--tone:#CFE0D6">
+      <i></i><b>Celadon</b><small>#CFE0D6</small><em>The most colour of the lights.</em>
+    </div>
+<div class="light" style="--tone:#FFFFFF">
+      <i></i><b>White</b><small>#FFFFFF</small><em>What cards and store listings will be anyway.</em>
+    </div>
+  </div>
+  <p class="footnote" style="margin-top:10px">Fictional listings. Colour only: mark, type and layout are unchanged from the wireframe boards. Ratios computed from the hexes on each card with the WCAG 2.1 relative-luminance formula.</p>
+</section>
+<section class="sheet">
+  <div class="group-head"><h2>Group 1 · Green as the field</h2><p>The direction you picked, plus nine neighbours. The field is the brand, the lettering is light, the sun is the only hue. Only 02 and 03 keep a warm off-white; the rest run chalk, salt, sea glass or celadon, so green is never a wash.</p></div>
+  <div class="grid">
+<article class="pal" style="--ink:#EFE7D6;--paper:#10343A;--second:#2E6B6B;--sun:#D8A25C;--sun-hi:#E7C59A;--sun-mid:#AD824A;--sun-lo:#866439;--muted:#A9B0A9;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">02</span>
+    <div class="pal-id">
+      <h3>Night Sea<span class="pick">Trey's pick</span></h3>
+      <p>Your pick. Deep teal field, warm off-white type, sand sun.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Type</b><small>#EFE7D6</small></li>
+    <li><i style="background:var(--second)"></i><b>Night Green</b><small>#2E6B6B</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D8A25C</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#10343A</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A9B0A9</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 10.8:1</span><span class="dot">·</span><span>chip 7.4:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+<article class="pal" style="--ink:#F7EFDF;--paper:#143A2C;--second:#3F6B4E;--sun:#D6C34F;--sun-hi:#E6DA92;--sun-mid:#AB9C3F;--sun-lo:#857931;--muted:#9FAF9E;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">03</span>
+    <div class="pal-id">
+      <h3>Evergreen & Citrus<span class="pick">Trey's pick</span></h3>
+      <p>Your pick. Forest field; citrus sun instead of gold.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Type</b><small>#F7EFDF</small></li>
+    <li><i style="background:var(--second)"></i><b>Evergreen</b><small>#3F6B4E</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D6C34F</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#143A2C</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#9FAF9E</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 11.0:1</span><span class="dot">·</span><span>chip 9.5:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+<article class="pal" style="--ink:#EFE7D6;--paper:#10343A;--second:#8FA498;--sun:#A98C4E;--sun-hi:#CAB891;--sun-mid:#87703E;--sun-lo:#695730;--muted:#A9A79C;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">04</span>
+    <div class="pal-id">
+      <h3>Night Sea · Brass</h3>
+      <p>Night Sea with the accent cooled to brass, so it stops reading as gold.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Type</b><small>#EFE7D6</small></li>
+    <li><i style="background:var(--second)"></i><b>Sage</b><small>#8FA498</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#A98C4E</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#10343A</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A9A79C</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 10.8:1</span><span class="dot">·</span><span>chip 5.3:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+<article class="pal" style="--ink:#F2F4EE;--paper:#0F3B31;--second:#2F6B5C;--sun:#E8A33D;--sun-hi:#F1C687;--sun-mid:#BA8231;--sun-lo:#906526;--muted:#A7B3AC;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">05</span>
+    <div class="pal-id">
+      <h3>Harbor Green</h3>
+      <p>Greener and cooler than Night Sea; chalk type, amber sun.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F2F4EE</small></li>
+    <li><i style="background:var(--second)"></i><b>Harbor</b><small>#2F6B5C</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#E8A33D</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#0F3B31</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A7B3AC</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 11.2:1</span><span class="dot">·</span><span>chip 7.8:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+  </div>
+</section>
+<section class="sheet">
+  <div class="group-head cont"><h2>Group 1 · Green as the field <span>cont.</span></h2></div>
+  <div class="grid">
+<article class="pal" style="--ink:#F6F7F4;--paper:#0C2A22;--second:#356B52;--sun:#D9B26A;--sun-hi:#E7CFA3;--sun-mid:#AE8E55;--sun-lo:#876E42;--muted:#9DAFA4;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">06</span>
+    <div class="pal-id">
+      <h3>Deep Pine</h3>
+      <p>Almost black-green. The quietest field here, and the most expensive-looking.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Salt</b><small>#F6F7F4</small></li>
+    <li><i style="background:var(--second)"></i><b>Pine</b><small>#356B52</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D9B26A</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#0C2A22</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#9DAFA4</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 14.3:1</span><span class="dot">·</span><span>chip 8.5:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+<article class="pal" style="--ink:#F5F6F2;--paper:#173A33;--second:#4A7A66;--sun:#DFAF4E;--sun-hi:#EBCD91;--sun-mid:#B28C3E;--sun-lo:#8A6D30;--muted:#A3B0A9;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">07</span>
+    <div class="pal-id">
+      <h3>Spruce & Chalk</h3>
+      <p>A blue-leaning spruce; chalk type keeps it from going country-club.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F5F6F2</small></li>
+    <li><i style="background:var(--second)"></i><b>Spruce</b><small>#4A7A66</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#DFAF4E</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#173A33</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A3B0A9</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 11.5:1</span><span class="dot">·</span><span>chip 8.4:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+<article class="pal" style="--ink:#F1F3EE;--paper:#0E3A3F;--second:#2F7078;--sun:#E4A11B;--sun-hi:#EEC572;--sun-mid:#B68116;--sun-lo:#8D6411;--muted:#A2AFAE;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">08</span>
+    <div class="pal-id">
+      <h3>Teal Ink & Marigold</h3>
+      <p>Field pushed fully to teal; marigold is the only warm thing on the page.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F1F3EE</small></li>
+    <li><i style="background:var(--second)"></i><b>Teal</b><small>#2F7078</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#E4A11B</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#0E3A3F</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A2AFAE</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 11.1:1</span><span class="dot">·</span><span>chip 7.6:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+<article class="pal" style="--ink:#DDE8DF;--paper:#0D2B26;--second:#46705F;--sun:#C9A227;--sun-hi:#DEC579;--sun-mid:#A1821F;--sun-lo:#7D6418;--muted:#A6B3AA;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">09</span>
+    <div class="pal-id">
+      <h3>Midnight Pine & Sea Glass</h3>
+      <p>The light itself is green-tinted, so cream is not doing any of the work.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Sea Glass</b><small>#DDE8DF</small></li>
+    <li><i style="background:var(--second)"></i><b>Pine</b><small>#46705F</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#C9A227</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#0D2B26</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A6B3AA</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 12.0:1</span><span class="dot">·</span><span>chip 7.0:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+  </div>
+</section>
+<section class="sheet">
+  <div class="group-head cont"><h2>Group 1 · Green as the field <span>cont.</span></h2></div>
+  <div class="grid">
+<article class="pal" style="--ink:#F6F7F4;--paper:#123529;--second:#4C6E52;--sun:#D08A55;--sun-hi:#E2B696;--sun-mid:#A66E44;--sun-lo:#815635;--muted:#A5AEA6;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">10</span>
+    <div class="pal-id">
+      <h3>Forest & Salt</h3>
+      <p>Field green, salt-white type, clay sun. Warmer than the rest without beige.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Salt</b><small>#F6F7F4</small></li>
+    <li><i style="background:var(--second)"></i><b>Forest</b><small>#4C6E52</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D08A55</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#123529</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A5AEA6</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 12.5:1</span><span class="dot">·</span><span>chip 6.0:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+<article class="pal" style="--ink:#F7F8F3;--paper:#0B2F2E;--second:#3A7370;--sun:#D9664A;--sun-hi:#E7A08F;--sun-mid:#AE523B;--sun-lo:#873F2E;--muted:#A4B0AD;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">11</span>
+    <div class="pal-id">
+      <h3>Pelican Ink</h3>
+      <p>The greenest black on the board, with coral as the deal colour.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F7F8F3</small></li>
+    <li><i style="background:var(--second)"></i><b>Teal</b><small>#3A7370</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D9664A</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#0B2F2E</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A4B0AD</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 13.5:1</span><span class="dot">·</span><span>chip 4.8:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+<article class="pal" style="--ink:#CFE0D6;--paper:#0E2E24;--second:#3F6B55;--sun:#C9924A;--sun-hi:#DEBB8F;--sun-mid:#A1753B;--sun-lo:#7D5B2E;--muted:#9FB2A6;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">12</span>
+    <div class="pal-id">
+      <h3>Cypress & Celadon</h3>
+      <p>Celadon type on near-black green: the softest of the fields, still not cream.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Celadon</b><small>#CFE0D6</small></li>
+    <li><i style="background:var(--second)"></i><b>Cypress</b><small>#3F6B55</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#C9924A</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#0E2E24</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#9FB2A6</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 10.7:1</span><span class="dot">·</span><span>chip 6.2:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+  </div>
+</section>
+<section class="sheet">
+  <div class="group-head"><h2>Group 2 · Green as ink, on a light that isn't cream</h2><p>The smallest change from the app as it ships: keep the page light, stop painting it beige. Dark green lettering on chalk, white or stone, with one accent. The safest option if Pass and the dashboard must stay light.</p></div>
+  <div class="grid">
+<article class="pal" style="--ink:#1C4A4A;--paper:#F7F8F3;--second:#3C8A5C;--sun:#C9924A;--sun-hi:#DEBB8F;--sun-mid:#A1753B;--sun-lo:#7D5B2E;--muted:#6F7C74;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">13</span>
+    <div class="pal-id">
+      <h3>Grove on Chalk<span class="pick">Trey's pick</span></h3>
+      <p>Today's green, moved onto chalk. Same brand, none of the beige.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Grove Ink</b><small>#1C4A4A</small></li>
+    <li><i style="background:var(--second)"></i><b>Grove Green</b><small>#3C8A5C</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#C9924A</small></li>
+    <li><i style="background:var(--paper)"></i><b>Chalk</b><small>#F7F8F3</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#6F7C74</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 9.2:1</span><span class="dot">·</span><span>chip 6.2:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+<article class="pal" style="--ink:#0B3B2C;--paper:#FFFFFF;--second:#2E6B4F;--sun:#E9A63C;--sun-hi:#F1C886;--sun-mid:#BA8530;--sun-lo:#906725;--muted:#6E7A70;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">14</span>
+    <div class="pal-id">
+      <h3>Pine on White</h3>
+      <p>Deep pine type on pure white. The cleanest version of green-as-ink.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Pine</b><small>#0B3B2C</small></li>
+    <li><i style="background:var(--second)"></i><b>Evergreen</b><small>#2E6B4F</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#E9A63C</small></li>
+    <li><i style="background:var(--paper)"></i><b>White</b><small>#FFFFFF</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#6E7A70</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 12.5:1</span><span class="dot">·</span><span>chip 8.0:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+<article class="pal" style="--ink:#2F4A33;--paper:#E8E8E3;--second:#5C7A4E;--sun:#C9714B;--sun-hi:#DEA78F;--sun-mid:#A15A3C;--sun-lo:#7D462F;--muted:#6C6A5C;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">15</span>
+    <div class="pal-id">
+      <h3>Moss on Stone</h3>
+      <p>Moss green and clay, on a warm grey that is not beige.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Moss</b><small>#2F4A33</small></li>
+    <li><i style="background:var(--second)"></i><b>Sage</b><small>#5C7A4E</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#C9714B</small></li>
+    <li><i style="background:var(--paper)"></i><b>Stone</b><small>#E8E8E3</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#6C6A5C</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 8.0:1</span><span class="dot">·</span><span>chip 4.8:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+<article class="pal" style="--ink:#1B4A44;--paper:#EFF2EE;--second:#2F7A6E;--sun:#D8A25C;--sun-hi:#E7C59A;--sun-mid:#AD824A;--sun-lo:#866439;--muted:#6D7A72;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">16</span>
+    <div class="pal-id">
+      <h3>Sea Island</h3>
+      <p>Blue-green ink on a pale mint paper, sand accent.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Sea Island</b><small>#1B4A44</small></li>
+    <li><i style="background:var(--second)"></i><b>Marsh</b><small>#2F7A6E</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D8A25C</small></li>
+    <li><i style="background:var(--paper)"></i><b>Mint</b><small>#EFF2EE</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#6D7A72</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 8.8:1</span><span class="dot">·</span><span>chip 7.4:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+  </div>
+</section>
+<section class="sheet">
+  <div class="group-head cont"><h2>Group 2 · Green as ink, on a light that isn't cream <span>cont.</span></h2></div>
+  <div class="grid">
+<article class="pal" style="--ink:#1E3B24;--paper:#F4F5F1;--second:#4C7A54;--sun:#B4553B;--sun-hi:#D19685;--sun-mid:#90442F;--sun-lo:#703525;--muted:#6B7466;--tag:#FFFFFF;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">17</span>
+    <div class="pal-id">
+      <h3>Basil & Brick</h3>
+      <p>Basil ink with a brick sun; the accent stops being gold.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Basil</b><small>#1E3B24</small></li>
+    <li><i style="background:var(--second)"></i><b>Leaf</b><small>#4C7A54</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#B4553B</small></li>
+    <li><i style="background:var(--paper)"></i><b>Chalk</b><small>#F4F5F1</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#6B7466</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 11.2:1</span><span class="dot">·</span><span>chip 4.9:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+<article class="pal" style="--ink:#1A2B24;--paper:#F3F2EC;--second:#3C6B52;--sun:#C8A24A;--sun-hi:#DDC58F;--sun-mid:#A0823B;--sun-lo:#7C642E;--muted:#6E7568;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">18</span>
+    <div class="pal-id">
+      <h3>Ink & Gold</h3>
+      <p>The greenest black type, chalk page, one gold sun.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Ink</b><small>#1A2B24</small></li>
+    <li><i style="background:var(--second)"></i><b>Fern</b><small>#3C6B52</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#C8A24A</small></li>
+    <li><i style="background:var(--paper)"></i><b>Chalk</b><small>#F3F2EC</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#6E7568</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 13.2:1</span><span class="dot">·</span><span>chip 7.0:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+  </div>
+</section>
+<section class="sheet">
+  <div class="group-head"><h2>Group 3 · Away from green, built as a field</h2><p>The honest test of the instinct to leave green. Pale green failed because it is neither neutral nor a colour; these commit to a strong field and let chalk carry the type. Cobalt, mulberry, oxblood, black, aubergine, navy, slate, terracotta, brick — one accent each, no second hue.</p></div>
+  <div class="grid">
+<article class="pal" style="--ink:#F3F4F1;--paper:#16295C;--second:#3A5AA8;--sun:#D9A441;--sun-hi:#E7C789;--sun-mid:#AE8334;--sun-lo:#876628;--muted:#9FA8BC;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">19</span>
+    <div class="pal-id">
+      <h3>Civic Cobalt<span class="pick">Trey's pick</span></h3>
+      <p>The strongest non-green option: a navy field a city could actually own.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F3F4F1</small></li>
+    <li><i style="background:var(--second)"></i><b>Cobalt</b><small>#3A5AA8</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D9A441</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#16295C</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#9FA8BC</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 12.6:1</span><span class="dot">·</span><span>chip 7.5:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+<article class="pal" style="--ink:#F6F1F4;--paper:#4A1B33;--second:#7A3A57;--sun:#D27390;--sun-hi:#E3A8BA;--sun-mid:#A85C73;--sun-lo:#824759;--muted:#B0A1AA;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">20</span>
+    <div class="pal-id">
+      <h3>Market Press</h3>
+      <p>Mulberry field with a rose sun. Reads local-editorial, not corporate.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F6F1F4</small></li>
+    <li><i style="background:var(--second)"></i><b>Plum</b><small>#7A3A57</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D27390</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#4A1B33</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#B0A1AA</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 12.6:1</span><span class="dot">·</span><span>chip 5.3:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+<article class="pal" style="--ink:#F6F4F1;--paper:#4A1220;--second:#7E2E3C;--sun:#D9A24B;--sun-hi:#E7C58F;--sun-mid:#AE823C;--sun-lo:#87642F;--muted:#B3A6A4;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">21</span>
+    <div class="pal-id">
+      <h3>Oxblood & Chalk</h3>
+      <p>Deep wine field, chalk type, antique gold. The most traditional here.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F6F4F1</small></li>
+    <li><i style="background:var(--second)"></i><b>Oxblood</b><small>#7E2E3C</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D9A24B</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#4A1220</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#B3A6A4</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 13.7:1</span><span class="dot">·</span><span>chip 7.4:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+<article class="pal" style="--ink:#F5F5F2;--paper:#141414;--second:#3A3A38;--sun:#E9A13B;--sun-hi:#F1C585;--sun-mid:#BA812F;--sun-lo:#906425;--muted:#A6A6A1;--tag:#141414;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">22</span>
+    <div class="pal-id">
+      <h3>Ink & Marigold</h3>
+      <p>No brand hue at all — black field, chalk type, one marigold. The high-contrast option.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F5F5F2</small></li>
+    <li><i style="background:var(--second)"></i><b>Graphite</b><small>#3A3A38</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#E9A13B</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#141414</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A6A6A1</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 16.9:1</span><span class="dot">·</span><span>chip 8.4:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+  </div>
+</section>
+<section class="sheet">
+  <div class="group-head cont"><h2>Group 3 · Away from green, built as a field <span>cont.</span></h2></div>
+  <div class="grid">
+<article class="pal" style="--ink:#F3F0EC;--paper:#2E1638;--second:#5B3268;--sun:#E08A4B;--sun-hi:#ECB68F;--sun-mid:#B36E3C;--sun-lo:#8B562F;--muted:#AEA3B2;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">23</span>
+    <div class="pal-id">
+      <h3>Aubergine & Apricot</h3>
+      <p>Purple-black field with apricot. Warmer than it sounds, and nothing like green.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F3F0EC</small></li>
+    <li><i style="background:var(--second)"></i><b>Aubergine</b><small>#5B3268</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#E08A4B</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#2E1638</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#AEA3B2</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 14.4:1</span><span class="dot">·</span><span>chip 6.4:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+<article class="pal" style="--ink:#F2F3EE;--paper:#101F3A;--second:#2C4570;--sun:#CBD24E;--sun-hi:#DFE391;--sun-mid:#A2A83E;--sun-lo:#7E8230;--muted:#A3ACB8;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">24</span>
+    <div class="pal-id">
+      <h3>Navy & Citron</h3>
+      <p>Keeps the citrus you liked, but the field is navy rather than green.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F2F3EE</small></li>
+    <li><i style="background:var(--second)"></i><b>Navy</b><small>#2C4570</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#CBD24E</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#101F3A</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A3ACB8</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 14.7:1</span><span class="dot">·</span><span>chip 10.4:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+<article class="pal" style="--ink:#F4F4F0;--paper:#22303A;--second:#405663;--sun:#EFC85E;--sun-hi:#F5DD9B;--sun-mid:#BFA04B;--sun-lo:#947C3A;--muted:#A8B0B3;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">25</span>
+    <div class="pal-id">
+      <h3>Slate & Butter</h3>
+      <p>Cool slate with a butter sun — quiet enough for a business directory.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F4F4F0</small></li>
+    <li><i style="background:var(--second)"></i><b>Slate</b><small>#405663</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#EFC85E</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#22303A</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A8B0B3</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 12.3:1</span><span class="dot">·</span><span>chip 10.5:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+<article class="pal" style="--ink:#F5F6F4;--paper:#1E2A32;--second:#3C5560;--sun:#E2704F;--sun-hi:#EDA692;--sun-mid:#B55A3F;--sun-lo:#8C4531;--muted:#A6AEAF;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">26</span>
+    <div class="pal-id">
+      <h3>Steel & Coral</h3>
+      <p>Steel blue with coral; the friendliest of the cool fields.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Chalk</b><small>#F5F6F4</small></li>
+    <li><i style="background:var(--second)"></i><b>Steel</b><small>#3C5560</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#E2704F</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#1E2A32</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#A6AEAF</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 13.5:1</span><span class="dot">·</span><span>chip 5.4:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+  </div>
+</section>
+<section class="sheet">
+  <div class="group-head cont"><h2>Group 3 · Away from green, built as a field <span>cont.</span></h2></div>
+  <div class="grid">
+<article class="pal" style="--ink:#F7F5F1;--paper:#6E2B22;--second:#93513F;--sun:#E5C27C;--sun-hi:#EFD9AE;--sun-mid:#B79B63;--sun-lo:#8E784D;--muted:#C0AAA4;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">27</span>
+    <div class="pal-id">
+      <h3>Brick & Salt</h3>
+      <p>Terracotta field — a market colour, not a tech one. Salt type.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Salt</b><small>#F7F5F1</small></li>
+    <li><i style="background:var(--second)"></i><b>Brick</b><small>#93513F</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#E5C27C</small></li>
+    <li><i style="background:var(--paper)"></i><b>Field</b><small>#6E2B22</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#C0AAA4</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 9.5:1</span><span class="dot">·</span><span>chip 9.9:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+<article class="pal" style="--ink:#5C1F3D;--paper:#F4F1F3;--second:#8C3A5C;--sun:#D26C8A;--sun-hi:#E3A4B6;--sun-mid:#A8566E;--sun-lo:#824356;--muted:#7A6A72;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">28</span>
+    <div class="pal-id">
+      <h3>Mulberry on Chalk</h3>
+      <p>The mulberry idea on a light page, if the field feels too heavy for the app.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Mulberry</b><small>#5C1F3D</small></li>
+    <li><i style="background:var(--second)"></i><b>Rose</b><small>#8C3A5C</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D26C8A</small></li>
+    <li><i style="background:var(--paper)"></i><b>Shell</b><small>#F4F1F3</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#7A6A72</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 10.9:1</span><span class="dot">·</span><span>chip 5.0:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+<article class="pal" style="--ink:#1B2C63;--paper:#F5F6F3;--second:#2F4E9C;--sun:#D9A441;--sun-hi:#E7C789;--sun-mid:#AE8334;--sun-lo:#876628;--muted:#6C7488;--tag:#1B1D1F;--card:#FAFBF7">
+  <div class="pal-top">
+    <span class="num">29</span>
+    <div class="pal-id">
+      <h3>Cobalt on Chalk</h3>
+      <p>Cobalt as ink rather than field: the latest, cleanest way to leave green.</p>
+    </div>
+  </div>
+  <div class="field">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak sun"><use href="#mark-daybreak"/></svg>
+    <span class="chip">10% off</span>
+  </div>
+  <div class="field second-mark">
+    <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour sun"><use href="#mark-contour"/></svg>
+    <span class="mlabel">Contour</span>
+  </div>
+  <div class="applied">
+    <span class="btn">See the market</span>
+    <span class="btn ghost">Save</span>
+    <span class="link">All deals</span>
+  </div>
+  <ul class="sw">
+    <li><i style="background:var(--ink)"></i><b>Cobalt</b><small>#1B2C63</small></li>
+    <li><i style="background:var(--second)"></i><b>Blue</b><small>#2F4E9C</small></li>
+    <li><i style="background:linear-gradient(135deg,var(--sun-hi),var(--sun) 55%,var(--sun-lo))"></i><b>Sun</b><small>#D9A441</small></li>
+    <li><i style="background:var(--paper)"></i><b>Chalk</b><small>#F5F6F3</small></li>
+    <li><i style="background:var(--muted)"></i><b>Muted</b><small>#6C7488</small></li>
+  </ul>
+  <div class="pal-foot">
+    <span>text 12.2:1</span><span class="dot">·</span><span>chip 7.5:1</span>
+    <span class="ok">passes</span>
+  </div>
+</article>
+  </div>
+</section>
+<section class="sheet">
+  <div class="idxhead">
+    <p class="eyebrow">Appendix</p>
+    <h2 style="font-size:15pt;margin-top:2px">All 29, one line each.</h2>
+    <p class="footnote" style="margin-top:4px">text = ink on paper · chip = accent on its own text · bold names are Trey's picks</p>
+  </div>
+  <div class="two">
+    <table class="index">
+    <tr><th>#</th><th>Palette</th><th>Ink</th><th>Brand</th><th>Sun</th><th>Surface</th><th>Muted</th><th>Text</th><th>Chip</th></tr>
+    <tr class=""><td>01</td><td class="name">Grove, as shipped</td><td>#1C4A4A</td><td>#3C8A5C</td><td>#C9924A</td><td>#F7EEDC</td><td>#7A6B5A</td><td>8.6</td><td>6.2</td></tr>
+    <tr class="pickrow"><td>02</td><td class="name">Night Sea</td><td>#EFE7D6</td><td>#2E6B6B</td><td>#D8A25C</td><td>#10343A</td><td>#A9B0A9</td><td>10.8</td><td>7.4</td></tr>
+    <tr class="pickrow"><td>03</td><td class="name">Evergreen & Citrus</td><td>#F7EFDF</td><td>#3F6B4E</td><td>#D6C34F</td><td>#143A2C</td><td>#9FAF9E</td><td>11.0</td><td>9.5</td></tr>
+    <tr class=""><td>04</td><td class="name">Night Sea · Brass</td><td>#EFE7D6</td><td>#8FA498</td><td>#A98C4E</td><td>#10343A</td><td>#A9A79C</td><td>10.8</td><td>5.3</td></tr>
+    <tr class=""><td>05</td><td class="name">Harbor Green</td><td>#F2F4EE</td><td>#2F6B5C</td><td>#E8A33D</td><td>#0F3B31</td><td>#A7B3AC</td><td>11.2</td><td>7.8</td></tr>
+    <tr class=""><td>06</td><td class="name">Deep Pine</td><td>#F6F7F4</td><td>#356B52</td><td>#D9B26A</td><td>#0C2A22</td><td>#9DAFA4</td><td>14.3</td><td>8.5</td></tr>
+    <tr class=""><td>07</td><td class="name">Spruce & Chalk</td><td>#F5F6F2</td><td>#4A7A66</td><td>#DFAF4E</td><td>#173A33</td><td>#A3B0A9</td><td>11.5</td><td>8.4</td></tr>
+    <tr class=""><td>08</td><td class="name">Teal Ink & Marigold</td><td>#F1F3EE</td><td>#2F7078</td><td>#E4A11B</td><td>#0E3A3F</td><td>#A2AFAE</td><td>11.1</td><td>7.6</td></tr>
+    <tr class=""><td>09</td><td class="name">Midnight Pine & Sea Glass</td><td>#DDE8DF</td><td>#46705F</td><td>#C9A227</td><td>#0D2B26</td><td>#A6B3AA</td><td>12.0</td><td>7.0</td></tr>
+    <tr class=""><td>10</td><td class="name">Forest & Salt</td><td>#F6F7F4</td><td>#4C6E52</td><td>#D08A55</td><td>#123529</td><td>#A5AEA6</td><td>12.5</td><td>6.0</td></tr>
+    <tr class=""><td>11</td><td class="name">Pelican Ink</td><td>#F7F8F3</td><td>#3A7370</td><td>#D9664A</td><td>#0B2F2E</td><td>#A4B0AD</td><td>13.5</td><td>4.8</td></tr>
+    <tr class=""><td>12</td><td class="name">Cypress & Celadon</td><td>#CFE0D6</td><td>#3F6B55</td><td>#C9924A</td><td>#0E2E24</td><td>#9FB2A6</td><td>10.7</td><td>6.2</td></tr>
+    <tr class="pickrow"><td>13</td><td class="name">Grove on Chalk</td><td>#1C4A4A</td><td>#3C8A5C</td><td>#C9924A</td><td>#F7F8F3</td><td>#6F7C74</td><td>9.2</td><td>6.2</td></tr>
+    <tr class=""><td>14</td><td class="name">Pine on White</td><td>#0B3B2C</td><td>#2E6B4F</td><td>#E9A63C</td><td>#FFFFFF</td><td>#6E7A70</td><td>12.5</td><td>8.0</td></tr>
+    <tr class=""><td>15</td><td class="name">Moss on Stone</td><td>#2F4A33</td><td>#5C7A4E</td><td>#C9714B</td><td>#E8E8E3</td><td>#6C6A5C</td><td>8.0</td><td>4.8</td></tr>
+  </table>
+<table class="index">
+    <tr><th>#</th><th>Palette</th><th>Ink</th><th>Brand</th><th>Sun</th><th>Surface</th><th>Muted</th><th>Text</th><th>Chip</th></tr>
+    <tr class=""><td>16</td><td class="name">Sea Island</td><td>#1B4A44</td><td>#2F7A6E</td><td>#D8A25C</td><td>#EFF2EE</td><td>#6D7A72</td><td>8.8</td><td>7.4</td></tr>
+    <tr class=""><td>17</td><td class="name">Basil & Brick</td><td>#1E3B24</td><td>#4C7A54</td><td>#B4553B</td><td>#F4F5F1</td><td>#6B7466</td><td>11.2</td><td>4.9</td></tr>
+    <tr class=""><td>18</td><td class="name">Ink & Gold</td><td>#1A2B24</td><td>#3C6B52</td><td>#C8A24A</td><td>#F3F2EC</td><td>#6E7568</td><td>13.2</td><td>7.0</td></tr>
+    <tr class="pickrow"><td>19</td><td class="name">Civic Cobalt</td><td>#F3F4F1</td><td>#3A5AA8</td><td>#D9A441</td><td>#16295C</td><td>#9FA8BC</td><td>12.6</td><td>7.5</td></tr>
+    <tr class=""><td>20</td><td class="name">Market Press</td><td>#F6F1F4</td><td>#7A3A57</td><td>#D27390</td><td>#4A1B33</td><td>#B0A1AA</td><td>12.6</td><td>5.3</td></tr>
+    <tr class=""><td>21</td><td class="name">Oxblood & Chalk</td><td>#F6F4F1</td><td>#7E2E3C</td><td>#D9A24B</td><td>#4A1220</td><td>#B3A6A4</td><td>13.7</td><td>7.4</td></tr>
+    <tr class=""><td>22</td><td class="name">Ink & Marigold</td><td>#F5F5F2</td><td>#3A3A38</td><td>#E9A13B</td><td>#141414</td><td>#A6A6A1</td><td>16.9</td><td>8.4</td></tr>
+    <tr class=""><td>23</td><td class="name">Aubergine & Apricot</td><td>#F3F0EC</td><td>#5B3268</td><td>#E08A4B</td><td>#2E1638</td><td>#AEA3B2</td><td>14.4</td><td>6.4</td></tr>
+    <tr class=""><td>24</td><td class="name">Navy & Citron</td><td>#F2F3EE</td><td>#2C4570</td><td>#CBD24E</td><td>#101F3A</td><td>#A3ACB8</td><td>14.7</td><td>10.4</td></tr>
+    <tr class=""><td>25</td><td class="name">Slate & Butter</td><td>#F4F4F0</td><td>#405663</td><td>#EFC85E</td><td>#22303A</td><td>#A8B0B3</td><td>12.3</td><td>10.5</td></tr>
+    <tr class=""><td>26</td><td class="name">Steel & Coral</td><td>#F5F6F4</td><td>#3C5560</td><td>#E2704F</td><td>#1E2A32</td><td>#A6AEAF</td><td>13.5</td><td>5.4</td></tr>
+    <tr class=""><td>27</td><td class="name">Brick & Salt</td><td>#F7F5F1</td><td>#93513F</td><td>#E5C27C</td><td>#6E2B22</td><td>#C0AAA4</td><td>9.5</td><td>9.9</td></tr>
+    <tr class=""><td>28</td><td class="name">Mulberry on Chalk</td><td>#5C1F3D</td><td>#8C3A5C</td><td>#D26C8A</td><td>#F4F1F3</td><td>#7A6A72</td><td>10.9</td><td>5.0</td></tr>
+    <tr class=""><td>29</td><td class="name">Cobalt on Chalk</td><td>#1B2C63</td><td>#2F4E9C</td><td>#D9A441</td><td>#F5F6F3</td><td>#6C7488</td><td>12.2</td><td>7.5</td></tr>
+  </table>
+  </div>
+</section>
+</body>
+</html>
