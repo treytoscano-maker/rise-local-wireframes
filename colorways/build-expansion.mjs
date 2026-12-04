@@ -827,7 +827,7 @@ const body = `<header class="review-bar">
 ${card(NOW)}
 
     <h2 class="group-label">1 · Green as the field — the direction you picked</h2>
-    <p class="section-note">Night Sea and Evergreen &amp; Citrus are kept exactly as you chose them. The nine beside them push the same idea: <b>the field is the brand, the lettering is light, the sun is the only hue</b>. Cream is largely retired here — only your two picks keep the warm off-white; the rest use chalk, salt, sea glass and celadon. If Ashlee still wants green, this is the version that does not read as a wash.</p>
+    <p class="section-note"><b>Evergreen</b> is the field direction that is locked; the nine beside it explored the same idea before the four were chosen. <b>The field is the brand, the lettering is light, the sun is the only hue</b>, and no direction carries yellow — Evergreen's citrus retired with it. Cream is largely retired here: chalk, salt, sea glass and celadon do the work, and Night Sea is kept for reference rather than as a direction.</p>
 ${FIELD.map((p) => card(p, " field")).join("\n")}
 
     <h2 class="group-label">2 · Green as ink, on a light that isn't cream</h2>
