@@ -1,7 +1,8 @@
 /* Rise Local — colourway deck.
  *
- * Page 1: the five picks, each shown on a small mockup of the Discover screen.
- * Pages 2+: the rest as grid cards — wordmark, buttons, five tokens, ratios.
+ * One page: the five in use — the four locked directions and the one 60·30·10
+ * test — each shown on a small mockup of the Discover screen. Nothing outside
+ * those five appears here; the exploration is archived on palette-expansion.html.
  *
  * No marks: the wordmark is plain lettering, nothing inside the o.
  * No cream: the warm off-whites are replaced with ice white.
@@ -19,16 +20,16 @@ const read = (p) => fs.readFileSync(path.join(here, p), "utf8");
 const ctx = { window: {} };
 new Function("window", read("palettes.js"))(ctx.window);
 
-/* the five on the first page, in this order */
-const TOP = ["03", "16", "02", "11", "17"];
+/* the five in use, in the handoff's order: Evergreen & Citrus, Island Pine,
+   Deep Pine, Deep Pine on Chalk, then the 60·30·10 test */
+const TOP = ["03", "17", "06", "18", "19"];
 
 const all = ctx.window.RISE_PALETTES || [];
 const RATIO = ctx.window.RISE_RATIO;
 if (all.length < 29) throw new Error("palette data missing");
 
 const picks = TOP.map((n) => all.find((p) => p.n === n)).filter(Boolean);
-/* 01 is the shipped cream design — the thing being replaced, so it stays out */
-const rest = all.filter((p) => !TOP.includes(p.n) && p.n !== "01");
+if (picks.length !== 5) throw new Error("expected the four locked directions and the one test");
 
 const onSun = RATIO.label;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -71,49 +72,11 @@ const hexRow = (p) =>
 const pickCard = (p) => `<article class="card">
   ${mock(p)}
   <div class="info">
-    <header class="card-head"><span class="num">${p.n}</span><b class="name">${esc(p.name)}</b></header>
+    <header class="card-head"><span class="num">${p.n}</span><b class="name">${esc(p.name)}</b><span class="tag">${p.n === "19" ? "Test" : "Locked"}</span></header>
     ${hexRow(p)}
+    <p class="ratios">TEXT ${RATIO.text(p).toFixed(1)}:1 · CHIP ${RATIO.chip(p).toFixed(1)}:1</p>
   </div>
 </article>`;
-
-/* ---------- the rest: grid cards ---------- */
-
-const tokens = (p) =>
-  `<ul class="tokens">${[
-    ["Surface", p.surface],
-    ["Ink", p.ink],
-    ["Brand", p.brand],
-    ["Accent", p.sun],
-    ["Muted", p.muted],
-  ]
-    .map(
-      ([label, hex]) =>
-        `<li><i style="background:${hex}"></i><b>${label}</b><em>${hex.toUpperCase()}</em></li>`
-    )
-    .join("")}</ul>`;
-
-const gridCard = (p) => `<article class="gcard" style="${vars(p)}">
-  <header class="ghead"><span class="num">${p.n}</span><b class="name">${esc(p.name)}</b></header>
-  <div class="plate">
-    <span class="wm">Rise Local</span>
-    <span class="chip">10% off</span>
-  </div>
-  <div class="uirow">
-    <span class="btn-solid">See the market</span>
-    <span class="btn-ghost">Save</span>
-    <span class="ui-link">All deals</span>
-  </div>
-  ${tokens(p)}
-  <p class="ratios">TEXT ${RATIO.text(p).toFixed(1)}:1 · CHIP ${RATIO.chip(p).toFixed(1)}:1 <b>${RATIO.text(p) >= 4.5 && RATIO.chip(p) >= 4.5 ? "PASSES" : "CHECK"}</b></p>
-</article>`;
-
-const chunk = (list, size) => {
-  const out = [];
-  for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size));
-  return out;
-};
-
-const sheets = chunk(rest, 6);
 
 const html = `<!doctype html>
 <html lang="en">
@@ -169,38 +132,23 @@ ul{padding:0;list-style:none}
 .sw li i{display:block;height:26px;border-radius:2px;border:1px solid rgba(0,0,0,.12)}
 .sw li b{display:block;font:600 5.4pt/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:3px;letter-spacing:-.02em}
 
-/* pages 2+ — grid cards */
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6mm 8mm}
-.gcard{break-inside:avoid;page-break-inside:avoid}
-.ghead{display:flex;align-items:baseline;gap:6px;border-bottom:1px solid #1b1d1f;padding-bottom:3px;margin-bottom:6px}
-.plate{background:var(--p);border-radius:4px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.wm{font-family:Georgia,"Times New Roman",Times,serif;font-style:italic;font-weight:400;font-size:26px;letter-spacing:-.025em;color:var(--i);line-height:1}
-.chip{background:var(--s);color:var(--si);border-radius:3px;padding:3px 6px;font-size:7.5px;font-weight:700;white-space:nowrap}
-.uirow{display:flex;align-items:center;gap:7px;margin-top:6px;padding:7px 10px;background:var(--p);border-radius:4px}
-.btn-solid{background:var(--i);color:var(--p);border-radius:3px;padding:5px 10px;font-size:7.5px;font-weight:600}
-.btn-ghost{border:1px solid rgba(127,127,127,.55);color:var(--i);border-radius:3px;padding:4px 9px;font-size:7.5px;font-weight:600}
-.ui-link{color:var(--i);font-size:7.5px;font-weight:600;text-decoration:underline;text-underline-offset:2px}
-.tokens{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:7px}
-.tokens li i{display:block;height:16px;border-radius:2px;border:1px solid rgba(0,0,0,.12)}
-.tokens li b{display:block;font-size:5.8pt;font-weight:600;margin-top:3px;letter-spacing:-.01em}
-.tokens li em{display:block;font:400 5.2pt/1.25 ui-monospace,SFMono-Regular,Menlo,monospace;font-style:normal;color:#72777a;letter-spacing:-.02em}
-.ratios{margin-top:5px;padding-top:5px;border-top:1px solid #e3e5e5;display:flex;justify-content:space-between;font:400 5.8pt/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:#72777a;letter-spacing:.02em}
-.ratios b{font-weight:600;color:#4b4f52;letter-spacing:.08em}
+/* the page head */
+.deck-head{margin-bottom:6mm}
+.deck-head h1{margin:0 0 3px;font-size:18pt;letter-spacing:-.03em;line-height:1.05}
+.deck-head p{margin:0;font-size:8pt;line-height:1.4;color:#4b4f52;max-width:9in}
+.tag{font:600 6.5pt/15px ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid #c6c9c4;border-radius:3px;padding:0 5px;color:#4b4f52;text-transform:uppercase;letter-spacing:.08em}
+.ratios{margin-top:5px;padding-top:5px;border-top:1px solid #e3e5e5;font:400 5.8pt/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:#72777a;letter-spacing:.02em}
 </style>
 </head>
 <body>
 
 <section class="sheet">
+  <header class="deck-head">
+    <h1>Rise Local · the five colourways</h1>
+    <p><b>Four locked directions</b> — Evergreen &amp; Citrus, Island Pine, Deep Pine and Deep Pine on Chalk — and <b>one test</b>: Evergreen 60·30·10. The same Discover screen in each, so they are judged as a product rather than as swatches. Deep Pine and Deep Pine on Chalk carry no yellow; Evergreen keeps the citrus it was locked with. Everything else explored in this review is archived and is not shown here.</p>
+  </header>
   <div class="picks">${picks.map(pickCard).join("\n")}</div>
 </section>
-
-${sheets
-  .map(
-    (group) => `<section class="sheet">
-  <div class="grid">${group.map(gridCard).join("\n")}</div>
-</section>`
-  )
-  .join("\n\n")}
 
 </body>
 </html>`;
@@ -209,8 +157,5 @@ fs.writeFileSync(path.join(here, "palettes-mockups.html"), html);
 console.log(
   "wrote palettes-mockups.html —",
   picks.length,
-  "picks +",
-  rest.length,
-  "grid cards,", sheets.length + 1,
-  "sheets"
+  "palettes (four locked directions + one test), one sheet"
 );

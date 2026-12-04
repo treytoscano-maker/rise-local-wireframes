@@ -1,18 +1,17 @@
-/* Colour for the layout studies. Same six palettes as the app board, and the
-   same rule: the field carries the surface, a chalk card carries the content.
-   Deep link: ?palette=night-sea */
+/* Colour for the layout studies. The same five palettes as the app board — the
+   four locked directions and the 60·30·10 test — and the same rule: the field
+   carries the surface, a chalk card carries the content.
+   Deep link: ?palette=evergreen */
 
 const root = document.documentElement;
 
 const PALETTES = {
   structure: { surface: "#ffffff", ink: "#1b1d1f", muted: "#72777a", sun: "#1b1d1f", card: "#ffffff", cardInk: "#1b1d1f", edge: "#d8dada" },
-  evergreen: { surface: "#143a2c", ink: "#f2f7f7", muted: "#9faf9e", sun: "#d8a25c", card: "#fbfbf7", cardInk: "#0f2b21" },
-  "sea-island": { surface: "#eff2ee", ink: "#1b4a44", muted: "#6d7a72", sun: "#b4793a", card: "#ffffff", cardInk: "#16332f" },
-  "island-pine": { surface: "#eff2ee", ink: "#143a2c", muted: "#6d7a72", sun: "#b4793a", card: "#ffffff", cardInk: "#0f2b21" },
-  "night-sea": { surface: "#10343a", ink: "#f2f7f7", muted: "#a9b0a9", sun: "#d8a25c", card: "#fbfbf7", cardInk: "#0c272c" },
-  "pelican-ink": { surface: "#0b2f2e", ink: "#f7f8f3", muted: "#a4b0ad", sun: "#d9664a", card: "#fbfbf7", cardInk: "#08211f" },
-  "civic-cobalt": { surface: "#16295c", ink: "#f3f4f1", muted: "#9fa8bc", sun: "#d9a441", card: "#fbfbf7", cardInk: "#101f45" },
-  "basil-brick": { surface: "#fbfcfa", ink: "#1e3b24", muted: "#6b7466", sun: "#b4553b", card: "#ffffff", cardInk: "#1e3b24", edge: "#dfe2d7" },
+  evergreen: { surface: "#143a2c", ink: "#f2f7f7", muted: "#9faf9e", sun: "#d6c34f", card: "#fbfbf7", cardInk: "#0f2b21" },
+  "island-pine": { surface: "#f7faf9", ink: "#143a2c", muted: "#6d7a72", sun: "#d8a25c", card: "#ffffff", cardInk: "#0f2b21", edge: "#dfe7e2" },
+  "deep-pine": { surface: "#0c2a22", ink: "#f2f7f7", muted: "#9faf9e", sun: "#d8a25c", card: "#fbfbf7", cardInk: "#0f2b21" },
+  "deep-pine-chalk": { surface: "#f7faf9", ink: "#0c2a22", muted: "#6d7a72", sun: "#d8a25c", card: "#ffffff", cardInk: "#0c2a22", edge: "#dfe7e2" },
+  "evergreen-6010": { surface: "#f8f8f3", ink: "#1f4a39", muted: "#6e7a6e", sun: "#ce9070", card: "#ffffff", cardInk: "#1f4a39", edge: "#e2e4da" },
 };
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -29,7 +28,7 @@ const lum = (h) => {
 };
 
 function paint(id) {
-  const key = PALETTES[id] ? id : "night-sea";
+  const key = PALETTES[id] ? id : "evergreen";
   const p = PALETTES[key];
   root.dataset.palette = key;
 

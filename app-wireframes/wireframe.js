@@ -296,7 +296,7 @@ setView(root.dataset.view || "breakdown");
  * ------------------------------------------------------------------ */
 const PALETTES = {
   structure: { surface: "#ffffff", ink: "#1b1d1f", brand: "#4b4f52", sun: "#1b1d1f", muted: "#72777a", card: "#ffffff", cardInk: "#1b1d1f", edge: "#dfe1e0" },
-  evergreen: { surface: "#143a2c", ink: "#f2f7f7", brand: "#3f6b4e", sun: "#d8a25c", muted: "#9faf9e", card: "#fbfbf7", cardInk: "#0f2b21" },
+  evergreen: { surface: "#143a2c", ink: "#f2f7f7", brand: "#3f6b4e", sun: "#d6c34f", muted: "#9faf9e", card: "#fbfbf7", cardInk: "#0f2b21" },
   "sea-island": { surface: "#f7faf9", ink: "#1b4a44", brand: "#2f7a6e", sun: "#d8a25c", muted: "#6d7a72", card: "#ffffff", cardInk: "#16332f", edge: "#dfe7e2" },
   /* Sea Island with Evergreen's forest green in the place of its teal: same
      pale field, white cards and sand accent, only the ink moves. */

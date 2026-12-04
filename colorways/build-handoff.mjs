@@ -69,7 +69,7 @@ const find = (list, name) => {
 };
 
 const DIRECTIONS = [
-  find(data.FIELD, "Evergreen"),
+  find(data.FIELD, "Evergreen & Citrus"),
   find(data.INK_ON_LIGHT, "Island Pine"),
   find(data.FIELD, "Deep Pine"),
   find(data.INK_ON_LIGHT, "Deep Pine on Chalk"),
@@ -158,7 +158,7 @@ const GROUPS = [
   {
     label: "The five · four locked directions and one test",
     blurb:
-      "Four palettes are locked: <b>Evergreen</b>, <b>Island Pine</b>, <b>Deep Pine</b> and <b>Deep Pine on Chalk</b>. One is still a test: <b>Evergreen 60·30·10</b> — 60 chalk, 30 green, 10 pale old-Florida orange. Every one of them keeps the accent to the sun and the deal chip, and none of them carries yellow.",
+      "Four palettes are locked: <b>Evergreen &amp; Citrus</b>, <b>Island Pine</b>, <b>Deep Pine</b> and <b>Deep Pine on Chalk</b>. One is still a test: <b>Evergreen 60·30·10</b> — 60 chalk, 30 green, 10 pale old-Florida orange. Every one of them keeps the accent to the sun and the deal chip. Deep Pine and Deep Pine on Chalk carry no yellow; Evergreen keeps the citrus it was locked with.",
     items: ALL,
   },
 ];
@@ -324,7 +324,7 @@ const cover = `<section class="sheet">
     <span>Colourway handoff · 2 Dec 2026</span>
   </div>
   <h1>Five colourways,<br>specified for skinning.</h1>
-  <p class="lead">This is the colour layer only. The marks, the type and the layout are the ones already on the wireframe boards, so every palette below is the same page in different clothes and any of them can be dropped onto a wireframe without redesigning it. <b>Four are locked directions</b> — Evergreen, Island Pine, Deep Pine and Deep Pine on Chalk — and <b>one is still a test</b>: Evergreen at 60 chalk, 30 green, 10 pale old-Florida orange. None of them carries yellow, and the accent has one job in all five. <b>Every card carries both lockups</b> — Daybreak and Contour — because they are the same lettering with a different sun and the palette has to work for both.</p>
+  <p class="lead">This is the colour layer only. The marks, the type and the layout are the ones already on the wireframe boards, so every palette below is the same page in different clothes and any of them can be dropped onto a wireframe without redesigning it. <b>Four are locked directions</b> — Evergreen &amp; Citrus, Island Pine, Deep Pine and Deep Pine on Chalk — and <b>one is still a test</b>: Evergreen at 60 chalk, 30 green, 10 pale old-Florida orange. Deep Pine and Deep Pine on Chalk carry no yellow; Evergreen keeps its citrus. The accent has one job in all five. <b>Every card carries both lockups</b> — Daybreak and Contour — because they are the same lettering with a different sun and the palette has to work for both.</p>
 
   <div class="rule"></div>
 

@@ -72,15 +72,15 @@ const FIELD = [
     pick: true,
   },
   {
-    name: "Evergreen",
-    note: "Locked direction. Forest field, chalk type, sand sun — the citrus retired so no direction carries yellow.",
+    name: "Evergreen & Citrus",
+    note: "Locked direction. Forest field, chalk type, citrus sun — the Evergreen the client locked, unchanged.",
     ink: "#F2F7F7",
     inkLabel: "Chalk",
     second: "#3F6B4E",
     secondLabel: "Evergreen",
     paper: "#143A2C",
     paperLabel: "Field",
-    sun: "#D8A25C",
+    sun: "#D6C34F",
     muted: "#9FAF9E",
     tag: "#143A2C",
     pick: true,
@@ -493,9 +493,9 @@ const byName = (list, name) => {
 
 const IN_USE = [
   {
-    palette: byName(FIELD, "Evergreen"),
-    name: "Evergreen",
-    meta: "Locked · forest field · chalk type · sand used only in the sun",
+    palette: byName(FIELD, "Evergreen & Citrus"),
+    name: "Evergreen & Citrus",
+    meta: "Locked · forest field · chalk type · citrus used only in the sun",
   },
   {
     palette: byName(INK_ON_LIGHT, "Island Pine"),
@@ -827,7 +827,7 @@ const body = `<header class="review-bar">
 ${card(NOW)}
 
     <h2 class="group-label">1 · Green as the field — the direction you picked</h2>
-    <p class="section-note"><b>Evergreen</b> is the field direction that is locked; the nine beside it explored the same idea before the four were chosen. <b>The field is the brand, the lettering is light, the sun is the only hue</b>, and no direction carries yellow — Evergreen's citrus retired with it. Cream is largely retired here: chalk, salt, sea glass and celadon do the work, and Night Sea is kept for reference rather than as a direction.</p>
+    <p class="section-note"><b>Evergreen &amp; Citrus</b> is the field direction that is locked; the nine beside it explored the same idea before the four were chosen. <b>The field is the brand, the lettering is light, the sun is the only hue.</b> Deep Pine and Deep Pine on Chalk were drawn to carry no yellow at all; Evergreen keeps the citrus the client locked. Cream is largely retired here: chalk, salt, sea glass and celadon do the work, and Night Sea is kept for reference rather than as a direction.</p>
 ${FIELD.map((p) => card(p, " field")).join("\n")}
 
     <h2 class="group-label">2 · Green as ink, on a light that isn't cream</h2>
@@ -855,7 +855,7 @@ ${LIGHTS.map(
 
   <section class="inuse" aria-labelledby="inuse-head">
     <h2 id="inuse-head">In use: the four directions and the test.</h2>
-    <p class="inuse-note">The same phone homepage and market poster for every colourway still in play — the four locked directions and the one 60·30·10 test — so they can be judged as a product and not as swatches. In every block the accent is cut back to one moment: the sun in the mark and a dot on the poster. Buttons, tags and the active tab stay chalk, so the light never competes with the field. No direction carries yellow. The phone carries the four-tab direction: Discover, Market, Deals, Profile.</p>
+    <p class="inuse-note">The same phone homepage and market poster for every colourway still in play — the four locked directions and the one 60·30·10 test — so they can be judged as a product and not as swatches. In every block the accent is cut back to one moment: the sun in the mark and a dot on the poster. Buttons, tags and the active tab stay chalk, so the light never competes with the field. Deep Pine and Deep Pine on Chalk carry no yellow; Evergreen keeps its citrus. The phone carries the four-tab direction: Discover, Market, Deals, Profile.</p>
 ${IN_USE.map((u) => inUse(u.palette, u.name, u.meta)).join("\n")}
   </section>
 
