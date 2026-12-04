@@ -59,7 +59,7 @@ const NOW = {
 const FIELD = [
   {
     name: "Night Sea",
-    note: "Your pick. Deep teal field, warm off-white type, sand sun.",
+    note: "An earlier pick, outside the four locked directions. Deep teal field, off-white type, sand sun.",
     ink: "#EFE7D6",
     inkLabel: "Type",
     second: "#2E6B6B",
@@ -72,15 +72,15 @@ const FIELD = [
     pick: true,
   },
   {
-    name: "Evergreen & Citrus",
-    note: "Your pick. Forest field; citrus sun instead of gold.",
-    ink: "#F7EFDF",
-    inkLabel: "Type",
+    name: "Evergreen",
+    note: "Locked direction. Forest field, chalk type, sand sun — the citrus retired so no direction carries yellow.",
+    ink: "#F2F7F7",
+    inkLabel: "Chalk",
     second: "#3F6B4E",
     secondLabel: "Evergreen",
     paper: "#143A2C",
     paperLabel: "Field",
-    sun: "#D6C34F",
+    sun: "#D8A25C",
     muted: "#9FAF9E",
     tag: "#143A2C",
     pick: true,
@@ -219,7 +219,6 @@ const INK_ON_LIGHT = [
     sun: "#C9924A",
     muted: "#6F7C74",
     tag: "#1C4A4A",
-    pick: true,
   },
   {
     name: "Pine on White",
@@ -332,7 +331,7 @@ const INK_ON_LIGHT = [
 const OFF_GREEN = [
   {
     name: "Civic Cobalt",
-    note: "The strongest non-green option: a navy field a city could actually own.",
+    note: "The strongest non-green option: a navy field a city could actually own. Archived: not one of the four locked directions.",
     ink: "#F3F4F1",
     inkLabel: "Chalk",
     second: "#3A5AA8",
@@ -342,7 +341,6 @@ const OFF_GREEN = [
     sun: "#D9A441",
     muted: "#9FA8BC",
     tag: "#16295C",
-    pick: true,
   },
   {
     name: "Market Press",
@@ -485,26 +483,39 @@ const LIGHTS = [
   { name: "White", hex: "#FFFFFF", note: "What cards and store listings will be anyway." },
 ];
 
+/* The five that are actually in play: four locked directions and one test.
+   Everything else on this board is archive. */
+const byName = (list, name) => {
+  const hit = list.find((p) => p.name === name);
+  if (!hit) throw new Error(`Palette not found on the board: ${name}`);
+  return hit;
+};
+
 const IN_USE = [
   {
-    palette: FIELD[0],
-    name: "Night Sea",
-    meta: "Field · warm off-white type · sand used only in the sun",
+    palette: byName(FIELD, "Evergreen"),
+    name: "Evergreen",
+    meta: "Locked · forest field · chalk type · sand used only in the sun",
   },
   {
-    palette: FIELD[1],
-    name: "Evergreen & Citrus",
-    meta: "Field · warm off-white type · citron used only in the sun",
+    palette: byName(INK_ON_LIGHT, "Island Pine"),
+    name: "Island Pine",
+    meta: "Locked · forest ink on chalk · sand used only in the sun",
   },
   {
-    palette: OFF_GREEN[0],
-    name: "Civic Cobalt",
-    meta: "Field · chalk type · amber used only in the sun",
+    palette: byName(FIELD, "Deep Pine"),
+    name: "Deep Pine",
+    meta: "Locked · the deepest field · chalk type · sand only in the sun",
   },
   {
-    palette: OFF_GREEN[3],
-    name: "Ink & Marigold",
-    meta: "Black field · chalk type · no brand hue",
+    palette: byName(INK_ON_LIGHT, "Deep Pine on Chalk"),
+    name: "Deep Pine on Chalk",
+    meta: "Locked · the same green as ink · chalk page · white cards",
+  },
+  {
+    palette: byName(INK_ON_LIGHT, "Evergreen 60·30·10"),
+    name: "Evergreen 60·30·10",
+    meta: "Test · 60 chalk · 30 green · 10 pale old-Florida orange",
   },
 ];
 
@@ -843,8 +854,8 @@ ${LIGHTS.map(
   </section>
 
   <section class="inuse" aria-labelledby="inuse-head">
-    <h2 id="inuse-head">In use: two greens and two ways out of it.</h2>
-    <p class="inuse-note">The same phone homepage and market poster for the four strongest candidates, so they can be judged as a product and not as swatches. In every block the accent is cut back to one moment — the sun in the mark and a dot on the poster; buttons, tags and the active tab stay chalk, so the light never competes with the field. The phone carries the four-tab direction: Discover, Market, Deals, Profile.</p>
+    <h2 id="inuse-head">In use: the four directions and the test.</h2>
+    <p class="inuse-note">The same phone homepage and market poster for every colourway still in play — the four locked directions and the one 60·30·10 test — so they can be judged as a product and not as swatches. In every block the accent is cut back to one moment: the sun in the mark and a dot on the poster. Buttons, tags and the active tab stay chalk, so the light never competes with the field. No direction carries yellow. The phone carries the four-tab direction: Discover, Market, Deals, Profile.</p>
 ${IN_USE.map((u) => inUse(u.palette, u.name, u.meta)).join("\n")}
   </section>
 
@@ -852,7 +863,7 @@ ${IN_USE.map((u) => inUse(u.palette, u.name, u.meta)).join("\n")}
     <h2>What this pass is testing</h2>
     <ul>
       <li><b>Green was not the problem; the wash was.</b> Card 0 is the shipped app on the same card as the rest — one mid-green on cream. Every field here gives green (or its replacement) a job it can hold: a surface to sit on, or lettering with weight. That is the difference Ashlee is feeling, in a form she can point at.</li>
-      <li><b>Cream is optional.</b> Six cool lights, one warm off-white (kept only because you picked it twice). If the picks still work on chalk, the cream can go entirely and the beige debate ends.</li>
+      <li><b>Cream is optional.</b> Six cool lights; the only warm off-white left is on the Evergreen field, where it is type rather than page. If the directions still work on chalk, the cream can go entirely and the beige debate ends.</li>
       <li><b>One accent, always.</b> Each palette has a single sun; the four tones in the mark are shades of it. Scattered accent colours are the other half of why the current look feels busy.</li>
       <li><b>Contrast is printed, not asserted.</b> Every card shows its lettering-to-surface ratio and the chip's accent-to-text ratio. All of them clear 7:1 for text and 4.5:1 for the chip, so none of this is only a mood board.</li>
     </ul>

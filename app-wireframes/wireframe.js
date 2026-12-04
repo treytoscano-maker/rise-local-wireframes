@@ -108,6 +108,28 @@ for (const button of document.querySelectorAll("button[data-device]")) {
   });
 }
 
+/* Membership: the locked rows are the non-member state; the same rows open
+   with the Pass. applyMember runs after every render, so navigating never
+   drops the state; the row's own copy and lock chrome switch in CSS. */
+function applyMember(scope) {
+  const on = root.dataset.member === "1";
+  for (const row of scope.querySelectorAll("[data-member-go]")) {
+    row.dataset.go = on ? row.dataset.memberGo : "pass";
+  }
+}
+
+function setMember(on) {
+  root.dataset.member = on ? "1" : "0";
+  for (const button of document.querySelectorAll("button[data-member-state]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.memberState === root.dataset.member));
+  }
+  for (const screen of document.querySelectorAll(".screen")) applyMember(screen);
+}
+
+for (const button of document.querySelectorAll("button[data-member-state]")) {
+  button.addEventListener("click", () => setMember(button.dataset.memberState === "1"));
+}
+
 for (const screen of document.querySelectorAll(".screen")) {
   const trail = [screen.dataset.start || "discover"];
 
@@ -139,6 +161,7 @@ for (const screen of document.querySelectorAll(".screen")) {
     screen.replaceChildren(top, body, tabs);
     screen.dataset.page = key;
     paintMaps(screen);
+    applyMember(screen);
     body.scrollTop = 0;
 
     if (moveFocus) {
@@ -177,6 +200,7 @@ const params = new URLSearchParams(location.search);
 
 const linkedDevice = params.get("device");
 if (linkedDevice) root.dataset.device = linkedDevice;
+if (params.get("member") === "1") setMember(true);
 const linkedView = params.get("view");
 if (linkedView) root.dataset.view = linkedView;
 const linkedSkin = params.get("skin");
@@ -272,7 +296,7 @@ setView(root.dataset.view || "breakdown");
  * ------------------------------------------------------------------ */
 const PALETTES = {
   structure: { surface: "#ffffff", ink: "#1b1d1f", brand: "#4b4f52", sun: "#1b1d1f", muted: "#72777a", card: "#ffffff", cardInk: "#1b1d1f", edge: "#dfe1e0" },
-  evergreen: { surface: "#143a2c", ink: "#f2f7f7", brand: "#3f6b4e", sun: "#d6c34f", muted: "#9faf9e", card: "#fbfbf7", cardInk: "#0f2b21" },
+  evergreen: { surface: "#143a2c", ink: "#f2f7f7", brand: "#3f6b4e", sun: "#d8a25c", muted: "#9faf9e", card: "#fbfbf7", cardInk: "#0f2b21" },
   "sea-island": { surface: "#f7faf9", ink: "#1b4a44", brand: "#2f7a6e", sun: "#d8a25c", muted: "#6d7a72", card: "#ffffff", cardInk: "#16332f", edge: "#dfe7e2" },
   /* Sea Island with Evergreen's forest green in the place of its teal: same
      pale field, white cards and sand accent, only the ink moves. */

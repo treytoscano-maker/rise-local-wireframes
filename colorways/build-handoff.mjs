@@ -58,17 +58,28 @@ const chipText = (p) => {
   return options.reduce((best, c) => (contrast(p.sun, c) > contrast(p.sun, best) ? c : best), options[0]);
 };
 
-/* ---------------------------------------------------------------- assemble the 29 */
+/* ---------------------------------------------------------------- assemble the five */
+
+/* Only what is decided ships here: the four locked directions and the one test.
+   The rest of the exploration stays on palette-expansion.html. */
+const find = (list, name) => {
+  const hit = list.find((p) => p.name === name);
+  if (!hit) throw new Error("Colourway missing from build-expansion.mjs: " + name);
+  return hit;
+};
+
+const DIRECTIONS = [
+  find(data.FIELD, "Evergreen"),
+  find(data.INK_ON_LIGHT, "Island Pine"),
+  find(data.FIELD, "Deep Pine"),
+  find(data.INK_ON_LIGHT, "Deep Pine on Chalk"),
+  find(data.INK_ON_LIGHT, "Evergreen 60·30·10"),
+];
 
 let seq = 0;
 const pad = (n) => String(n).padStart(2, "0");
-const numbered = (list) => list.map((p) => ({ ...p, n: pad(++seq) }));
-
-const REF = { ...data.NOW, n: pad(++seq) };
-const FIELD = numbered(data.FIELD);
-const INK = numbered(data.INK_ON_LIGHT);
-const OFF = numbered(data.OFF_GREEN);
-const ALL = [REF, ...FIELD, ...INK, ...OFF];
+const ALL = DIRECTIONS.map((p) => ({ ...p, n: pad(++seq) }));
+const HEAD = ALL[2]; /* Deep Pine — the copy-paste sample */
 
 /* ---------------------------------------------------------------- card */
 
@@ -88,7 +99,7 @@ function card(p) {
   ].join(";");
   const text = contrast(p.ink, p.paper).toFixed(1);
   const chip = contrast(p.sun, chipText(p)).toFixed(1);
-  const badge = p.pick ? `<span class="pick">Trey's pick</span>` : "";
+  const badge = p.dir ? `<span class="pick">Locked</span>` : p.name.includes("60·30") ? `<span class="pick">Test</span>` : "";
   return `<article class="pal" style="${style}">
   <div class="pal-top">
     <span class="num">${p.n}</span>
@@ -126,7 +137,7 @@ function card(p) {
 
 /* ---------------------------------------------------------------- front runners + groups */
 
-const runners = [FIELD[0], FIELD[1], OFF[0], OFF[3]];
+const runners = ALL.slice(0, 4);
 
 const runnerBlock = (p) => {
   const s = sunTones(p);
@@ -145,22 +156,10 @@ const runnerBlock = (p) => {
 
 const GROUPS = [
   {
-    label: "Group 1 · Green as the field",
+    label: "The five · four locked directions and one test",
     blurb:
-      "The direction you picked, plus nine neighbours. The field is the brand, the lettering is light, the sun is the only hue. Only 02 and 03 keep a warm off-white; the rest run chalk, salt, sea glass or celadon, so green is never a wash.",
-    items: FIELD,
-  },
-  {
-    label: "Group 2 · Green as ink, on a light that isn't cream",
-    blurb:
-      "The smallest change from the app as it ships: keep the page light, stop painting it beige. Dark green lettering on chalk, white or stone, with one accent. The safest option if Pass and the dashboard must stay light.",
-    items: INK,
-  },
-  {
-    label: "Group 3 · Away from green, built as a field",
-    blurb:
-      "The honest test of the instinct to leave green. Pale green failed because it is neither neutral nor a colour; these commit to a strong field and let chalk carry the type. Cobalt, mulberry, oxblood, black, aubergine, navy, slate, terracotta, brick — one accent each, no second hue.",
-    items: OFF,
+      "Four palettes are locked: <b>Evergreen</b>, <b>Island Pine</b>, <b>Deep Pine</b> and <b>Deep Pine on Chalk</b>. One is still a test: <b>Evergreen 60·30·10</b> — 60 chalk, 30 green, 10 pale old-Florida orange. Every one of them keeps the accent to the sun and the deal chip, and none of them carries yellow.",
+    items: ALL,
   },
 ];
 
@@ -324,8 +323,8 @@ const cover = `<section class="sheet">
     <span class="eyebrow">Rise Local</span>
     <span>Colourway handoff · 2 Dec 2026</span>
   </div>
-  <h1>Twenty-nine colourways,<br>specified for skinning.</h1>
-  <p class="lead">This is the colour layer only. The marks, the type and the layout are the ones already on the wireframe boards, so every palette below is the same page in different clothes and any of them can be dropped onto a wireframe without redesigning it. Two are <b>Trey's picks</b> (Night Sea, Evergreen &amp; Citrus). One group tests whether green was ever the problem. One group leaves green entirely. <b>Every card carries both lockups</b> — Daybreak and Contour — because they are the same lettering with a different sun and the palette has to work for both.</p>
+  <h1>Five colourways,<br>specified for skinning.</h1>
+  <p class="lead">This is the colour layer only. The marks, the type and the layout are the ones already on the wireframe boards, so every palette below is the same page in different clothes and any of them can be dropped onto a wireframe without redesigning it. <b>Four are locked directions</b> — Evergreen, Island Pine, Deep Pine and Deep Pine on Chalk — and <b>one is still a test</b>: Evergreen at 60 chalk, 30 green, 10 pale old-Florida orange. None of them carries yellow, and the accent has one job in all five. <b>Every card carries both lockups</b> — Daybreak and Contour — because they are the same lettering with a different sun and the palette has to work for both.</p>
 
   <div class="rule"></div>
 
@@ -339,7 +338,7 @@ const cover = `<section class="sheet">
 
   <div class="rule"></div>
 
-  <p class="eyebrow">The four front-runners · two picks, two ways out of green</p>
+  <p class="eyebrow">The four locked directions, and the one test</p>
   <div class="runners">
 ${runners.map(runnerBlock).join("\n")}
   </div>
@@ -364,24 +363,24 @@ const system = `<section class="sheet">
       </table>
       <ul class="rules">
         <li><b>One accent, one job.</b> Buttons are ink-on-paper (or paper-on-ink when the page is dark). The accent only ever appears in the sun and the deal chip; that is what stops the current look reading as busy.</li>
-        <li><b>Cream is retired.</b> Chalk (#F7F8F3) replaces label paper everywhere except 02 Night Sea and 03 Evergreen &amp; Citrus, which keep a warm off-white because you picked them with it.</li>
+        <li><b>Cream is retired.</b> Chalk (#F7F8F3) replaces label paper everywhere; the only warm off-white left is on the Evergreen field, where it is type rather than page.</li>
         <li><b>Contrast floors.</b> Lettering on surface ≥ 7:1; chip text on the accent ≥ 4.5:1. Every card in this document clears both, and each card prints its numbers.</li>
         <li><b>Both marks, always.</b> Daybreak and Contour share lettering and tokens; only the sun's internal shapes differ. If a palette works for one, it works for the other.</li>
       </ul>
     </div>
 
     <div>
-      <p class="eyebrow">Copy-paste · Night Sea, the default candidate</p>
-      <pre class="code"><i>/* ${FIELD[0].name} — text ${contrast(FIELD[0].ink, FIELD[0].paper).toFixed(1)}:1, chip ${contrast(FIELD[0].sun, chipText(FIELD[0])).toFixed(1)}:1 */</i>
+      <p class="eyebrow">Copy-paste · Deep Pine, the deepest field</p>
+      <pre class="code"><i>/* ${HEAD.name} — text ${contrast(HEAD.ink, HEAD.paper).toFixed(1)}:1, chip ${contrast(HEAD.sun, chipText(HEAD)).toFixed(1)}:1 */</i>
 :root {
-  --paper:   ${FIELD[0].paper};  <i>/* surface */</i>
-  --ink:     ${FIELD[0].ink};  <i>/* lettering */</i>
-  --second:  ${FIELD[0].second};  <i>/* brand */</i>
-  --sun:     ${FIELD[0].sun};  <i>/* accent */</i>
-  --sun-hi:  ${sunTones(FIELD[0]).hi};
-  --sun-mid: ${sunTones(FIELD[0]).mid};
-  --sun-lo:  ${sunTones(FIELD[0]).lo};
-  --muted:   ${FIELD[0].muted};
+  --paper:   ${HEAD.paper};  <i>/* surface */</i>
+  --ink:     ${HEAD.ink};  <i>/* lettering */</i>
+  --second:  ${HEAD.second};  <i>/* brand */</i>
+  --sun:     ${HEAD.sun};  <i>/* accent */</i>
+  --sun-hi:  ${sunTones(HEAD).hi};
+  --sun-mid: ${sunTones(HEAD).mid};
+  --sun-lo:  ${sunTones(HEAD).lo};
+  --muted:   ${HEAD.muted};
   --card:    #FAFBF7;
 }</pre>
 
@@ -389,14 +388,14 @@ const system = `<section class="sheet">
   </div>
 
   <div class="markband">
-    <div class="mk" style="--ink:${FIELD[0].ink};--paper:${FIELD[0].paper};--sun:${FIELD[0].sun};--sun-hi:${sunTones(FIELD[0]).hi};--sun-mid:${sunTones(FIELD[0]).mid};--sun-lo:${sunTones(FIELD[0]).lo}">
+    <div class="mk" style="--ink:${HEAD.ink};--paper:${HEAD.paper};--sun:${HEAD.sun};--sun-hi:${sunTones(HEAD).hi};--sun-mid:${sunTones(HEAD).mid};--sun-lo:${sunTones(HEAD).lo}">
       <b>Daybreak <span>dawn rays inside the sun — the warmer cut</span></b>
       <div class="mk-panel">
         <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Daybreak"><use href="#mark-daybreak"/></svg>
       </div>
       <p>Sun fills with four tones — light, mid and deep shadow off the accent.</p>
     </div>
-    <div class="mk" style="--ink:${FIELD[0].ink};--paper:${FIELD[0].paper};--sun:${FIELD[0].sun};--sun-hi:${sunTones(FIELD[0]).hi};--sun-mid:${sunTones(FIELD[0]).mid};--sun-lo:${sunTones(FIELD[0]).lo}">
+    <div class="mk" style="--ink:${HEAD.ink};--paper:${HEAD.paper};--sun:${HEAD.sun};--sun-hi:${sunTones(HEAD).hi};--sun-mid:${sunTones(HEAD).mid};--sun-lo:${sunTones(HEAD).lo}">
       <b>Contour <span>topographic lines inside the sun — same lettering</span></b>
       <div class="mk-panel">
         <svg class="lockup" viewBox="-15 -15 490 125" role="img" aria-label="Rise Local, Contour"><use href="#mark-contour"/></svg>
@@ -404,58 +403,8 @@ const system = `<section class="sheet">
       <p>Same three accent tokens; only the shapes inside the sun change.</p>
     </div>
   </div>
-  <p class="footnote" style="margin-top:9px">Both symbols take --ink for lettering and --sun / --sun-hi / --sun-mid / --sun-lo for the sun, so swapping five hexes moves both marks at once. Shown here on 02 Night Sea.</p>
+  <p class="footnote" style="margin-top:9px">Both symbols take --ink for lettering and --sun / --sun-hi / --sun-mid / --sun-lo for the sun, so swapping five hexes moves both marks at once. Shown here on 03 Deep Pine.</p>
 </section>`;
-
-const context = `<section class="sheet">
-  <div class="group-head">
-    <h2>The starting point, and a light that isn't cream.</h2>
-    <p>01 is the app as it renders today, on the same card as everything else, so it can be pointed at. Below it are the six replacements for label paper.</p>
-  </div>
-  <div class="context-top">
-    ${card(REF)}
-    <div>
-      <p class="eyebrow">The diagnosis, in one line</p>
-      <p class="lead" style="margin-top:6px;font-size:8.8pt">Warm cream page, deep teal headings, and one mid-green #3C8A5C on every action, with no dark surface anywhere. The cream carries the whole brand and the green sits on top of it as a wash — that is the thing to leave, whether or not green survives.</p>
-      <p class="eyebrow" style="margin-top:14px">What every palette in here changes</p>
-      <ul class="rules" style="margin-top:8px">
-        <li><b>Cream becomes chalk</b> #F7F8F3, except on 02 and 03, which you picked with a warm off-white.</li>
-        <li><b>Green stops being the button.</b> The action is ink; the accent is the sun and the deal chip only.</li>
-        <li><b>The page holds the brand,</b> either as a committed field or as clean paper — not as a tint over beige.</li>
-        <li><b>Cards stay chalk</b> on every field palette, so photos and chips never fight the type colour.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="rule"></div>
-  <p class="eyebrow">Light without cream — six replacements for label paper</p>
-  <p class="lead" style="margin-top:5px;font-size:8.2pt;max-width:92ch">Chalk is the default; salt and stone are the neutral fallbacks; sea glass and celadon keep a little green; white is what cards and store listings will be anyway. Pick one light and a field palette can run the whole app off it.</p>
-  <div class="lights">
-${lightRow}
-  </div>
-  <p class="footnote" style="margin-top:10px">Fictional listings. Colour only: mark, type and layout are unchanged from the wireframe boards. Ratios computed from the hexes on each card with the WCAG 2.1 relative-luminance formula.</p>
-</section>`;
-
-const appendix = `<section class="sheet">
-  <div class="idxhead">
-    <p class="eyebrow">Appendix</p>
-    <h2 style="font-size:15pt;margin-top:2px">All 29, one line each.</h2>
-    <p class="footnote" style="margin-top:4px">text = ink on paper · chip = accent on its own text · bold names are Trey's picks</p>
-  </div>
-  <div class="two">
-    ${[ALL.slice(0, 15), ALL.slice(15)].map(indexTable).join("\n")}
-  </div>
-</section>`;
-
-function indexTable(rows) {
-  return `<table class="index">
-    <tr><th>#</th><th>Palette</th><th>Ink</th><th>Brand</th><th>Sun</th><th>Surface</th><th>Muted</th><th>Text</th><th>Chip</th></tr>
-${rows
-  .map(
-    (p) => `    <tr class="${p.pick ? "pickrow" : ""}"><td>${p.n}</td><td class="name">${p.name}</td><td>${p.ink}</td><td>${p.second}</td><td>${p.sun}</td><td>${p.paper}</td><td>${p.muted}</td><td>${contrast(p.ink, p.paper).toFixed(1)}</td><td>${contrast(p.sun, chipText(p)).toFixed(1)}</td></tr>`
-  )
-  .join("\n")}
-  </table>`;
-}
 
 const marksSvg = readFileSync(join(here, "marks.svg"), "utf8").replace("<svg ", '<svg class="defs" aria-hidden="true" ');
 
@@ -470,9 +419,7 @@ const html = `<!doctype html>
 ${marksSvg}
 ${cover}
 ${system}
-${context}
 ${GROUPS.map(sheetsFor).join("\n")}
-${appendix}
 </body>
 </html>
 `;

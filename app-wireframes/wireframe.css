@@ -1013,3 +1013,23 @@ html[data-type="cinzel"] .screen .statement {
   .lock-card { flex-basis: 202px }
   .rlmap svg { height: 260px }
 }
+
+/* ---------- member state ---------- */
+/* The same rows, two readings, so the reviewer can compare them in place.
+   Default is the non-member: locked card, pass push. With the Pass on, the
+   lock chrome drops away, the terms show and the card opens the deal itself.
+   Nothing in the layout moves between the two states. */
+.st-m, .lock-terms { display: none }
+html[data-member="1"] .st-nm { display: none }
+html[data-member="1"] .st-m { display: inline }
+html[data-member="1"] .lock-terms { display: block }
+html[data-member="1"] .lock-card .lock-photo::after,
+html[data-member="1"] .lock-badge,
+html[data-member="1"] .lock-veil,
+html[data-member="1"] .passline-lock { display: none }
+html[data-member="1"] .passline-ok { display: grid }
+html[data-member="1"] .lock-head .link { visibility: hidden }
+.passline-ok { display: none; place-items: center; width: 34px; height: 34px; border-radius: 999px; background: var(--card-ink); color: var(--card) }
+.passline-ok .i { width: 15px; height: 15px }
+.lock-terms { margin-top: 9px; font-size: 10.5px; line-height: 1.35; color: var(--card-ink) }
+.member-switch button { min-width: 78px; justify-content: center }
