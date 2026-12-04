@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,400&family=Public+Sans:ital,wght@0,300..700;1,400&family=Source+Sans+3:ital,wght@0,300..700;1,400;1,600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="wireframe.css?v=28">
+    <link rel="stylesheet" href="wireframe.css?v=29">
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -135,9 +135,9 @@
       <li><b>Navigation is four tabs, exactly:</b> Discover, Market, Deals, Profile. Businesses are not a tab of their own — the local business list lives on Discover, and a business profile opens under Discover. Saved, the Pass and referrals all live under Profile, and the Pass is still reachable from a gated deal.</li>
       <li><b>Markets stay free.</b> The Pass only ever gates deals, so the paywall appears once, on a deal, and the redeem screen is treated as a page of its own.</li>
       <li><b>Detail pages are now composed, not repeated.</b> Business, market and deal use the three chosen studies — Storefront, Field guide and Ticket. The other three compositions stay on the layout-studies board.</li>
-      <li><b>The Pass is pushed on every screen a shopper can reach without one.</b> Discover opens with a rail of locked Pass deals under “See the market”; Markets, a market, Deals, a business and Profile each carry one locked row at the top. The deal page is the exception: its gate and dock already do the work, and a second lock there would push Includes, Where and How off the first screen.</li>
+      <li><b>The Pass is pushed on every screen a shopper can reach without one.</b> Discover opens with a rail of locked Pass deals under “See the market”, then closes on a what's-near-me map; Markets, a market, Deals, a business and Profile each carry one locked row at the top. The deal page is the exception: its gate and dock already do the work, and a second lock there would push Includes, Where and How off the first screen.</li>
       <li><b>Directions, Website and Save are on every Discover card.</b> The three tile actions from the deal page's business card travel down to the listing, so a shopper can turn into directions or save a business without opening the card. Each tile is its own tap; the row above it stays the card's link.</li>
-      <li><b>Maps are drawn, not photographed.</b> Streets, blocks, park and water come from the palette, so the map repaints with every colour direction. A market is a basket pin, a business a teardrop with its monogram, the shopper a ringed dot. Placement: the foot of the market page under “34 growers and makers”, the foot of a deal under How, and the business page's Find it block.</li>
+      <li><b>Maps are drawn, not photographed.</b> Streets, blocks, park and water come from the palette, so the map repaints with every colour direction. A market is a basket pin, a business a teardrop with its monogram, the shopper a ringed dot. Placement: the foot of the home screen as “What's near me”, the foot of the market page under “34 growers and makers”, the foot of a deal under How, and the business page's Find it block.</li>
       <li><b>Both member states are drawn.</b> The <b>No Pass / Member</b> switch in the review bar flips every screen: with no Pass the rail and rows above read as locks and open the Pass; as a member the same slot holds the deal itself, the rail becomes the Pass deals you can use and the padlocks come off. Nothing moves between the two states, so they can be compared frame for frame.</li>
     </ol>
     <h2>Questions for Ashlee</h2>
@@ -316,6 +316,11 @@
           </div>
         </div>
       </div>
+    </div>
+    <div class="disc-d">
+      <div class="sec-head"><h2 class="sec">What's near me</h2><button class="link" data-go="markets">Markets near you</button></div>
+      <figure class="rlmap" data-map="near"></figure>
+      <p class="fine">Markets are free. The Pass deals around you are members-only.</p>
     </div>
   </div>
 </template>
@@ -680,6 +685,6 @@
   </div>
 </template>
 
-    <script src="wireframe.js?v=20"></script>
+    <script src="wireframe.js?v=21"></script>
 </body>
 </html>

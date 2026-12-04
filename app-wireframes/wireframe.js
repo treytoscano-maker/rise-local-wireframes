@@ -47,6 +47,17 @@ const MAP_SPECS = {
       { kind: "you", x: 110, y: 144 },
     ],
   },
+  /* the home-screen reading: what is around the shopper, not one place */
+  near: {
+    caption: ["Around you · Fort Myers", "1 market · 3 businesses · 1.5 mi"],
+    pins: [
+      { kind: "you", x: 150, y: 106 },
+      { kind: "market", x: 96, y: 66 },
+      { kind: "biz", x: 204, y: 78, tag: "CC" },
+      { kind: "biz", x: 86, y: 140, tag: "CL" },
+      { kind: "biz", x: 210, y: 138, tag: "GG" },
+    ],
+  },
 };
 
 const MAP_BASE = `

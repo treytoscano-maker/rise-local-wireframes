@@ -327,6 +327,10 @@ img.thumb, .thumb img { object-fit: cover; object-position: center 45%; border: 
 
 .screen[data-page="discover"] .biz-list { margin-top: 6px }
 
+/* the home screen closes on what is around the shopper */
+.screen[data-page="discover"] .disc-d .sec-head { margin-top: 26px }
+.screen[data-page="discover"] .disc-d .fine { margin: 8px 0 0; font-size: 11px; line-height: 1.45; color: var(--muted) }
+
 /* the desk reading of the same page: the poster widens, the facts strip and its
    action share a row, and the page below splits into deals | the weekend */
 
@@ -373,6 +377,11 @@ img.thumb, .thumb img { object-fit: cover; object-position: center 45%; border: 
      deals column and leaving a dead corner */
   .screen[data-page="discover"] .disc-c { grid-column: 1 / -1; margin-top: 32px }
   .screen[data-page="discover"] .disc-c .sec-head { margin-top: 0 }
+  .screen[data-page="discover"] .disc-d { grid-column: 1 / -1; margin-top: 32px }
+  .screen[data-page="discover"] .disc-d .sec-head { margin-top: 0 }
+  /* the map runs the full width here, so it needs the height to keep every pin
+     inside the frame instead of cropping the top and bottom of the drawing */
+  .screen[data-page="discover"] .disc-d .rlmap svg { height: 400px }
   .screen[data-page="discover"] .disc-c .biz-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 34px }
   .screen[data-page="discover"] .statement { font-size: 24px; max-width: 18em }
 }
